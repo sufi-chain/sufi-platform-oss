@@ -17,7 +17,7 @@ Repository: https://github.com/sufi-chain/sufi-platform-oss
 
 ## Release line
 
-This host tracks Sufi Platform `0.1.0-beta.14.0.0` and SufiTheme `0.1.0-beta.14.0.0` (`versions.props`). ABP packages are `10.6.1`. Open `SufiChain.SufiPlatform.OSS.slnx`.
+This host tracks Sufi Platform `0.1.0-beta.14.2.0` and SufiTheme `0.1.0-beta.14.0.0` (`versions.props`). ABP packages are `10.6.1`. Open `SufiChain.SufiPlatform.OSS.slnx`.
 
 The solution projects are:
 
@@ -30,7 +30,7 @@ The solution projects are:
 - `SufiChain.SufiPlatform.OSS.Blazor.WebApp.Client`
 - `SufiChain.SufiPlatform.OSS.Setup`
 
-The web app references the platform modules it hosts (account, identity, editions, help desk, forms, SufiCom, dashboard, branding, and the server authentication package) at `SufiVersion`. Module behavior is documented in the platform catalog: https://github.com/sufi-chain/sufi-platform/blob/dev/docs/modules/index.md
+The web app references the platform modules it hosts (account, identity, editions, help desk, forms, SufiCom, dashboard, branding, SufiAI for HelpDesk article search, CMS, File Manager, Finance, CRM, Calendar, Short Links, and the server authentication package) at `SufiVersion`. Module behavior is documented in the platform catalog: https://github.com/sufi-chain/sufi-platform/blob/dev/docs/modules/index.md
 
 The Sufi Platform and SufiTheme packages are AGPL-3.0-only. SufiBlazor is MIT.
 

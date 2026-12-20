@@ -18,18 +18,83 @@
     <PackageReference Include="SufiChain.SufiPlatform.Identity.Application" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.Identity.HttpApi" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.Identity.Blazor" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.Identity.Blazor.Public" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.Users.Blazor.Public" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.Editions.Application" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.Editions.HttpApi" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.Editions.Blazor" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.Settings.Application" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.Settings.HttpApi" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.Settings.Blazor" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.Menus.Application" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.Menus.HttpApi" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.Menus.Blazor" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.Menus.Blazor.Server" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.Tags.Application" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.Tags.HttpApi" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.Tags.Blazor" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.Tags.Blazor.Server" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.Captcha" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.HelpDesk.Application" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.HelpDesk.Blazor" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.HelpDesk.KnowledgeBase.Application" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.HelpDesk.KnowledgeBase.HttpApi" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.HelpDesk.KnowledgeBase.Blazor" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.HelpDesk.KnowledgeBase.Blazor.Server" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.SufiForms.Application" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.SufiCom.Application" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.SufiCom.HttpApi.Client" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiCom.Blazor.Public" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiCom.Chat.Blazor.Public" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.Dashboard.Application" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.Dashboard.Blazor" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.Branding.Blazor" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.AspNetCore.Authentication.Server" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiAI.Application" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiAI.HttpApi" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiAI.Blazor" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiAI.Qdrant" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiAI.Hooshvare.Application" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiAI.Hooshvare.HttpApi" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiAI.Hooshvare.Blazor.Public" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiCMS.Application" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiCMS.HttpApi" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiCMS.Blazor.Server" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.FileManager.Application" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.FileManager.HttpApi" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.FileManager.Blazor" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.FileManager.Blazor.Public" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.FileManager.Blazor.Server" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiFinance.Application" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiFinance.HttpApi" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiFinance.Blazor" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiFinance.Payments.Application" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiFinance.Payments.HttpApi" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiFinance.Payments.Blazor" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiFinance.PaymentTransport.Blazor" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiFinance.Wallets.Application" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiFinance.Wallets.HttpApi" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiFinance.Wallets.Blazor" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiFinance.Invoicing.Application" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiFinance.Invoicing.HttpApi" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiFinance.Invoicing.Blazor" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiFinance.ExchangeRates.Application" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiFinance.ExchangeRates.HttpApi" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiFinance.ExchangeRates.Blazor" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiCRM.Application" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiCRM.HttpApi" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiCRM.Blazor" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiCRM.Contacts.Application" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiCRM.Contacts.HttpApi" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiCRM.Contacts.Blazor" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.Calendar.Application" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.Calendar.HttpApi" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.Calendar.Blazor" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.Calendar.Blazor.Public" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.ShortLinks.Application" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.ShortLinks.HttpApi" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.ShortLinks.Blazor" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.ShortLinks.Blazor.Server" Version="$(SufiVersion)" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\SufiChain.SufiPlatform.OSS.Setup\SufiChain.SufiPlatform.OSS.Setup.csproj" />

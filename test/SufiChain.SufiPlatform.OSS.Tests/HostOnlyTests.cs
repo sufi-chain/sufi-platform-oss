@@ -116,6 +116,136 @@ public class HostOnlyTests
     }
 
     [Fact]
+    public void Customer_image_modules_are_composed()
+    {
+        var module = ReadRepoFile("src/SufiChain.SufiPlatform.OSS.Blazor.WebApp/SufiOssModule.cs");
+        var webProject = ReadRepoFile("src/SufiChain.SufiPlatform.OSS.Blazor.WebApp/SufiChain.SufiPlatform.OSS.Blazor.WebApp.csproj");
+        var efModule = ReadRepoFile("src/SufiChain.SufiPlatform.OSS.EntityFrameworkCore/SufiOssEntityFrameworkCoreModule.cs");
+        var efProject = ReadRepoFile("src/SufiChain.SufiPlatform.OSS.EntityFrameworkCore/SufiChain.SufiPlatform.OSS.EntityFrameworkCore.csproj");
+        var mongoModule = ReadRepoFile("src/SufiChain.SufiPlatform.OSS.MongoDB/SufiOssMongoDbModule.cs");
+        var mongoProject = ReadRepoFile("src/SufiChain.SufiPlatform.OSS.MongoDB/SufiChain.SufiPlatform.OSS.MongoDB.csproj");
+
+        foreach (var name in new[]
+        {
+            "SufiAIApplicationModule",
+            "SufiAIHttpApiModule",
+            "SufiAIBlazorModule",
+            "SufiAIQdrantModule",
+            "SufiCMSApplicationModule",
+            "SufiCMSHttpApiModule",
+            "SufiCMSBlazorServerModule",
+            "SufiFileManagerApplicationModule",
+            "SufiFileManagerHttpApiModule",
+            "SufiFileManagerBlazorModule",
+            "SufiFinanceApplicationModule",
+            "SufiFinanceHttpApiModule",
+            "SufiFinanceBlazorModule",
+            "SufiCRMApplicationModule",
+            "SufiCRMHttpApiModule",
+            "SufiCRMBlazorModule",
+            "SufiCalendarApplicationModule",
+            "SufiCalendarHttpApiModule",
+            "SufiCalendarBlazorModule",
+            "SufiShortLinksApplicationModule",
+            "SufiShortLinksHttpApiModule",
+            "SufiShortLinksBlazorModule"
+        })
+        {
+            Assert.Contains(name, module, StringComparison.Ordinal);
+        }
+
+        foreach (var package in new[]
+        {
+            "SufiChain.SufiPlatform.SufiAI.Application",
+            "SufiChain.SufiPlatform.SufiAI.HttpApi",
+            "SufiChain.SufiPlatform.SufiAI.Blazor",
+            "SufiChain.SufiPlatform.SufiAI.Qdrant",
+            "SufiChain.SufiPlatform.SufiCMS.Application",
+            "SufiChain.SufiPlatform.SufiCMS.HttpApi",
+            "SufiChain.SufiPlatform.SufiCMS.Blazor.Server",
+            "SufiChain.SufiPlatform.FileManager.Application",
+            "SufiChain.SufiPlatform.FileManager.HttpApi",
+            "SufiChain.SufiPlatform.FileManager.Blazor",
+            "SufiChain.SufiPlatform.SufiFinance.Application",
+            "SufiChain.SufiPlatform.SufiFinance.HttpApi",
+            "SufiChain.SufiPlatform.SufiFinance.Blazor",
+            "SufiChain.SufiPlatform.SufiCRM.Application",
+            "SufiChain.SufiPlatform.SufiCRM.HttpApi",
+            "SufiChain.SufiPlatform.SufiCRM.Blazor",
+            "SufiChain.SufiPlatform.Calendar.Application",
+            "SufiChain.SufiPlatform.Calendar.HttpApi",
+            "SufiChain.SufiPlatform.Calendar.Blazor",
+            "SufiChain.SufiPlatform.ShortLinks.Application",
+            "SufiChain.SufiPlatform.ShortLinks.HttpApi",
+            "SufiChain.SufiPlatform.ShortLinks.Blazor"
+        })
+        {
+            Assert.Contains(package, webProject, StringComparison.Ordinal);
+        }
+
+        foreach (var name in new[]
+        {
+            "SufiAIEntityFrameworkCoreModule",
+            "SufiCMSEntityFrameworkCoreModule",
+            "SufiFileManagerEntityFrameworkCoreModule",
+            "SufiFinanceEntityFrameworkCoreModule",
+            "SufiCRMEntityFrameworkCoreModule",
+            "SufiCalendarEntityFrameworkCoreModule",
+            "SufiShortLinksEntityFrameworkCoreModule"
+        })
+        {
+            Assert.Contains(name, efModule, StringComparison.Ordinal);
+        }
+
+        foreach (var package in new[]
+        {
+            "SufiChain.SufiPlatform.SufiAI.EntityFrameworkCore",
+            "SufiChain.SufiPlatform.SufiCMS.EntityFrameworkCore",
+            "SufiChain.SufiPlatform.FileManager.EntityFrameworkCore",
+            "SufiChain.SufiPlatform.SufiFinance.EntityFrameworkCore",
+            "SufiChain.SufiPlatform.SufiCRM.EntityFrameworkCore",
+            "SufiChain.SufiPlatform.Calendar.EntityFrameworkCore",
+            "SufiChain.SufiPlatform.ShortLinks.EntityFrameworkCore"
+        })
+        {
+            Assert.Contains(package, efProject, StringComparison.Ordinal);
+        }
+
+        foreach (var name in new[]
+        {
+            "SufiAIMongoDbModule",
+            "SufiCMSMongoDbModule",
+            "SufiFileManagerMongoDbModule",
+            "SufiFinanceMongoDBModule",
+            "SufiCRMMongoDbModule",
+            "SufiCalendarMongoDbModule",
+            "SufiShortLinksMongoDbModule"
+        })
+        {
+            Assert.Contains(name, mongoModule, StringComparison.Ordinal);
+        }
+
+        foreach (var package in new[]
+        {
+            "SufiChain.SufiPlatform.SufiAI.MongoDB",
+            "SufiChain.SufiPlatform.SufiCMS.MongoDB",
+            "SufiChain.SufiPlatform.FileManager.MongoDB",
+            "SufiChain.SufiPlatform.SufiFinance.MongoDB",
+            "SufiChain.SufiPlatform.SufiCRM.MongoDB",
+            "SufiChain.SufiPlatform.Calendar.MongoDB",
+            "SufiChain.SufiPlatform.ShortLinks.MongoDB"
+        })
+        {
+            Assert.Contains(package, mongoProject, StringComparison.Ordinal);
+        }
+
+        Assert.DoesNotContain("SufiAIHooshvareBlazorServerModule", module, StringComparison.Ordinal);
+        Assert.DoesNotContain("SufiAIHooshvareBlazorModule", module, StringComparison.Ordinal);
+        Assert.DoesNotContain("SufiCalendarAIModule", module, StringComparison.Ordinal);
+        Assert.DoesNotContain("SufiCalendarAssistantModule", module, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void Readme_states_host_only_and_points_enterprise_onboarding_at_sufichain()
     {
         var readme = ReadRepoFile("README.md");

@@ -8,19 +8,54 @@ using SufiChain.SufiPlatform.Account.Blazor;
 using SufiChain.SufiPlatform.AspNetCore.Authentication.Server;
 using SufiChain.SufiPlatform.Branding;
 using SufiChain.SufiPlatform.Branding.Blazor;
+using SufiChain.SufiPlatform.Calendar;
+using SufiChain.SufiPlatform.Calendar.Blazor.Public;
+using SufiChain.SufiPlatform.Captcha;
 using SufiChain.SufiPlatform.Dashboard;
 using SufiChain.SufiPlatform.Dashboard.Blazor;
 using SufiChain.SufiPlatform.Editions;
 using SufiChain.SufiPlatform.Editions.Blazor;
+using SufiChain.SufiPlatform.FileManager;
+using SufiChain.SufiPlatform.FileManager.Blazor;
+using SufiChain.SufiPlatform.FileManager.Blazor.Public;
+using SufiChain.SufiPlatform.FileManager.Blazor.Server;
 using SufiChain.SufiPlatform.HelpDesk;
+using SufiChain.SufiPlatform.HelpDesk.KnowledgeBase;
 using SufiChain.SufiPlatform.Identity;
 using SufiChain.SufiPlatform.Identity.Blazor;
+using SufiChain.SufiPlatform.Identity.Blazor.Public;
+using SufiChain.SufiPlatform.Menus;
+using SufiChain.SufiPlatform.Menus.Blazor;
+using SufiChain.SufiPlatform.Menus.Blazor.Server;
 using SufiChain.SufiPlatform.OSS.Blazor.WebApp.Hosting;
 using SufiChain.SufiPlatform.OSS.Hosting;
+using SufiChain.SufiPlatform.Settings;
+using SufiChain.SufiPlatform.Settings.Blazor;
+using SufiChain.SufiPlatform.ShortLinks;
+using SufiChain.SufiPlatform.SufiAI;
+using SufiChain.SufiPlatform.SufiAI.Blazor;
+using SufiChain.SufiPlatform.SufiAI.Hooshvare;
+using SufiChain.SufiPlatform.SufiAI.Hooshvare.Blazor.Public;
+using SufiChain.SufiPlatform.SufiCMS;
+using SufiChain.SufiPlatform.SufiCMS.Blazor.Server;
 using SufiChain.SufiPlatform.SufiCom;
+using SufiChain.SufiPlatform.SufiCom.Blazor.Public;
+using SufiChain.SufiPlatform.SufiCom.Chat.Blazor.Public;
+using SufiChain.SufiPlatform.SufiCRM;
+using SufiChain.SufiPlatform.SufiCRM.Contacts;
+using SufiChain.SufiPlatform.SufiFinance;
+using SufiChain.SufiPlatform.SufiFinance.ExchangeRates;
+using SufiChain.SufiPlatform.SufiFinance.Invoicing;
+using SufiChain.SufiPlatform.SufiFinance.PaymentTransport;
+using SufiChain.SufiPlatform.SufiFinance.Payments;
+using SufiChain.SufiPlatform.SufiFinance.Wallets;
 using SufiChain.SufiPlatform.SufiForms;
+using SufiChain.SufiPlatform.Tags;
+using SufiChain.SufiPlatform.Tags.Blazor;
+using SufiChain.SufiPlatform.Tags.Blazor.Server;
 using SufiChain.SufiPlatform.UI.Localization;
 using SufiChain.SufiPlatform.UI.Routing;
+using SufiChain.SufiPlatform.Users.Blazor.Public;
 using SufiChain.SufiTheme.Blazor.Server;
 using Volo.Abp;
 using Volo.Abp.AspNetCore.Serilog;
@@ -42,6 +77,8 @@ namespace SufiChain.SufiPlatform.OSS;
     typeof(SufiIdentityApplicationModule),
     typeof(SufiIdentityHttpApiModule),
     typeof(SufiIdentityBlazorModule),
+    typeof(SufiIdentityBlazorPublicModule),
+    typeof(SufiUsersBlazorPublicModule),
     typeof(SufiEditionsApplicationModule),
     typeof(SufiEditionsHttpApiModule),
     typeof(SufiEditionsBlazorModule),
@@ -49,11 +86,74 @@ namespace SufiChain.SufiPlatform.OSS;
     typeof(SufiBrandingBlazorModule),
     typeof(SufiDashboardApplicationModule),
     typeof(SufiDashboardBlazorModule),
+    typeof(SufiSettingsApplicationModule),
+    typeof(SufiSettingsHttpApiModule),
+    typeof(SufiSettingsBlazorModule),
+    typeof(SufiMenusApplicationModule),
+    typeof(SufiMenusHttpApiModule),
+    typeof(SufiMenusBlazorModule),
+    typeof(SufiMenusBlazorServerModule),
+    typeof(SufiTagsApplicationModule),
+    typeof(SufiTagsHttpApiModule),
+    typeof(SufiTagsBlazorModule),
+    typeof(SufiTagsBlazorServerModule),
+    typeof(SufiCaptchaModule),
     typeof(HelpDeskApplicationModule),
     typeof(HelpDeskBlazorModule),
+    typeof(HelpDeskKnowledgeBaseApplicationModule),
+    typeof(HelpDeskKnowledgeBaseHttpApiModule),
+    typeof(HelpDeskKnowledgeBaseBlazorModule),
+    typeof(HelpDeskKnowledgeBaseBlazorServerModule),
     typeof(SufiFormsApplicationModule),
     typeof(SufiComApplicationModule),
     typeof(SufiComForeignHostGatewayModule),
+    typeof(SufiComBlazorPublicModule),
+    typeof(SufiComChatBlazorPublicModule),
+    typeof(SufiAIApplicationModule),
+    typeof(SufiAIHttpApiModule),
+    typeof(SufiAIBlazorModule),
+    typeof(SufiAIQdrantModule),
+    typeof(SufiAIHooshvareApplicationModule),
+    typeof(SufiAIHooshvareHttpApiModule),
+    typeof(SufiAIHooshvareBlazorPublicModule),
+    typeof(SufiCMSApplicationModule),
+    typeof(SufiCMSHttpApiModule),
+    typeof(SufiCMSBlazorServerModule),
+    typeof(SufiFileManagerApplicationModule),
+    typeof(SufiFileManagerHttpApiModule),
+    typeof(SufiFileManagerBlazorModule),
+    typeof(SufiFileManagerBlazorPublicModule),
+    typeof(SufiFileManagerBlazorServerModule),
+    typeof(SufiFinanceApplicationModule),
+    typeof(SufiFinanceHttpApiModule),
+    typeof(SufiFinanceBlazorModule),
+    typeof(SufiFinancePaymentsApplicationModule),
+    typeof(SufiFinancePaymentsHttpApiModule),
+    typeof(SufiFinancePaymentsBlazorModule),
+    typeof(SufiFinancePaymentTransportBlazorModule),
+    typeof(SufiFinanceWalletsApplicationModule),
+    typeof(SufiFinanceWalletsHttpApiModule),
+    typeof(SufiFinanceWalletsBlazorModule),
+    typeof(SufiFinanceInvoicingApplicationModule),
+    typeof(SufiFinanceInvoicingHttpApiModule),
+    typeof(SufiFinanceInvoicingBlazorModule),
+    typeof(SufiFinanceExchangeRatesApplicationModule),
+    typeof(SufiFinanceExchangeRatesHttpApiModule),
+    typeof(SufiFinanceExchangeRatesBlazorModule),
+    typeof(SufiCRMApplicationModule),
+    typeof(SufiCRMHttpApiModule),
+    typeof(SufiCRMBlazorModule),
+    typeof(SufiCRMContactsApplicationModule),
+    typeof(SufiCRMContactsHttpApiModule),
+    typeof(SufiCRMContactsBlazorModule),
+    typeof(SufiCalendarApplicationModule),
+    typeof(SufiCalendarHttpApiModule),
+    typeof(SufiCalendarBlazorModule),
+    typeof(SufiCalendarBlazorPublicModule),
+    typeof(SufiShortLinksApplicationModule),
+    typeof(SufiShortLinksHttpApiModule),
+    typeof(SufiShortLinksBlazorModule),
+    typeof(SufiShortLinksBlazorServerModule),
     typeof(SufiThemeBlazorServerModule))]
 public class SufiOssModule : AbpModule
 {
