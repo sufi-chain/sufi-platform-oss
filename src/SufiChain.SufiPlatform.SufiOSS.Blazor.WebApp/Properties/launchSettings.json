@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "SufiChain.SufiPlatform.SufiOSS.Blazor.WebApp": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:55209;http://localhost:55210"
+    }
+  }
+}

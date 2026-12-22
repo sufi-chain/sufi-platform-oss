@@ -55,7 +55,7 @@ jobs:
           if [ "${GITHUB_REF_TYPE}" = "tag" ] && [[ "${GITHUB_REF_NAME}" =~ ^[A-Za-z0-9_.-]+$ ]]; then
             tags+=(--tag "${IMAGE_GHCR}:${GITHUB_REF_NAME}" --tag "${IMAGE_DOCKERHUB}:${GITHUB_REF_NAME}")
           fi
-          docker build --file src/SufiChain.SufiPlatform.OSS.Blazor.WebApp/Dockerfile "${tags[@]}" .
+          docker build --file src/SufiChain.SufiPlatform.SufiOSS.Blazor.WebApp/Dockerfile "${tags[@]}" .
           docker push "${IMAGE_GHCR}:latest"
           docker push "${IMAGE_DOCKERHUB}:latest"
           if [ "${GITHUB_REF_TYPE}" = "tag" ] && [[ "${GITHUB_REF_NAME}" =~ ^[A-Za-z0-9_.-]+$ ]]; then
@@ -73,7 +73,7 @@ jobs:
           if [ "${GITHUB_REF_TYPE}" = "tag" ] && [[ "${GITHUB_REF_NAME}" =~ ^[A-Za-z0-9_.-]+$ ]]; then
             tags+=(--tag "${IMAGE_GHCR}:${GITHUB_REF_NAME}" --tag "${IMAGE_DOCKERHUB}:${GITHUB_REF_NAME}")
           fi
-          docker build --file src/SufiChain.SufiPlatform.OSS.DbMigrator/Dockerfile "${tags[@]}" .
+          docker build --file src/SufiChain.SufiPlatform.SufiOSS.DbMigrator/Dockerfile "${tags[@]}" .
           docker push "${IMAGE_GHCR}:latest"
           docker push "${IMAGE_DOCKERHUB}:latest"
           if [ "${GITHUB_REF_TYPE}" = "tag" ] && [[ "${GITHUB_REF_NAME}" =~ ^[A-Za-z0-9_.-]+$ ]]; then

@@ -1,0 +1,19 @@
+@using SufiChain.SufiTheme.Blazor.Server.Bundling
+@using static Microsoft.AspNetCore.Components.Web.RenderMode
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
+    <SufiStyles BundleName="@BlazorSufiThemeBundles.Styles.Global" />
+    <link rel="stylesheet" href="@Assets["SufiChain.SufiPlatform.SufiOSS.Blazor.WebApp.styles.css"]" />
+    <HeadOutlet @rendermode="InteractiveServer" />
+</head>
+<body>
+    <Routes @rendermode="InteractiveServer" />
+    <SufiScripts BundleName="@BlazorSufiThemeBundles.Scripts.Global" />
+    <script src="@Assets["_framework/blazor.web.js"]"></script>
+</body>
+</html>

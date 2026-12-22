@@ -1,5 +1,0 @@
-{
-  "Title": "Sufi Platform Open Source setup",
-  "Heading": "Open Source setup",
-  "HostOnlyNotice": "Sufi Open Source runs host-only for a single organization. This edition does not create tenants, switch tenants, or offer multi-tenant onboarding. Multi-tenant onboarding is available through Sufi Cloud SaaS or custom Enterprise licenses at https://sufichain.com."
-}

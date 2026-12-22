@@ -15,8 +15,6 @@ services:
     image: redis:7-alpine
     container_name: sufichain-oss-redis
     command: ["redis-server", "--appendonly", "yes"]
-    ports:
-      - "6379:6379"
     volumes:
       - redis_data:/data
     healthcheck:
@@ -31,9 +29,6 @@ services:
   qdrant:
     image: qdrant/qdrant:v1.13.4
     container_name: sufichain-oss-qdrant
-    ports:
-      - "6333:6333"
-      - "6334:6334"
     volumes:
       - qdrant_data:/qdrant/storage
     healthcheck:
@@ -75,13 +70,13 @@ services:
     environment:
       POSTGRES_USER: sufi
       POSTGRES_PASSWORD: Your3Strong2Password
-      POSTGRES_DB: SufiOss
+      POSTGRES_DB: SufiOSS
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U sufi -d SufiOss"]
+      test: ["CMD-SHELL", "pg_isready -U sufi -d SufiOSS"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -95,7 +90,7 @@ services:
     container_name: sufichain-oss-mysql
     environment:
       MYSQL_ROOT_PASSWORD: Your3Strong2Password
-      MYSQL_DATABASE: SufiOss
+      MYSQL_DATABASE: SufiOSS
       MYSQL_USER: sufi
       MYSQL_PASSWORD: Your3Strong2Password
     ports:
@@ -118,7 +113,7 @@ services:
     container_name: sufichain-oss-mariadb
     environment:
       MARIADB_ROOT_PASSWORD: Your3Strong2Password
-      MARIADB_DATABASE: SufiOss
+      MARIADB_DATABASE: SufiOSS
       MARIADB_USER: sufi
       MARIADB_PASSWORD: Your3Strong2Password
     ports:
@@ -156,12 +151,12 @@ services:
     image: ${OSS_MIGRATOR_IMAGE:-ghcr.io/sufi-chain/sufi-platform-oss-migrator:latest}
     build:
       context: ../..
-      dockerfile: src/SufiChain.SufiPlatform.OSS.DbMigrator/Dockerfile
+      dockerfile: src/SufiChain.SufiPlatform.SufiOSS.DbMigrator/Dockerfile
     container_name: sufichain-oss-migrator
     environment:
       <<: *oss-app-environment
     volumes:
-      - oss_data:/app/data
+      - ${OSS_DATA_DIR:-../../data}:/app/data
     depends_on:
       redis:
         condition: service_healthy
@@ -170,29 +165,32 @@ services:
     restart: "no"
     networks:
       - sufichain-oss
-    profiles: ["migrate"]
+    profiles: ["migrate", "host"]
 
   oss-web:
     image: ${OSS_WEB_IMAGE:-ghcr.io/sufi-chain/sufi-platform-oss:latest}
     build:
       context: ../..
-      dockerfile: src/SufiChain.SufiPlatform.OSS.Blazor.WebApp/Dockerfile
+      dockerfile: src/SufiChain.SufiPlatform.SufiOSS.Blazor.WebApp/Dockerfile
     container_name: sufichain-oss-web
     environment:
       <<: *oss-app-environment
       ASPNETCORE_URLS: http://+:8080
     volumes:
-      - oss_data:/app/data
+      - ${OSS_DATA_DIR:-../../data}:/app/data
     depends_on:
       redis:
         condition: service_healthy
       qdrant:
         condition: service_healthy
+      oss-migrator:
+        condition: service_completed_successfully
     ports:
       - "8080:8080"
     restart: unless-stopped
     networks:
       - sufichain-oss
+    profiles: ["host"]
 
 volumes:
   oss_data:

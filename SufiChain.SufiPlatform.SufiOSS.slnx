@@ -1,0 +1,29 @@
+<Solution>
+  <Folder Name="/etc/">
+    <File Path="etc/docker/docker-compose.yml" />
+  </Folder>
+  <Folder Name="/setup/">
+    <Project Path="setup/SufiChain.SufiPlatform.SufiOSS.Setup.Engine/SufiChain.SufiPlatform.SufiOSS.Setup.Engine.csproj" />
+    <Project Path="setup/SufiChain.SufiPlatform.SufiOSS.Setup.Cli/SufiChain.SufiPlatform.SufiOSS.Setup.Cli.csproj" />
+    <Project Path="setup/SufiChain.SufiPlatform.SufiOSS.Setup.Gui/SufiChain.SufiPlatform.SufiOSS.Setup.Gui.csproj" />
+    <File Path="setup/sufioss-setup.sh" />
+    <File Path="setup/SufiOSS.Setup.cmd" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
+    <File Path="NuGet.Config" />
+    <File Path="versions.props" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/SufiChain.SufiPlatform.SufiOSS.Domain.Shared/SufiChain.SufiPlatform.SufiOSS.Domain.Shared.csproj" />
+    <Project Path="src/SufiChain.SufiPlatform.SufiOSS.Application/SufiChain.SufiPlatform.SufiOSS.Application.csproj" />
+    <Project Path="src/SufiChain.SufiPlatform.SufiOSS.EntityFrameworkCore/SufiChain.SufiPlatform.SufiOSS.EntityFrameworkCore.csproj" />
+    <Project Path="src/SufiChain.SufiPlatform.SufiOSS.MongoDB/SufiChain.SufiPlatform.SufiOSS.MongoDB.csproj" />
+    <Project Path="src/SufiChain.SufiPlatform.SufiOSS.DbMigrator/SufiChain.SufiPlatform.SufiOSS.DbMigrator.csproj" />
+    <Project Path="src/SufiChain.SufiPlatform.SufiOSS.Blazor.WebApp/SufiChain.SufiPlatform.SufiOSS.Blazor.WebApp.csproj" />
+    <Project Path="src/SufiChain.SufiPlatform.SufiOSS.Blazor.WebApp.Client/SufiChain.SufiPlatform.SufiOSS.Blazor.WebApp.Client.csproj" />
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="test/SufiChain.SufiPlatform.SufiOSS.Tests/SufiChain.SufiPlatform.SufiOSS.Tests.csproj" />
+  </Folder>
+</Solution>

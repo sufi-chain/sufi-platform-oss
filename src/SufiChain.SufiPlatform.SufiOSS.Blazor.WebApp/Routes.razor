@@ -1,0 +1,17 @@
+@using Microsoft.AspNetCore.Components.Authorization
+@using Microsoft.AspNetCore.Components.Routing
+@using Microsoft.Extensions.Options
+@using SufiChain.SufiPlatform.UI.Routing
+@inject IOptions<SufiRouterOptions> RouterOptions
+
+<CascadingAuthenticationState>
+    <Router AppAssembly="typeof(Routes).Assembly" AdditionalAssemblies="RouterOptions.Value.AdditionalAssemblies">
+        <Found Context="routeData">
+            <AuthorizeRouteView RouteData="routeData" />
+            <FocusOnNavigate RouteData="routeData" Selector="h1" />
+        </Found>
+        <NotFound>
+            <p>Not found</p>
+        </NotFound>
+    </Router>
+</CascadingAuthenticationState>
