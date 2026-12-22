@@ -12,7 +12,7 @@
     <PackageReference Include="Volo.Abp.AspNetCore.Serilog" Version="$(AbpVersion)" />
     <PackageReference Include="Volo.Abp.MultiTenancy" Version="$(AbpVersion)" />
     <PackageReference Include="Volo.Abp.Caching.StackExchangeRedis" Version="$(AbpVersion)" />
-    <PackageReference Include="SufiChain.SufiTheme.Blazor.Server" Version="$(SufiThemeVersion)" />
+    <PackageReference Include="SufiChain.SufiTheme.Blazor.Server" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.Account.Application" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.Account.HttpApi" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.Account.Blazor" Version="$(SufiVersion)" />
