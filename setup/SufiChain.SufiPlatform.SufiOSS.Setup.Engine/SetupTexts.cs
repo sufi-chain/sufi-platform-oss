@@ -13,6 +13,10 @@ public sealed class SetupTexts
     public required string PublicUrl { get; init; }
     public required string Database { get; init; }
     public required string Connection { get; init; }
+    public required string BusinessPack { get; init; }
+    public required string AdditionalPacks { get; init; }
+    public required string CoreStaffRoles { get; init; }
+    public required string CoreOnly { get; init; }
     public required string Start { get; init; }
     public required string Migrating { get; init; }
     public required string StartingHost { get; init; }
@@ -70,6 +74,10 @@ public sealed class SetupTexts
         PublicUrl = "Public URL",
         Database = "Database",
         Connection = "Connection string",
+        BusinessPack = "Business pack",
+        AdditionalPacks = "Additional packs (optional, comma separated)",
+        CoreStaffRoles = "Create core staff roles",
+        CoreOnly = "No business pack (core staff only)",
         Start = "Start",
         Migrating = "Migrating",
         StartingHost = "Starting host",
@@ -100,6 +108,10 @@ public sealed class SetupTexts
         PublicUrl = "نشانی عمومی",
         Database = "پایگاه داده",
         Connection = "رشته اتصال",
+        BusinessPack = "بسته کسب‌وکار",
+        AdditionalPacks = "بسته‌های اضافی (اختیاری، با ویرگول جدا کنید)",
+        CoreStaffRoles = "ساخت نقش‌های اصلی کارکنان",
+        CoreOnly = "بدون بسته کسب‌وکار (فقط کارکنان اصلی)",
         Start = "شروع",
         Migrating = "در حال مهاجرت",
         StartingHost = "شروع میزبان",
@@ -130,6 +142,10 @@ public sealed class SetupTexts
         PublicUrl = "العنوان العام",
         Database = "قاعدة البيانات",
         Connection = "سلسلة الاتصال",
+        BusinessPack = "حزمة الأعمال",
+        AdditionalPacks = "حزم إضافية (اختياري، مفصولة بفواصل)",
+        CoreStaffRoles = "إنشاء أدوار الموظفين الأساسية",
+        CoreOnly = "بلا حزمة أعمال (الموظفون الأساسيون فقط)",
         Start = "بدء",
         Migrating = "جار الترحيل",
         StartingHost = "بدء المضيف",
@@ -160,6 +176,10 @@ public sealed class SetupTexts
         PublicUrl = "URL pública",
         Database = "Base de datos",
         Connection = "Cadena de conexión",
+        BusinessPack = "Paquete de negocio",
+        AdditionalPacks = "Paquetes adicionales (opcional, separados por comas)",
+        CoreStaffRoles = "Crear roles base del personal",
+        CoreOnly = "Sin paquete de negocio (solo personal base)",
         Start = "Iniciar",
         Migrating = "Migrando",
         StartingHost = "Iniciando host",

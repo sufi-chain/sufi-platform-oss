@@ -1,3 +1,4 @@
+using SufiChain.SufiPlatform.SufiOSS.Setup;
 using SufiChain.SufiPlatform.SufiOSS.Setup.Engine;
 
 var engine = new SetupEngine();
@@ -47,6 +48,15 @@ static void Prompt(SetupRequest request)
     {
         request.ConnectionString = Ask(texts.Connection, request.ConnectionString ?? SetupDefaults.SuggestedConnection(request.Database));
     }
+
+    var pack = SufiOSSPersonaSeedSettings.NormalizePackKey(Ask(
+        $"{texts.BusinessPack} [none/{string.Join('/', SetupDefaults.BusinessPacks)}]",
+        string.IsNullOrEmpty(request.BusinessPack) ? "none" : request.BusinessPack));
+    request.BusinessPack = pack == "none" ? "" : pack;
+    request.AdditionalPacks = SufiOSSPersonaSeedSettings.ParsePackList(
+        Ask(texts.AdditionalPacks, string.Join(",", request.AdditionalPacks)));
+    var coreStaff = Ask($"{texts.CoreStaffRoles} [Y/n]", request.SeedCoreStaffRoles ? "y" : "n");
+    request.SeedCoreStaffRoles = !coreStaff.StartsWith("n", StringComparison.OrdinalIgnoreCase);
 }
 
 static string Ask(string label, string? current)

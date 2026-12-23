@@ -1,3 +1,7 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
 namespace SufiChain.SufiPlatform.SufiOSS.Setup;
 
 public class SufiOSSSetupDocument
@@ -15,6 +19,37 @@ public class SufiOSSSetupDocument
     public string? AppUrl { get; set; }
 
     public string? DisplayName { get; set; }
+
+    public SufiOSSPersonaSeedSettings PersonaSeed { get; set; } = new();
+}
+
+public class SufiOSSPersonaSeedSettings
+{
+    public bool SeedCoreStaffRoles { get; set; } = true;
+
+    public string BusinessPack { get; set; } = string.Empty;
+
+    public List<string> AdditionalPacks { get; set; } = [];
+
+    public static string NormalizePackKey(string? value)
+    {
+        return (value ?? string.Empty).Trim().ToLowerInvariant();
+    }
+
+    public static string[] ParsePackList(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return [];
+        }
+
+        return value
+            .Split([',', ';'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Select(NormalizePackKey)
+            .Where(pack => pack.Length > 0)
+            .Distinct(StringComparer.Ordinal)
+            .ToArray();
+    }
 }
 
 public static class SufiOSSPersistenceKinds

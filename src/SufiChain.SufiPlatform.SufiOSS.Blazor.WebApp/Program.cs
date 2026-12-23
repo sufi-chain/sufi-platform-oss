@@ -62,6 +62,8 @@ public class Program
             return;
         }
 
+        SufiOSSPersonaSeedConfiguration.Apply(configuration, setup.PersonaSeed);
+
         if (!string.IsNullOrWhiteSpace(setup.ConnectionString))
         {
             var connectionString = setup.ConnectionString;

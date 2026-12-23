@@ -154,6 +154,52 @@ public class SetupWizardTests
     }
 
     [Fact]
+    public void Headless_setup_writes_persona_seed_values_from_environment()
+    {
+        var directory = Directory.CreateTempSubdirectory("sufi-oss-headless-persona-");
+        var names = new[]
+        {
+            "SufiOSS__AppUrl",
+            "SufiOSS__ConnectionString",
+            "SufiOSS__EfProvider",
+            "SufiIdentity__PersonaSeed__SeedCoreStaffRoles",
+            "SufiIdentity__PersonaSeed__BusinessPack",
+            "SufiIdentity__PersonaSeed__AdditionalPacks",
+            "SufiIdentity__PersonaSeed__AdditionalPacks__0"
+        };
+        var previous = names.ToDictionary(name => name, Environment.GetEnvironmentVariable);
+
+        try
+        {
+            var path = Path.Combine(directory.FullName, "oss-setup.json");
+            Environment.SetEnvironmentVariable("SufiOSS__AppUrl", "http://localhost:18080");
+            Environment.SetEnvironmentVariable("SufiOSS__ConnectionString", "Data Source=/app/data/sufioss.db");
+            Environment.SetEnvironmentVariable("SufiOSS__EfProvider", SufiOSSEfProviders.Sqlite);
+            Environment.SetEnvironmentVariable("SufiIdentity__PersonaSeed__SeedCoreStaffRoles", "false");
+            Environment.SetEnvironmentVariable("SufiIdentity__PersonaSeed__BusinessPack", " Clinic ");
+            Environment.SetEnvironmentVariable("SufiIdentity__PersonaSeed__AdditionalPacks", "retail");
+            Environment.SetEnvironmentVariable("SufiIdentity__PersonaSeed__AdditionalPacks__0", "agency");
+
+            Assert.True(SufiOSSHeadlessSetup.TryWriteFromEnvironment(path));
+            var loaded = SufiOSSSetupStore.Load(path);
+
+            Assert.NotNull(loaded);
+            Assert.False(loaded.PersonaSeed.SeedCoreStaffRoles);
+            Assert.Equal("clinic", loaded.PersonaSeed.BusinessPack);
+            Assert.Equal(["retail", "agency"], loaded.PersonaSeed.AdditionalPacks);
+        }
+        finally
+        {
+            foreach (var pair in previous)
+            {
+                Environment.SetEnvironmentVariable(pair.Key, pair.Value);
+            }
+
+            directory.Delete(recursive: true);
+        }
+    }
+
+    [Fact]
     public void Migrator_refuses_to_run_without_setup()
     {
         var migrator = ReadRepoFile("src/SufiChain.SufiPlatform.SufiOSS.DbMigrator/Program.cs");

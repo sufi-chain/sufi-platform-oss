@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Threading;
+using SufiChain.SufiPlatform.SufiOSS.Setup;
 using SufiChain.SufiPlatform.SufiOSS.Setup.Engine;
 
 namespace SufiChain.SufiPlatform.SufiOSS.Setup.Gui;
@@ -27,6 +28,17 @@ public sealed class MainWindow : Window
     private readonly ComboBox _database = new();
     private readonly TextBox _connection = new();
     private readonly StackPanel _connectionRow = new() { Spacing = 4 };
+    private readonly ComboBox _businessPack = new();
+    private readonly TextBox _additionalPacks = new()
+    {
+        Text = Environment.GetEnvironmentVariable("SUFIOSS_ADDITIONAL_PACKS")
+            ?? Environment.GetEnvironmentVariable("SufiIdentity__PersonaSeed__AdditionalPacks")
+            ?? ""
+    };
+    private readonly CheckBox _coreStaffRoles = new()
+    {
+        IsChecked = ReadCoreStaffRolesDefault()
+    };
     private readonly Button _start = new();
     private readonly TextBlock _title = new() { FontSize = 20, FontWeight = FontWeight.SemiBold };
     private readonly TextBlock _languageLabel = new();
@@ -35,15 +47,17 @@ public sealed class MainWindow : Window
     private readonly TextBlock _urlLabel = new();
     private readonly TextBlock _databaseLabel = new();
     private readonly TextBlock _connectionLabel = new();
+    private readonly TextBlock _businessPackLabel = new();
+    private readonly TextBlock _additionalPacksLabel = new();
     private readonly CheckBox _useDocker = new();
     private SetupTexts _texts = SetupTexts.En;
 
     public MainWindow()
     {
         Width = 460;
-        Height = 580;
+        Height = 740;
         MinWidth = 380;
-        MinHeight = 480;
+        MinHeight = 640;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
         CanResize = false;
 
@@ -76,6 +90,11 @@ public sealed class MainWindow : Window
                 _databaseLabel,
                 _database,
                 _connectionRow,
+                _businessPackLabel,
+                _businessPack,
+                _additionalPacksLabel,
+                _additionalPacks,
+                _coreStaffRoles,
                 _useDocker,
                 _start
             }
@@ -84,6 +103,7 @@ public sealed class MainWindow : Window
         _connectionRow.Children.Add(_connection);
         Content = root;
         ApplyLanguage();
+        SelectInitialPackFromEnvironment();
         Opened += async (_, _) => await CheckRequirementsAsync();
     }
 
@@ -105,10 +125,42 @@ public sealed class MainWindow : Window
         _urlLabel.Text = _texts.PublicUrl;
         _databaseLabel.Text = _texts.Database;
         _connectionLabel.Text = _texts.Connection;
+        _businessPackLabel.Text = _texts.BusinessPack;
+        _additionalPacksLabel.Text = _texts.AdditionalPacks;
+        _coreStaffRoles.Content = _texts.CoreStaffRoles;
+        RefreshPackItems();
         _useDocker.Content = _texts.UseDocker;
         _start.Content = _texts.Start;
         FlowDirection = SetupTexts.IsRightToLeft(code) ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
         ToggleConnection();
+    }
+
+    private void RefreshPackItems()
+    {
+        var selectedIndex = _businessPack.SelectedIndex;
+        var items = new List<string> { _texts.CoreOnly };
+        items.AddRange(SetupDefaults.BusinessPacks);
+        _businessPack.ItemsSource = items;
+        _businessPack.SelectedIndex = selectedIndex >= 0 && selectedIndex < items.Count ? selectedIndex : 0;
+    }
+
+    private void SelectInitialPackFromEnvironment()
+    {
+        var pack = SufiOSSPersonaSeedSettings.NormalizePackKey(
+            Environment.GetEnvironmentVariable("SufiIdentity__PersonaSeed__BusinessPack")
+            ?? Environment.GetEnvironmentVariable("SUFIOSS_BUSINESS_PACK"));
+        var index = Array.IndexOf(SetupDefaults.BusinessPacks, pack);
+        if (index >= 0)
+        {
+            _businessPack.SelectedIndex = index + 1;
+        }
+    }
+
+    private static bool ReadCoreStaffRolesDefault()
+    {
+        var raw = Environment.GetEnvironmentVariable("SufiIdentity__PersonaSeed__SeedCoreStaffRoles")
+            ?? Environment.GetEnvironmentVariable("SUFIOSS_CORE_STAFF_ROLES");
+        return string.IsNullOrWhiteSpace(raw) || !bool.TryParse(raw.Trim(), out var enabled) || enabled;
     }
 
     private void ToggleConnection()
@@ -151,6 +203,11 @@ public sealed class MainWindow : Window
         request.DisplayName = _displayName.Text ?? "";
         request.AppUrl = string.IsNullOrWhiteSpace(_appUrl.Text) ? "http://localhost:8080" : _appUrl.Text.Trim();
         request.Database = SetupDefaults.NormalizeDatabase(_database.SelectedItem as string);
+        request.BusinessPack = _businessPack.SelectedIndex > 0
+            ? SetupDefaults.BusinessPacks[_businessPack.SelectedIndex - 1]
+            : "";
+        request.AdditionalPacks = SufiOSSPersonaSeedSettings.ParsePackList(_additionalPacks.Text);
+        request.SeedCoreStaffRoles = _coreStaffRoles.IsChecked != false;
         request.UseDocker = _useDocker.IsChecked == true;
         request.ConnectionString = request.Database == SetupDatabases.Sqlite
             ? (request.UseDocker ? SetupDefaults.SqliteContainer : null)

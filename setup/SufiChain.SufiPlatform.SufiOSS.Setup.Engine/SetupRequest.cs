@@ -16,6 +16,12 @@ public sealed class SetupRequest
 
     public string? Qdrant { get; set; }
 
+    public bool SeedCoreStaffRoles { get; set; } = true;
+
+    public string BusinessPack { get; set; } = "";
+
+    public string[] AdditionalPacks { get; set; } = [];
+
     public string DataDirectory { get; set; } = "";
 
     public int HostPort { get; set; } = 8080;

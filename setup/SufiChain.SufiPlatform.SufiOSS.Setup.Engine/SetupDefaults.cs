@@ -11,6 +11,16 @@ public static class SetupDefaults
     public const string QdrantHost = "http://host.docker.internal:6334";
     public const string SqliteContainer = "Data Source=/app/data/sufioss.db;Default Timeout=30";
 
+    public static readonly string[] BusinessPacks =
+    [
+        "contractor",
+        "repairshop",
+        "clinic",
+        "propertymanager",
+        "agency",
+        "retail"
+    ];
+
     public static string NormalizeDatabase(string? value)
     {
         var raw = (value ?? SetupDatabases.Sqlite).Trim();
@@ -88,7 +98,17 @@ public static class SetupDefaults
                 ? SuggestedConnection(database)
                 : request.ConnectionString.Trim(),
             Redis = redis,
-            Qdrant = qdrant
+            Qdrant = qdrant,
+            PersonaSeed = new SufiOSSPersonaSeedSettings
+            {
+                SeedCoreStaffRoles = request.SeedCoreStaffRoles,
+                BusinessPack = SufiOSSPersonaSeedSettings.NormalizePackKey(request.BusinessPack),
+                AdditionalPacks = (request.AdditionalPacks ?? [])
+                    .Select(SufiOSSPersonaSeedSettings.NormalizePackKey)
+                    .Where(pack => pack.Length > 0)
+                    .Distinct(StringComparer.Ordinal)
+                    .ToList()
+            }
         };
     }
 

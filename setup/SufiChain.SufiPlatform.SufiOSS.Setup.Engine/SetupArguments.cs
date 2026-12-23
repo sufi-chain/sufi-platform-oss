@@ -1,3 +1,7 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+
 namespace SufiChain.SufiPlatform.SufiOSS.Setup.Engine;
 
 public static class SetupArguments
@@ -9,6 +13,13 @@ public static class SetupArguments
             Headless = headlessDefault || HasFlag(args, "--headless") || Environment.GetEnvironmentVariable("SUFIOSS_HEADLESS") == "1",
             SkipInstall = HasFlag(args, "--skip-install"),
             UseDocker = HasFlag(args, "--docker"),
+            SeedCoreStaffRoles = ParseCoreStaffRoles(args),
+            BusinessPack = SufiOSSPersonaSeedSettings.NormalizePackKey(First(
+                Value(args, "--pack"),
+                Environment.GetEnvironmentVariable("SUFIOSS_BUSINESS_PACK"),
+                Environment.GetEnvironmentVariable("SufiIdentity__PersonaSeed__BusinessPack"),
+                "")),
+            AdditionalPacks = ParseAdditionalPacks(args),
             HostExecutable = First(Value(args, "--host"), Environment.GetEnvironmentVariable("SUFIOSS_HOST"), "")!,
             MigratorExecutable = First(Value(args, "--migrator"), Environment.GetEnvironmentVariable("SUFIOSS_MIGRATOR"), "")!,
             OpenBrowser = !HasFlag(args, "--no-open"),
@@ -63,6 +74,51 @@ public static class SetupArguments
         }
 
         return null;
+    }
+
+    private static bool ParseCoreStaffRoles(string[] args)
+    {
+        if (HasFlag(args, "--no-core-staff-roles"))
+        {
+            return false;
+        }
+
+        var raw = First(
+            Value(args, "--core-staff-roles"),
+            Environment.GetEnvironmentVariable("SUFIOSS_CORE_STAFF_ROLES"),
+            Environment.GetEnvironmentVariable("SufiIdentity__PersonaSeed__SeedCoreStaffRoles"));
+
+        if (string.IsNullOrWhiteSpace(raw))
+        {
+            return true;
+        }
+
+        if (!bool.TryParse(raw.Trim(), out var enabled))
+        {
+            throw new InvalidOperationException($"Invalid core staff role value '{raw}'. Use true or false.");
+        }
+
+        return enabled;
+    }
+
+    private static string[] ParseAdditionalPacks(string[] args)
+    {
+        var packs = new List<string>(SufiOSSPersonaSeedSettings.ParsePackList(First(
+            Value(args, "--additional-packs"),
+            Environment.GetEnvironmentVariable("SUFIOSS_ADDITIONAL_PACKS"),
+            Environment.GetEnvironmentVariable("SufiIdentity__PersonaSeed__AdditionalPacks"))));
+
+        foreach (DictionaryEntry entry in Environment.GetEnvironmentVariables())
+        {
+            if (entry.Key is string name
+                && name.StartsWith("SufiIdentity__PersonaSeed__AdditionalPacks__", StringComparison.OrdinalIgnoreCase)
+                && entry.Value is string value)
+            {
+                packs.AddRange(SufiOSSPersonaSeedSettings.ParsePackList(value));
+            }
+        }
+
+        return packs.Distinct(StringComparer.Ordinal).ToArray();
     }
 
     private static string? First(params string?[] values)
