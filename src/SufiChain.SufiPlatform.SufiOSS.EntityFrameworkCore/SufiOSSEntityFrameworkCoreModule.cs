@@ -1,5 +1,7 @@
+using System.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using SufiChain.SufiPlatform.BlobDatabase.EntityFrameworkCore;
 using SufiChain.SufiPlatform.Calendar.EntityFrameworkCore;
 using SufiChain.SufiPlatform.Editions.EntityFrameworkCore;
@@ -7,6 +9,8 @@ using SufiChain.SufiPlatform.Features.EntityFrameworkCore;
 using SufiChain.SufiPlatform.FileManager.EntityFrameworkCore;
 using SufiChain.SufiPlatform.HelpDesk;
 using SufiChain.SufiPlatform.HelpDesk.KnowledgeBase;
+using SufiChain.SufiPlatform.HelpDesk.LiveChat;
+using SufiChain.SufiPlatform.HelpDesk.Ticketing;
 using SufiChain.SufiPlatform.Identity.EntityFrameworkCore;
 using SufiChain.SufiPlatform.Localization.EntityFrameworkCore;
 using SufiChain.SufiPlatform.Menus.EntityFrameworkCore;
@@ -16,6 +20,7 @@ using SufiChain.SufiPlatform.Permissions.EntityFrameworkCore;
 using SufiChain.SufiPlatform.Settings.EntityFrameworkCore;
 using SufiChain.SufiPlatform.ShortLinks.EntityFrameworkCore;
 using SufiChain.SufiPlatform.SufiCMS.EntityFrameworkCore;
+using SufiChain.SufiPlatform.SufiCom.Chat;
 using SufiChain.SufiPlatform.SufiCom.EntityFrameworkCore;
 using SufiChain.SufiPlatform.SufiCRM;
 using SufiChain.SufiPlatform.SufiCRM.Contacts;
@@ -31,6 +36,7 @@ using SufiChain.SufiPlatform.Tags.EntityFrameworkCore;
 using SufiChain.SufiPlatform.Tenants.EntityFrameworkCore;
 using Volo.Abp.EntityFrameworkCore;
 using Volo.Abp.Modularity;
+using Volo.Abp.Uow;
 
 namespace SufiChain.SufiPlatform.SufiOSS;
 
@@ -42,6 +48,7 @@ namespace SufiChain.SufiPlatform.SufiOSS;
     typeof(SufiFeaturesEntityFrameworkCoreModule),
     typeof(SufiPermissionsEntityFrameworkCoreModule),
     typeof(SufiComEntityFrameworkCoreModule),
+    typeof(SufiComChatEntityFrameworkCoreModule),
     typeof(SufiOpenIddictEntityFrameworkCoreModule),
     typeof(SufiEditionsEntityFrameworkCoreModule),
     typeof(SufiMenusEntityFrameworkCoreModule),
@@ -49,6 +56,8 @@ namespace SufiChain.SufiPlatform.SufiOSS;
     typeof(SufiBlobDatabaseEntityFrameworkCoreModule),
     typeof(HelpDeskEntityFrameworkCoreModule),
     typeof(HelpDeskKnowledgeBaseEntityFrameworkCoreModule),
+    typeof(HelpDeskTicketingEntityFrameworkCoreModule),
+    typeof(HelpDeskLiveChatEntityFrameworkCoreModule),
     typeof(SufiFormsEntityFrameworkCoreModule),
     typeof(SufiCMSEntityFrameworkCoreModule),
     typeof(SufiFileManagerEntityFrameworkCoreModule),
@@ -68,10 +77,25 @@ public class SufiOSSEntityFrameworkCoreModule : AbpModule
         var setup = SufiOSSSetupStore.Load();
         context.Services.AddTransient<ISufiPermissionsDbContext>(sp => sp.GetRequiredService<PermissionsDbContext>());
         context.Services.AddTransient<ISufiLocalizationDbContext>(sp => sp.GetRequiredService<LocalizationDbContext>());
+        context.Services.AddTransient<ISufiShortLinksDbContext>(sp => sp.GetRequiredService<ShortLinksDbContext>());
         Configure<AbpDbContextOptions>(options =>
         {
             options.Configure(builder => ApplyProvider(builder.DbContextOptions, setup));
         });
+        if (string.Equals(setup?.EfProvider, SufiOSSEfProviders.Sqlite, StringComparison.OrdinalIgnoreCase))
+        {
+            // Shared-file module DbContexts cannot each open a SQLite write
+            // transaction. Keep units of work non-transactional; SaveChanges
+            // still commits each DbContext, and WAL plus busy_timeout serialize writers.
+            Configure<AbpUnitOfWorkDefaultOptions>(options =>
+            {
+                options.TransactionBehavior = UnitOfWorkTransactionBehavior.Disabled;
+                options.IsolationLevel = IsolationLevel.ReadCommitted;
+            });
+            context.Services.TryAddSingleton<UnitOfWorkManager>();
+            context.Services.Replace(ServiceDescriptor.Singleton<IUnitOfWorkManager>(sp =>
+                new SufiOSSSqliteUnitOfWorkManager(sp.GetRequiredService<UnitOfWorkManager>())));
+        }
         context.Services.AddAbpDbContext<SufiOSSKnowledgeBaseDbContext>();
         Configure<Volo.Abp.Data.AbpDbConnectionOptions>(options =>
         {
@@ -99,6 +123,7 @@ public class SufiOSSEntityFrameworkCoreModule : AbpModule
         "SufiFeatures",
         "SufiPermissions",
         "SufiCom",
+        "SufiComChat",
         "SufiOpenIddict",
         "SufiEditions",
         "SufiMenus",
@@ -106,6 +131,8 @@ public class SufiOSSEntityFrameworkCoreModule : AbpModule
         "SufiBlobDatabase",
         "SufiHelpDesk",
         "SufiHelpDeskKnowledgeBase",
+        "SufiHelpDeskTicketing",
+        "SufiHelpDeskLiveChat",
         "SufiForms",
         "SufiCMS",
         "SufiFileManager",
@@ -136,6 +163,7 @@ public class SufiOSSEntityFrameworkCoreModule : AbpModule
                 break;
             case SufiOSSEfProviders.Sqlite:
                 builder.UseSqlite(connection);
+                builder.AddInterceptors(new SufiOSSSqliteBusyInterceptor());
                 break;
             default:
                 builder.UseSqlServer(connection);
@@ -145,12 +173,17 @@ public class SufiOSSEntityFrameworkCoreModule : AbpModule
 
     private static string WithSqliteBusyTimeout(string connection)
     {
-        if (connection.Contains("Data Source=", StringComparison.OrdinalIgnoreCase)
-            && !connection.Contains("Default Timeout=", StringComparison.OrdinalIgnoreCase))
+        if (!connection.Contains("Data Source=", StringComparison.OrdinalIgnoreCase))
         {
-            return connection.TrimEnd(';') + ";Default Timeout=30";
+            return connection;
         }
 
-        return connection;
+        var sqlite = connection.TrimEnd(';');
+        if (!sqlite.Contains("Default Timeout=", StringComparison.OrdinalIgnoreCase))
+        {
+            sqlite += ";Default Timeout=30";
+        }
+
+        return sqlite;
     }
 }
