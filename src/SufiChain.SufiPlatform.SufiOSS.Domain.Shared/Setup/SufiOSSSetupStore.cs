@@ -8,8 +8,18 @@ public static class SufiOSSSetupStore
 
     public static string ResolvePath(string? configuredPath = null)
     {
-        var path = string.IsNullOrWhiteSpace(configuredPath) ? DefaultPath : configuredPath;
-        return Path.IsPathRooted(path) ? path : Path.GetFullPath(path);
+        if (!string.IsNullOrWhiteSpace(configuredPath))
+        {
+            return Path.IsPathRooted(configuredPath) ? configuredPath : Path.GetFullPath(configuredPath);
+        }
+
+        var dataDirectory = Environment.GetEnvironmentVariable("SUFIOSS_DATA_DIR");
+        if (!string.IsNullOrWhiteSpace(dataDirectory))
+        {
+            return Path.GetFullPath(Path.Combine(dataDirectory, DefaultPath));
+        }
+
+        return Path.GetFullPath(DefaultPath);
     }
 
     public static bool Exists(string? configuredPath = null) => File.Exists(ResolvePath(configuredPath));

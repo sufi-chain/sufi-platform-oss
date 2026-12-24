@@ -37,25 +37,27 @@ public static class NativeProcess
         return process.ExitCode;
     }
 
-    public static Process Start(string executable, string workingDirectory, int port)
+    public static Process Start(string executable, string dataDirectory, int port)
     {
+        var executablePath = Path.GetFullPath(executable);
         var start = new ProcessStartInfo
         {
-            WorkingDirectory = workingDirectory,
+            WorkingDirectory = Path.GetDirectoryName(executablePath) ?? AppContext.BaseDirectory,
             UseShellExecute = false
         };
-        if (executable.EndsWith(".dll", StringComparison.OrdinalIgnoreCase))
+        if (executablePath.EndsWith(".dll", StringComparison.OrdinalIgnoreCase))
         {
             start.FileName = "dotnet";
-            start.ArgumentList.Add(executable);
+            start.ArgumentList.Add(executablePath);
         }
         else
         {
-            start.FileName = executable;
+            start.FileName = executablePath;
         }
 
         start.Environment["ASPNETCORE_URLS"] = $"http://127.0.0.1:{port}";
         start.Environment["ASPNETCORE_ENVIRONMENT"] = "Production";
+        start.Environment["SUFIOSS_DATA_DIR"] = Path.GetFullPath(dataDirectory);
         return Process.Start(start) ?? throw new InvalidOperationException("Could not start " + executable);
     }
 
