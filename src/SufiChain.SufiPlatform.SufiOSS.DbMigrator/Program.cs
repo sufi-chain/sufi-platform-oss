@@ -80,6 +80,9 @@ public class Program
             configuration["ConnectionStrings:SufiLocalization"] = connectionString;
             configuration["ConnectionStrings:SufiHelpDesk"] = connectionString;
             configuration["ConnectionStrings:SufiHelpDeskKnowledgeBase"] = connectionString;
+            configuration["ConnectionStrings:SufiComChat"] = connectionString;
+            configuration["ConnectionStrings:SufiHelpDeskTicketing"] = connectionString;
+            configuration["ConnectionStrings:SufiHelpDeskLiveChat"] = connectionString;
         }
 
         if (!string.IsNullOrWhiteSpace(setup.AppUrl))
@@ -107,12 +110,17 @@ public class Program
 
     private static string WithSqliteBusyTimeout(string connectionString)
     {
-        if (connectionString.Contains("Data Source=", StringComparison.OrdinalIgnoreCase)
-            && !connectionString.Contains("Default Timeout=", StringComparison.OrdinalIgnoreCase))
+        if (!connectionString.Contains("Data Source=", StringComparison.OrdinalIgnoreCase))
         {
-            return connectionString.TrimEnd(';') + ";Default Timeout=30";
+            return connectionString;
         }
 
-        return connectionString;
+        var sqlite = connectionString.TrimEnd(';');
+        if (!sqlite.Contains("Default Timeout=", StringComparison.OrdinalIgnoreCase))
+        {
+            sqlite += ";Default Timeout=30";
+        }
+
+        return sqlite;
     }
 }

@@ -1,4 +1,7 @@
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Hosting;
@@ -23,6 +26,9 @@ using SufiChain.SufiPlatform.FileManager.Blazor.Public;
 using SufiChain.SufiPlatform.FileManager.Blazor.Server;
 using SufiChain.SufiPlatform.HelpDesk;
 using SufiChain.SufiPlatform.HelpDesk.KnowledgeBase;
+using SufiChain.SufiPlatform.HelpDesk.LiveChat;
+using SufiChain.SufiPlatform.HelpDesk.LiveChat.Blazor;
+using SufiChain.SufiPlatform.HelpDesk.Ticketing;
 using SufiChain.SufiPlatform.Identity;
 using SufiChain.SufiPlatform.Identity.Blazor;
 using SufiChain.SufiPlatform.Identity.Blazor.Public;
@@ -41,9 +47,15 @@ using SufiChain.SufiPlatform.Settings.Blazor;
 using SufiChain.SufiPlatform.ShortLinks;
 using SufiChain.SufiPlatform.SufiCMS;
 using SufiChain.SufiPlatform.SufiCMS.Blazor.Server;
+using SufiChain.SufiPlatform.SufiCMS.Public.Blazor;
+using SufiChain.SufiPlatform.SufiCMS.Seo;
 using SufiChain.SufiPlatform.SufiCom;
 using SufiChain.SufiPlatform.SufiCom.Blazor.Public;
+using SufiChain.SufiPlatform.SufiCom.Chat;
 using SufiChain.SufiPlatform.SufiCom.Chat.Blazor.Public;
+using SufiChain.SufiPlatform.SufiCom.Chat.Blazor.Server;
+using SufiChain.SufiPlatform.SufiCom.Chat.Realtime;
+using SufiChain.SufiPlatform.SufiCom.Inbox;
 using SufiChain.SufiPlatform.SufiCRM;
 using SufiChain.SufiPlatform.SufiCRM.Contacts;
 using SufiChain.SufiPlatform.SufiFinance;
@@ -53,12 +65,16 @@ using SufiChain.SufiPlatform.SufiFinance.PaymentTransport;
 using SufiChain.SufiPlatform.SufiFinance.Payments;
 using SufiChain.SufiPlatform.SufiFinance.Wallets;
 using SufiChain.SufiPlatform.SufiForms;
+using SufiChain.SufiPlatform.SufiForms.Blazor.Public;
+using SufiChain.SufiPlatform.SufiForms.Blazor.Server;
 using SufiChain.SufiPlatform.Tags;
 using SufiChain.SufiPlatform.Tags.Blazor;
 using SufiChain.SufiPlatform.Tags.Blazor.Server;
 using SufiChain.SufiPlatform.UI.Localization;
 using SufiChain.SufiPlatform.UI.Routing;
+using SufiChain.SufiPlatform.Users;
 using SufiChain.SufiPlatform.Users.Blazor.Public;
+using SufiChain.SufiTheme;
 using SufiChain.SufiTheme.Blazor.Server;
 using Volo.Abp;
 using Volo.Abp.AspNetCore.Serilog;
@@ -81,6 +97,7 @@ namespace SufiChain.SufiPlatform.SufiOSS;
     typeof(SufiIdentityHttpApiModule),
     typeof(SufiIdentityBlazorModule),
     typeof(SufiIdentityBlazorPublicModule),
+    typeof(SufiUsersApplicationModule),
     typeof(SufiUsersBlazorPublicModule),
     typeof(SufiLocalizationApplicationModule),
     typeof(SufiLocalizationHttpApiModule),
@@ -117,14 +134,31 @@ namespace SufiChain.SufiPlatform.SufiOSS;
     typeof(HelpDeskKnowledgeBaseHttpApiModule),
     typeof(HelpDeskKnowledgeBaseBlazorModule),
     typeof(HelpDeskKnowledgeBaseBlazorServerModule),
+    typeof(HelpDeskKnowledgeBaseBlazorPublicModule),
+    typeof(HelpDeskTicketingApplicationModule),
+    typeof(HelpDeskTicketingHttpApiModule),
+    typeof(HelpDeskTicketingBlazorModule),
+    typeof(HelpDeskLiveChatApplicationModule),
+    typeof(HelpDeskLiveChatHttpApiModule),
+    typeof(HelpDeskLiveChatBlazorModule),
     typeof(SufiFormsApplicationModule),
+    typeof(SufiFormsHttpApiModule),
+    typeof(SufiFormsBlazorServerModule),
+    typeof(SufiFormsPublicBlazorModule),
     typeof(SufiComApplicationModule),
+    typeof(SufiComHttpApiModule),
+    typeof(SufiComAspNetCoreModule),
     typeof(SufiComForeignHostGatewayModule),
     typeof(SufiComBlazorPublicModule),
+    typeof(SufiComBlazorServerModule),
+    typeof(SufiComChatApplicationModule),
+    typeof(SufiComChatHttpApiModule),
     typeof(SufiComChatBlazorPublicModule),
+    typeof(SufiComChatBlazorServerModule),
     typeof(SufiCMSApplicationModule),
     typeof(SufiCMSHttpApiModule),
     typeof(SufiCMSBlazorServerModule),
+    typeof(SufiCMSPublicBlazorModule),
     typeof(SufiFileManagerApplicationModule),
     typeof(SufiFileManagerHttpApiModule),
     typeof(SufiFileManagerBlazorModule),
@@ -165,9 +199,33 @@ public class SufiOSSModule : AbpModule
 {
     public override void ConfigureServices(ServiceConfigurationContext context)
     {
+        context.Services.AddHttpContextAccessor();
         context.Services.AddRazorComponents()
             .AddInteractiveServerComponents();
         context.Services.Replace(ServiceDescriptor.Scoped<IPreferredLanguageService, SufiOSSPreferredLanguageService>());
+        Configure<SufiThemeBlazorOptions>(options =>
+        {
+            options.Layout = SufiLayouts.DualSidebar;
+            options.IconRailDarkMode = true;
+            options.ExpandOnHover = true;
+            options.IconRailHomeUrl = "/panel/dashboard";
+            options.MobileShortcuts.Add(new MobileMenuShortcut(
+                "SufiOSS.Home",
+                "Home",
+                "/panel/dashboard",
+                "home",
+                order: 0));
+        });
+        Configure<CookieAuthenticationOptions>(IdentityConstants.ApplicationScheme, options =>
+        {
+            options.LoginPath = "/account/login";
+            options.LogoutPath = "/account/logout";
+            options.AccessDeniedPath = "/account/access-denied";
+        });
+        Configure<SufiRouterOptions>(options =>
+        {
+            options.AdditionalAssemblies.Remove(typeof(SufiAccountBlazorModule).Assembly);
+        });
         SufiOSSHostOnlyEnforcement.Apply(context);
     }
 
@@ -199,6 +257,10 @@ public class SufiOSSModule : AbpModule
         app.UseAbpRequestLocalization();
         app.UseCorrelationId();
         app.UseStaticFiles();
+        app.UseSufiCMSDelivery();
+        app.UseSufiCMSPublicCutover();
+        app.UseSufiCMSSeoEndpoints();
+        app.UseSufiCMSRedirects();
         app.UseRouting();
         app.UseAuthentication();
         app.UseUnitOfWork();
@@ -210,10 +272,12 @@ public class SufiOSSModule : AbpModule
                 .GetRequiredService<IOptions<SufiRouterOptions>>()
                 .Value;
             var assemblies = routerOptions.AdditionalAssemblies
-                .Append(typeof(SufiAccountBlazorModule).Assembly)
+                .Where(assembly => assembly != typeof(SufiAccountBlazorModule).Assembly)
                 .Where(assembly => !SufiOSSHostOnly.IsTenantOnboardingAssembly(assembly.GetName().Name))
                 .Distinct()
                 .ToArray();
+            endpoints.MapChatHub();
+            endpoints.MapInboxHub();
             endpoints.MapRazorComponents<App>()
                 .AddInteractiveServerRenderMode()
                 .AddAdditionalAssemblies(assemblies);

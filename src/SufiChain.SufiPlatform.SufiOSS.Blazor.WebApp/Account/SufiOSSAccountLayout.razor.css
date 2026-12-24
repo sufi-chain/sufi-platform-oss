@@ -1,0 +1,482 @@
+.sufi-platform-account-shell {
+    --account-canvas: #f4f6f8;
+    --account-text: #0f172a;
+    --account-text-muted: #475569;
+    --account-text-dim: #64748b;
+    --account-border: rgb(15 23 42 / 12%);
+    --account-border-strong: rgb(15 23 42 / 20%);
+    --account-surface: #ffffff;
+    --account-surface-input: #f8fafc;
+    --account-primary: var(--sb-color-primary);
+    --account-link: var(--sb-color-primary);
+    --account-focus: #93c5fd;
+    --account-grid: rgb(15 23 42 / 7%);
+    --account-glow: rgb(0 103 165 / 16%);
+    --account-tool-bg: rgb(255 255 255 / 78%);
+    --account-tool-text: #0f172a;
+    --account-shadow: 0 1.1rem 2.4rem rgb(15 23 42 / 8%);
+    color-scheme: light;
+    height: 100vh;
+    height: 100dvh;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: clip;
+    overflow-y: auto;
+    background: var(--account-canvas);
+    color: var(--account-text);
+}
+
+.sufi-platform-account-shell--dark,
+html.sufi-theme-dark .sufi-platform-account-shell {
+    --account-canvas: #07090d;
+    --account-text: #f4f7fb;
+    --account-text-muted: #9aa6b8;
+    --account-text-dim: #7d8a9c;
+    --account-border: rgb(255 255 255 / 10%);
+    --account-border-strong: rgb(255 255 255 / 18%);
+    --account-surface: #10141c;
+    --account-surface-input: #0c1017;
+    --account-link: #8ec5ff;
+    --account-grid: rgb(255 255 255 / 5%);
+    --account-glow: rgb(0 103 165 / 28%);
+    --account-tool-bg: rgb(16 20 28 / 78%);
+    --account-tool-text: #f4f7fb;
+    --account-shadow: 0 1.2rem 2.8rem rgb(0 0 0 / 38%);
+    color-scheme: dark;
+}
+
+.sufi-platform-account-stage {
+    position: relative;
+    min-height: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.sufi-platform-account-visual {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background-color: var(--account-canvas);
+}
+
+.sufi-platform-account-visual__grid,
+.sufi-platform-account-visual__glow,
+.sufi-platform-account-visual__shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.sufi-platform-account-visual__grid {
+    background-image:
+        linear-gradient(var(--account-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--account-grid) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 42%, #000 20%, transparent 78%);
+}
+
+.sufi-platform-account-visual__glow {
+    background:
+        radial-gradient(ellipse 42% 34% at 50% 38%, var(--account-glow), transparent 70%),
+        radial-gradient(ellipse 28% 22% at 50% 100%, rgb(0 103 165 / 10%), transparent 72%);
+}
+
+.sufi-platform-account-visual__shade {
+    background: transparent;
+}
+
+.sufi-platform-account-visual--custom {
+    background-image: var(--sufi-platform-account-bg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+}
+
+.sufi-platform-account-visual--custom .sufi-platform-account-visual__grid,
+.sufi-platform-account-visual--custom .sufi-platform-account-visual__glow {
+    opacity: 0.28;
+}
+
+.sufi-platform-account-visual--custom .sufi-platform-account-visual__shade {
+    background: linear-gradient(180deg, rgb(7 9 13 / 42%) 0%, rgb(7 9 13 / 28%) 100%);
+}
+
+.sufi-platform-account-shell--light .sufi-platform-account-visual--custom .sufi-platform-account-visual__shade {
+    background: linear-gradient(180deg, rgb(244 246 248 / 46%) 0%, rgb(244 246 248 / 30%) 100%);
+}
+
+.sufi-platform-account-overlay {
+    position: relative;
+    z-index: 1;
+    min-height: 100dvh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    max-width: 100%;
+    min-width: 0;
+    padding: clamp(1rem, 2.4vw, 1.75rem) clamp(1rem, 3vw, 2rem) clamp(1rem, 2vw, 1.5rem);
+}
+
+.sufi-platform-account-tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    z-index: var(--sb-z-menu, 1300);
+}
+
+.sufi-platform-account-tools ::deep .sb-button.sb-button--ghost.sb-button--sm {
+    height: 2.5rem;
+    min-height: 2.5rem;
+    padding-inline: 0.85rem;
+    border-radius: 999px;
+    color: var(--account-tool-text);
+    background: var(--account-tool-bg);
+    border: 1px solid var(--account-border);
+    box-shadow: none;
+    backdrop-filter: blur(12px);
+}
+
+.sufi-platform-account-tools ::deep .sb-button.sb-button--ghost.sb-button--sm:hover:not(:disabled) {
+    color: var(--account-tool-text);
+    background: var(--account-surface);
+    border-color: var(--account-border-strong);
+}
+
+.sufi-platform-account-tools__language ::deep .sb-button.sb-button--ghost.sb-button--sm::after {
+    content: "";
+    width: 0.38rem;
+    height: 0.38rem;
+    margin-inline-start: 0.15rem;
+    border-inline-end: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg) translateY(-0.12rem);
+}
+
+.sufi-platform-account-tools__theme ::deep .sb-button.sb-button--ghost.sb-button--sm {
+    width: 2.5rem;
+    min-width: 2.5rem;
+    padding-inline: 0;
+}
+
+.sufi-platform-account-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.15rem;
+    padding: 1rem 0 0.5rem;
+}
+
+.sufi-platform-account-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+    text-align: center;
+}
+
+.sufi-platform-account-brand__logo {
+    display: block;
+    width: 2.5rem;
+    height: 2.5rem;
+    object-fit: contain;
+}
+
+.sufi-platform-account-brand__mark {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.7rem;
+    border: 1px solid var(--account-border-strong);
+    background: var(--account-surface);
+    color: var(--account-primary);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+.sufi-platform-account-brand__name {
+    margin: 0;
+    color: var(--account-text);
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.sufi-platform-account-card {
+    width: min(100%, 24rem);
+    max-width: 100%;
+    min-width: 0;
+    margin: 0 auto;
+    box-sizing: border-box;
+    padding: 1.4rem 1.25rem 1.2rem;
+    border-radius: 1rem;
+    background: var(--account-surface);
+    border: 1px solid var(--account-border);
+    box-shadow: var(--account-shadow);
+    color: var(--account-text);
+}
+
+.sufi-platform-account-card ::deep .account-page {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    color: var(--account-text);
+}
+
+.sufi-platform-account-card ::deep .sb-stack--row,
+.sufi-platform-account-card ::deep form,
+.sufi-platform-account-card ::deep .sb-text,
+.sufi-platform-account-card ::deep h1,
+.sufi-platform-account-card ::deep h2,
+.sufi-platform-account-card ::deep label {
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.sufi-platform-account-card ::deep .sb-stack--row {
+    flex-wrap: wrap;
+}
+
+.sufi-platform-account-card ::deep .account-signin__stack,
+.sufi-platform-account-card ::deep .w-full {
+    width: 100%;
+}
+
+.sufi-platform-account-card ::deep .sb-heading,
+.sufi-platform-account-card ::deep h1,
+.sufi-platform-account-card ::deep h2,
+.sufi-platform-account-card ::deep h3,
+.sufi-platform-account-card ::deep .sb-text,
+.sufi-platform-account-card ::deep label,
+.sufi-platform-account-card ::deep .sb-form-field__label,
+.sufi-platform-account-card ::deep .sb-checkbox__label {
+    color: var(--account-text);
+}
+
+.sufi-platform-account-card ::deep .account-signin__intro,
+.sufi-platform-account-card ::deep .account-page > .sb-stack > .sb-heading,
+.sufi-platform-account-card ::deep .account-page .sb-heading {
+    text-align: center;
+}
+
+.sufi-platform-account-card ::deep .account-signin__intro .sb-heading,
+.sufi-platform-account-card ::deep .account-page .sb-heading {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-align: center;
+}
+
+.sufi-platform-account-card ::deep .account-signin__lead,
+.sufi-platform-account-card ::deep .account-page .sb-text--muted {
+    margin: 0.3rem 0 0;
+    color: var(--account-text-muted);
+    font-size: 0.92rem;
+    text-align: center;
+}
+
+.sufi-platform-account-card ::deep .sb-form-field__label {
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.sufi-platform-account-card ::deep .sb-text--muted,
+.sufi-platform-account-card ::deep .sb-text-field__helper {
+    color: var(--account-text-muted);
+}
+
+.sufi-platform-account-card ::deep .sb-text-field,
+.sufi-platform-account-card ::deep .sb-select-trigger {
+    min-height: 2.85rem;
+    height: 2.85rem;
+    border-radius: 0.7rem;
+    border-color: var(--account-border-strong);
+    background-color: var(--account-surface-input);
+    color: var(--account-text);
+}
+
+.sufi-platform-account-card ::deep .sb-text-field__input,
+.sufi-platform-account-card ::deep .sb-select-trigger__main,
+.sufi-platform-account-card ::deep .sb-select-trigger__value {
+    color: var(--account-text);
+}
+
+.sufi-platform-account-card ::deep .sb-text-field__input::placeholder {
+    color: var(--account-text-dim);
+    opacity: 1;
+}
+
+.sufi-platform-account-card ::deep .sb-text-field__adornment,
+.sufi-platform-account-card ::deep .sb-text-field__clear,
+.sufi-platform-account-card ::deep .sb-text-field__toggle-password,
+.sufi-platform-account-card ::deep .sb-select-trigger__icon {
+    color: var(--account-text-muted);
+}
+
+.sufi-platform-account-card ::deep input:-webkit-autofill,
+.sufi-platform-account-card ::deep input:-webkit-autofill:hover,
+.sufi-platform-account-card ::deep input:-webkit-autofill:focus,
+.sufi-platform-account-card ::deep input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px var(--account-surface-input) inset !important;
+    -webkit-text-fill-color: var(--account-text) !important;
+    caret-color: var(--account-text);
+}
+
+.sufi-platform-account-card ::deep .sb-text-field:focus-within,
+.sufi-platform-account-card ::deep .sb-select-trigger:focus-within {
+    border-color: #1e3a8a;
+    outline: 2px solid #1e3a8a;
+    outline-offset: 1px;
+    box-shadow: 0 0 0 4px #93c5fd;
+}
+
+.sufi-platform-account-card ::deep .sb-checkbox__box {
+    border-color: var(--account-border-strong);
+    background-color: transparent;
+}
+
+.sufi-platform-account-card ::deep .sb-checkbox--checked .sb-checkbox__box {
+    border-color: var(--account-primary);
+    background-color: var(--account-primary);
+}
+
+.sufi-platform-account-card ::deep .account-login-options {
+    width: 100%;
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+}
+
+.sufi-platform-account-card ::deep .sb-button.sb-button--primary {
+    min-height: 2.75rem;
+    border-radius: 0.7rem;
+    border-color: transparent;
+    font-weight: 600;
+    color: #fff;
+    background: var(--account-primary);
+}
+
+.sufi-platform-account-card ::deep .sb-button.sb-button--primary:hover:not(:disabled) {
+    color: #fff;
+    background: var(--sb-color-primary-hover, var(--account-primary));
+}
+
+.sufi-platform-account-shell--rtl .sufi-platform-account-card ::deep .account-signin__forward {
+    display: inline-flex;
+    transform: scaleX(-1);
+}
+
+.sufi-platform-account-card ::deep .account-or {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    color: var(--account-text-muted);
+    font-size: 0.85rem;
+    text-transform: lowercase;
+}
+
+.sufi-platform-account-card ::deep .account-or::before,
+.sufi-platform-account-card ::deep .account-or::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--account-border);
+}
+
+.sufi-platform-account-card ::deep a {
+    color: var(--account-link);
+    font-weight: 600;
+}
+
+.sufi-platform-account-card ::deep a:focus-visible,
+.sufi-platform-account-tools ::deep .sb-button:focus-visible {
+    outline: 2px solid var(--account-focus);
+    outline-offset: 3px;
+}
+
+.sufi-platform-account-card ::deep .account-provider-list {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.sufi-platform-account-card ::deep .account-provider-list > * {
+    flex: 1 1 9.5rem;
+    min-width: 0;
+}
+
+.sufi-platform-account-card ::deep .sb-button--outline.sb-button--secondary {
+    border-color: var(--account-border-strong);
+    color: var(--account-text);
+    background: transparent;
+}
+
+.sufi-platform-account-tenant-selector {
+    margin-top: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.sufi-platform-account-tenant-selector__label {
+    font-size: 0.875rem;
+    color: var(--account-text-muted);
+}
+
+.sufi-platform-account-tenant-selector__label strong {
+    color: var(--account-text);
+}
+
+.sufi-platform-account-footer {
+    width: min(100%, 36rem);
+    margin: 0.15rem auto 0;
+    color: var(--account-text-muted);
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.sufi-platform-account-footer ::deep .sufi-footer__link {
+    color: var(--account-text);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+@media (max-width: 720px) {
+    .sufi-platform-account-overlay {
+        padding-inline: 0.85rem;
+    }
+
+    .sufi-platform-account-body {
+        gap: 1rem;
+        justify-content: center;
+    }
+
+    .sufi-platform-account-card {
+        padding: 1.2rem 1rem 1.05rem;
+        border-radius: 0.9rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sufi-platform-account-tools ::deep .sb-button,
+    .sufi-platform-account-card ::deep .sb-button,
+    .sufi-platform-account-card ::deep .sb-text-field {
+        transition: none;
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .sufi-platform-account-tools ::deep .sb-button.sb-button--ghost.sb-button--sm {
+        backdrop-filter: none;
+        background: var(--account-surface);
+    }
+}

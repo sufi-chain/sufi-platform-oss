@@ -1,17 +1,108 @@
 @using Microsoft.AspNetCore.Components.Authorization
 @using Microsoft.AspNetCore.Components.Routing
+@using Microsoft.Extensions.Localization
 @using Microsoft.Extensions.Options
+@using SufiChain.SufiPlatform.UI.Blazor.Components
+@using SufiChain.SufiPlatform.UI.Layout
+@using SufiChain.SufiPlatform.UI.Localization
 @using SufiChain.SufiPlatform.UI.Routing
+@using SufiChain.SufiPlatform.SufiOSS.Zones
+@using SufiChain.SufiBlazor.Components.Actions
 @inject IOptions<SufiRouterOptions> RouterOptions
+@inject ISufiOSSZoneLayoutResolver ZoneResolver
+@inject IStringLocalizer<SufiFrameworkResource> L
+@inject NavigationManager Navigation
+@inject IPageLayoutNavigation LayoutNavigation
+@implements IDisposable
 
+<CascadingValue Name="SufiResolvedThemeIsDark" Value="@ResolvedThemeIsDark">
+<SufiValidationCascade>
 <CascadingAuthenticationState>
     <Router AppAssembly="typeof(Routes).Assembly" AdditionalAssemblies="RouterOptions.Value.AdditionalAssemblies">
         <Found Context="routeData">
-            <AuthorizeRouteView RouteData="routeData" />
+            <ErrorBoundary>
+                <ChildContent>
+                    <AuthorizeRouteView RouteData="routeData" DefaultLayout="@ZoneResolver.Resolve(Navigation.Uri)">
+                        <NotAuthorized>
+                            @if (context.User.Identity?.IsAuthenticated != true)
+                            {
+                                <RedirectToLogin />
+                            }
+                            else
+                            {
+                                <SufiErrorPage StatusCode="403"
+                                               Title="@L["NotAuthorized"]"
+                                               Message="@L["NotAuthorizedMessage"]"
+                                               HomeUrl="/panel/dashboard"
+                                               HomeText="@L["BackToHome"]"
+                                               ShowReload="false" />
+                            }
+                        </NotAuthorized>
+                    </AuthorizeRouteView>
+                </ChildContent>
+                <ErrorContent>
+                    <SufiErrorPage StatusCode="500"
+                                   Title="@L["AnErrorOccurred"]"
+                                   Message="@L["AnErrorOccurred"]"
+                                   HomeUrl="/"
+                                   ShowReload="true" />
+                </ErrorContent>
+            </ErrorBoundary>
             <FocusOnNavigate RouteData="routeData" Selector="h1" />
         </Found>
         <NotFound>
-            <p>Not found</p>
+            <PageTitle>@(IsAccessDeniedRequest() ? L["NotAuthorized"] : L["PageNotFound"])</PageTitle>
+            <LayoutView Layout="@ZoneResolver.Resolve(Navigation.Uri)">
+                @if (IsAccessDeniedRequest())
+                {
+                    <SufiErrorPage StatusCode="403"
+                                   Title="@L["NotAuthorized"]"
+                                   Message="@L["NotAuthorizedMessage"]"
+                                   ShowGoBack="true"
+                                   ShowReload="false" />
+                }
+                else
+                {
+                    <SufiErrorPage StatusCode="404"
+                                   Title="@L["PageNotFound"]"
+                                   Message="@L["PageNotFoundMessage"]"
+                                   ShowGoBack="true"
+                                   ShowReload="false" />
+                }
+            </LayoutView>
         </NotFound>
     </Router>
 </CascadingAuthenticationState>
+</SufiValidationCascade>
+</CascadingValue>
+
+@code {
+    [Parameter] public bool? ResolvedThemeIsDark { get; set; }
+
+    protected override void OnInitialized()
+    {
+        Navigation.LocationChanged += OnLayoutNavigation;
+    }
+
+    private void OnLayoutNavigation(object? sender, LocationChangedEventArgs e)
+    {
+        LayoutNavigation.BeginNavigation();
+    }
+
+    public void Dispose()
+    {
+        Navigation.LocationChanged -= OnLayoutNavigation;
+    }
+
+    private bool IsAccessDeniedRequest()
+    {
+        if (!Uri.TryCreate(Navigation.Uri, UriKind.Absolute, out var uri))
+        {
+            return false;
+        }
+
+        var path = uri.AbsolutePath.TrimEnd('/');
+        return path.Equals("/account/access-denied", StringComparison.OrdinalIgnoreCase)
+            || path.Equals("/accessdenied", StringComparison.OrdinalIgnoreCase);
+    }
+}

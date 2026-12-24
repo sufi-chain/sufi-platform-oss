@@ -6,6 +6,8 @@ using SufiChain.SufiPlatform.Features.MongoDB;
 using SufiChain.SufiPlatform.FileManager;
 using SufiChain.SufiPlatform.HelpDesk;
 using SufiChain.SufiPlatform.HelpDesk.KnowledgeBase;
+using SufiChain.SufiPlatform.HelpDesk.LiveChat;
+using SufiChain.SufiPlatform.HelpDesk.Ticketing;
 using SufiChain.SufiPlatform.Identity.MongoDB;
 using SufiChain.SufiPlatform.Localization;
 using SufiChain.SufiPlatform.Menus.MongoDB;
@@ -15,6 +17,7 @@ using SufiChain.SufiPlatform.Permissions.MongoDB;
 using SufiChain.SufiPlatform.Settings.MongoDB;
 using SufiChain.SufiPlatform.ShortLinks.MongoDB;
 using SufiChain.SufiPlatform.SufiCMS.MongoDB;
+using SufiChain.SufiPlatform.SufiCom.Chat;
 using SufiChain.SufiPlatform.SufiCom.MongoDB;
 using SufiChain.SufiPlatform.SufiCRM;
 using SufiChain.SufiPlatform.SufiCRM.Contacts;
@@ -42,11 +45,14 @@ namespace SufiChain.SufiPlatform.SufiOSS;
     typeof(SufiOpenIddictMongoDbModule),
     typeof(SufiEditionsMongoDbModule),
     typeof(SufiComMongoDbModule),
+    typeof(SufiComChatMongoDbModule),
     typeof(SufiMenusMongoDbModule),
     typeof(SufiTagsMongoDbModule),
     typeof(SufiBlobDatabaseMongoDbModule),
     typeof(HelpDeskMongoDbModule),
     typeof(HelpDeskKnowledgeBaseMongoDbModule),
+    typeof(HelpDeskTicketingMongoDbModule),
+    typeof(HelpDeskLiveChatMongoDbModule),
     typeof(SufiFormsMongoDbModule),
     typeof(SufiCMSMongoDbModule),
     typeof(SufiFileManagerMongoDbModule),
@@ -75,6 +81,9 @@ public class SufiOSSMongoDbModule : AbpModule
             options.ConnectionStrings["SufiLocalization"] = connection;
             options.ConnectionStrings["SufiHelpDesk"] = connection;
             options.ConnectionStrings["SufiHelpDeskKnowledgeBase"] = connection;
+            options.ConnectionStrings["SufiComChat"] = connection;
+            options.ConnectionStrings["SufiHelpDeskTicketing"] = connection;
+            options.ConnectionStrings["SufiHelpDeskLiveChat"] = connection;
         });
     }
 }

@@ -1,0 +1,100 @@
+@namespace SufiChain.SufiPlatform.SufiOSS.Account
+@using System.Globalization
+@using SufiChain.SufiPlatform.UI.Blazor.Components
+@using SufiChain.SufiPlatform.UI.Blazor.Components.LanguageSwitch
+@using SufiChain.SufiPlatform.UI.Blazor.Components.ThemeSwitch
+@using SufiChain.SufiPlatform.UI.Branding
+@using SufiChain.SufiBlazor.Components
+@using SufiChain.SufiBlazor.Theming
+@using SufiChain.SufiTheme.Blazor.Components.Layout
+@inherits LayoutComponentBase
+@inject IBrandingProvider BrandingProvider
+
+<SbThemeProvider Theme="@_theme" Direction="@_direction">
+    <main class="@AccountShellClass">
+        <section class="sufi-platform-account-stage" aria-label="@BrandingProvider.AppName">
+            <div class="sufi-platform-account-visual" aria-hidden="true">
+                <div class="sufi-platform-account-visual__grid"></div>
+                <div class="sufi-platform-account-visual__glow"></div>
+                <div class="sufi-platform-account-visual__shade"></div>
+            </div>
+
+            <div class="sufi-platform-account-overlay">
+                <div class="sufi-platform-account-tools">
+                    <div class="sufi-platform-account-tools__language">
+                        <SufiLanguageSwitch Placement="SbPlacement.BottomStart" />
+                    </div>
+                    <div class="sufi-platform-account-tools__theme">
+                        <SufiThemeSwitch Placement="SbPlacement.BottomEnd" />
+                    </div>
+                </div>
+
+                <div class="sufi-platform-account-body">
+                    <div class="sufi-platform-account-brand">
+                        @if (!string.IsNullOrWhiteSpace(AccountLogoUrl))
+                        {
+                            <img class="sufi-platform-account-brand__logo"
+                                 src="@AccountLogoUrl"
+                                 alt="" />
+                        }
+                        else
+                        {
+                            <span class="sufi-platform-account-brand__mark" aria-hidden="true">@AccountMarkLetter</span>
+                        }
+                        <p class="sufi-platform-account-brand__name">@BrandingProvider.AppName</p>
+                    </div>
+
+                    <section class="sufi-platform-account-card">
+                        <SufiPageAlert />
+                        @Body
+                    </section>
+
+                    <footer class="sufi-platform-account-footer">
+                        <SufiFooterCopyright />
+                    </footer>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <SufiOverlayHost />
+</SbThemeProvider>
+
+@code {
+    [CascadingParameter(Name = "SufiResolvedThemeIsDark")]
+    public bool? ResolvedThemeIsDark { get; set; }
+
+    private SbTheme _theme = SbTheme.Light;
+    private SbDirection _direction = SbDirection.Ltr;
+
+    private string AccountShellClass =>
+        _theme.IsDark
+            ? "sufi-platform-account-shell sufi-platform-account-shell--dark"
+            : "sufi-platform-account-shell sufi-platform-account-shell--light";
+
+    private string? AccountLogoUrl =>
+        _theme.IsDark
+            ? FirstNonEmpty(BrandingProvider.LogoReverseUrl, BrandingProvider.LogoUrl)
+            : FirstNonEmpty(BrandingProvider.LogoUrl, BrandingProvider.LogoReverseUrl);
+
+    private string AccountMarkLetter
+    {
+        get
+        {
+            var name = BrandingProvider.AppName?.Trim();
+            return string.IsNullOrEmpty(name)
+                ? "S"
+                : char.ToUpperInvariant(name[0]).ToString();
+        }
+    }
+
+    protected override void OnInitialized()
+    {
+        var culture = CultureInfo.CurrentUICulture;
+        _direction = culture.TextInfo.IsRightToLeft ? SbDirection.Rtl : SbDirection.Ltr;
+        _theme = ResolvedThemeIsDark == true ? SbTheme.Dark : SbTheme.Light;
+    }
+
+    private static string? FirstNonEmpty(string? first, string? second) =>
+        !string.IsNullOrWhiteSpace(first) ? first : (!string.IsNullOrWhiteSpace(second) ? second : null);
+}

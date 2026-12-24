@@ -1,18 +1,50 @@
+@using System.Globalization
+@using Microsoft.AspNetCore.Localization
 @using SufiChain.SufiTheme.Blazor.Server.Bundling
+@using SufiChain.SufiPlatform.UI.Blazor.Server.Components
+@using SufiChain.SufiPlatform.UI.Branding
 @using static Microsoft.AspNetCore.Components.Web.RenderMode
+@inject IBrandingProvider BrandingProvider
+@inject IHttpContextAccessor HttpContextAccessor
+@{
+    var request = HttpContextAccessor.HttpContext?.Request;
+    var cookieCulture = request?.Cookies[CookieRequestCultureProvider.DefaultCookieName];
+    var parsedCookie = string.IsNullOrWhiteSpace(cookieCulture)
+        ? null
+        : CookieRequestCultureProvider.ParseCookieValue(cookieCulture);
+    var cultureName = parsedCookie?.UICultures.FirstOrDefault().Value
+        ?? CultureInfo.CurrentUICulture.Name;
+    var culture = CultureInfo.GetCultureInfo(string.IsNullOrWhiteSpace(cultureName) ? "en" : cultureName);
+    var documentLang = culture.TwoLetterISOLanguageName;
+    var rtl = culture.TextInfo.IsRightToLeft ? "rtl" : "ltr";
+    var themeCookie = request?.Cookies["sufi-theme-resolved"];
+    bool? resolvedThemeIsDark = string.Equals(themeCookie, "Dark", StringComparison.OrdinalIgnoreCase)
+        ? true
+        : string.Equals(themeCookie, "Light", StringComparison.OrdinalIgnoreCase)
+            ? false
+            : null;
+    var themeClass = resolvedThemeIsDark switch
+    {
+        true => "sufi-theme-dark",
+        false => "sufi-theme-light",
+        _ => null
+    };
+}
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="@documentLang" dir="@rtl" class="@themeClass">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@BrandingProvider.AppName</title>
     <base href="/" />
     <SufiStyles BundleName="@BlazorSufiThemeBundles.Styles.Global" />
     <link rel="stylesheet" href="@Assets["SufiChain.SufiPlatform.SufiOSS.Blazor.WebApp.styles.css"]" />
     <HeadOutlet @rendermode="InteractiveServer" />
 </head>
 <body>
-    <Routes @rendermode="InteractiveServer" />
+    <Routes @rendermode="InteractiveServer" ResolvedThemeIsDark="@resolvedThemeIsDark" />
+    <div id="components-reconnect-modal" style="display:none"></div>
     <SufiScripts BundleName="@BlazorSufiThemeBundles.Scripts.Global" />
     <script src="@Assets["_framework/blazor.web.js"]"></script>
 </body>

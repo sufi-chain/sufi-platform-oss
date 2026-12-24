@@ -67,16 +67,22 @@ public class Program
         if (!string.IsNullOrWhiteSpace(setup.ConnectionString))
         {
             var connectionString = setup.ConnectionString;
-            if (connectionString.Contains("Data Source=", StringComparison.OrdinalIgnoreCase)
-                && !connectionString.Contains("Default Timeout=", StringComparison.OrdinalIgnoreCase))
+            if (connectionString.Contains("Data Source=", StringComparison.OrdinalIgnoreCase))
             {
-                connectionString = connectionString.TrimEnd(';') + ";Default Timeout=30";
+                connectionString = connectionString.TrimEnd(';');
+                if (!connectionString.Contains("Default Timeout=", StringComparison.OrdinalIgnoreCase))
+                {
+                    connectionString += ";Default Timeout=30";
+                }
             }
 
             configuration["ConnectionStrings:Default"] = connectionString;
             configuration["ConnectionStrings:SufiLocalization"] = connectionString;
             configuration["ConnectionStrings:SufiHelpDesk"] = connectionString;
             configuration["ConnectionStrings:SufiHelpDeskKnowledgeBase"] = connectionString;
+            configuration["ConnectionStrings:SufiComChat"] = connectionString;
+            configuration["ConnectionStrings:SufiHelpDeskTicketing"] = connectionString;
+            configuration["ConnectionStrings:SufiHelpDeskLiveChat"] = connectionString;
         }
 
         if (!string.IsNullOrWhiteSpace(setup.AppUrl))
