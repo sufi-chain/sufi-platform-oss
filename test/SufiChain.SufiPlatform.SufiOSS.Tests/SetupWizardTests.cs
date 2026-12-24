@@ -200,6 +200,56 @@ public class SetupWizardTests
     }
 
     [Fact]
+    public void Setup_store_reads_the_data_directory_environment()
+    {
+        var directory = Directory.CreateTempSubdirectory("sufi-oss-data-dir-");
+        var previous = Environment.GetEnvironmentVariable("SUFIOSS_DATA_DIR");
+        try
+        {
+            Environment.SetEnvironmentVariable("SUFIOSS_DATA_DIR", directory.FullName);
+            var expected = Path.GetFullPath(Path.Combine(directory.FullName, "data", "oss-setup.json"));
+            Assert.Equal(expected, SufiOSSSetupStore.ResolvePath());
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable("SUFIOSS_DATA_DIR", previous);
+            directory.Delete(recursive: true);
+        }
+    }
+
+    [Fact]
+    public void Native_process_starts_from_the_published_folder()
+    {
+        var native = ReadRepoFile("setup/SufiChain.SufiPlatform.SufiOSS.Setup.Engine/NativeProcess.cs");
+        Assert.Contains("Path.GetDirectoryName(executablePath)", native, StringComparison.Ordinal);
+        Assert.Contains("SUFIOSS_DATA_DIR", native, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Sqlite_units_of_work_stay_non_transactional()
+    {
+        var module = ReadRepoFile("src/SufiChain.SufiPlatform.SufiOSS.EntityFrameworkCore/SufiOSSEntityFrameworkCoreModule.cs");
+        var manager = ReadRepoFile("src/SufiChain.SufiPlatform.SufiOSS.EntityFrameworkCore/SufiOSSSqliteUnitOfWorkManager.cs");
+        Assert.Contains("UnitOfWorkTransactionBehavior.Disabled", module, StringComparison.Ordinal);
+        Assert.Contains("SufiOSSSqliteUnitOfWorkManager", module, StringComparison.Ordinal);
+        Assert.Contains("sqliteOptions.IsTransactional = false", manager, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Sqlite_migrator_rewrites_sql_server_column_types_and_filters()
+    {
+        var migrator = ReadRepoFile("src/SufiChain.SufiPlatform.SufiOSS.EntityFrameworkCore/SufiOSSEfSchemaMigrator.cs");
+        Assert.Contains("SanitizeSqliteSql", migrator, StringComparison.Ordinal);
+        Assert.Contains("SufiOSSEfProviders.Sqlite", migrator, StringComparison.Ordinal);
+        var rewritten = SufiOSSEfSchemaMigrator.SanitizeSqliteSql(
+            "CREATE UNIQUE INDEX \"IX\" ON \"Tickets\" (\"TenantId\") WHERE [IsDeleted] = 0; \"WidgetOptions\" nvarchar(max) NOT NULL");
+        Assert.Contains("WHERE \"IsDeleted\" = 0", rewritten, StringComparison.Ordinal);
+        Assert.Contains("\"WidgetOptions\" TEXT NOT NULL", rewritten, StringComparison.Ordinal);
+        Assert.DoesNotContain("nvarchar(max)", rewritten, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("[IsDeleted]", rewritten, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void Migrator_refuses_to_run_without_setup()
     {
         var migrator = ReadRepoFile("src/SufiChain.SufiPlatform.SufiOSS.DbMigrator/Program.cs");

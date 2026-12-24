@@ -127,9 +127,18 @@ public class HostOnlyTests
 
         foreach (var name in new[]
         {
+            "HelpDeskTicketingApplicationModule",
+            "HelpDeskLiveChatApplicationModule",
             "SufiCMSApplicationModule",
             "SufiCMSHttpApiModule",
             "SufiCMSBlazorServerModule",
+            "SufiCMSPublicBlazorModule",
+            "HelpDeskKnowledgeBaseBlazorPublicModule",
+            "SufiFormsBlazorServerModule",
+            "SufiFormsPublicBlazorModule",
+            "SufiComBlazorServerModule",
+            "SufiComChatBlazorServerModule",
+            "SufiComAspNetCoreModule",
             "SufiFileManagerApplicationModule",
             "SufiFileManagerHttpApiModule",
             "SufiFileManagerBlazorModule",
@@ -152,9 +161,17 @@ public class HostOnlyTests
 
         foreach (var package in new[]
         {
+            "SufiChain.SufiPlatform.HelpDesk.Ticketing.Application",
+            "SufiChain.SufiPlatform.HelpDesk.LiveChat.Application",
             "SufiChain.SufiPlatform.SufiCMS.Application",
             "SufiChain.SufiPlatform.SufiCMS.HttpApi",
             "SufiChain.SufiPlatform.SufiCMS.Blazor.Server",
+            "SufiChain.SufiPlatform.SufiCMS.Public.Blazor",
+            "SufiChain.SufiPlatform.HelpDesk.KnowledgeBase.Blazor.Public",
+            "SufiChain.SufiPlatform.SufiForms.Blazor.Server",
+            "SufiChain.SufiPlatform.SufiForms.Blazor.Public",
+            "SufiChain.SufiPlatform.SufiCom.AspNetCore",
+            "SufiChain.SufiPlatform.SufiCom.Chat.HttpApi",
             "SufiChain.SufiPlatform.FileManager.Application",
             "SufiChain.SufiPlatform.FileManager.HttpApi",
             "SufiChain.SufiPlatform.FileManager.Blazor",
@@ -177,6 +194,9 @@ public class HostOnlyTests
 
         foreach (var name in new[]
         {
+            "SufiComChatEntityFrameworkCoreModule",
+            "HelpDeskTicketingEntityFrameworkCoreModule",
+            "HelpDeskLiveChatEntityFrameworkCoreModule",
             "SufiCMSEntityFrameworkCoreModule",
             "SufiFileManagerEntityFrameworkCoreModule",
             "SufiFinanceEntityFrameworkCoreModule",
@@ -190,6 +210,9 @@ public class HostOnlyTests
 
         foreach (var package in new[]
         {
+            "SufiChain.SufiPlatform.SufiCom.Chat.EntityFrameworkCore",
+            "SufiChain.SufiPlatform.HelpDesk.Ticketing.EntityFrameworkCore",
+            "SufiChain.SufiPlatform.HelpDesk.LiveChat.EntityFrameworkCore",
             "SufiChain.SufiPlatform.SufiCMS.EntityFrameworkCore",
             "SufiChain.SufiPlatform.FileManager.EntityFrameworkCore",
             "SufiChain.SufiPlatform.SufiFinance.EntityFrameworkCore",
@@ -203,6 +226,9 @@ public class HostOnlyTests
 
         foreach (var name in new[]
         {
+            "SufiComChatMongoDbModule",
+            "HelpDeskTicketingMongoDbModule",
+            "HelpDeskLiveChatMongoDbModule",
             "SufiCMSMongoDbModule",
             "SufiFileManagerMongoDbModule",
             "SufiFinanceMongoDBModule",
@@ -216,6 +242,9 @@ public class HostOnlyTests
 
         foreach (var package in new[]
         {
+            "SufiChain.SufiPlatform.SufiCom.Chat.MongoDB",
+            "SufiChain.SufiPlatform.HelpDesk.Ticketing.MongoDB",
+            "SufiChain.SufiPlatform.HelpDesk.LiveChat.MongoDB",
             "SufiChain.SufiPlatform.SufiCMS.MongoDB",
             "SufiChain.SufiPlatform.FileManager.MongoDB",
             "SufiChain.SufiPlatform.SufiFinance.MongoDB",
