@@ -1,7 +1,7 @@
 <Project>
   <PropertyGroup>
     <AbpVersion>10.6.1</AbpVersion>
-    <SufiVersion>0.1.0-beta.15.1.0</SufiVersion>
+    <SufiVersion>0.1.0-beta.15.2.0</SufiVersion>
     <SerilogAspNetCoreVersion>9.0.0</SerilogAspNetCoreVersion>
     <SerilogSinksAsyncVersion>2.1.0</SerilogSinksAsyncVersion>
     <SerilogExtensionsLoggingVersion>9.0.2</SerilogExtensionsLoggingVersion>
