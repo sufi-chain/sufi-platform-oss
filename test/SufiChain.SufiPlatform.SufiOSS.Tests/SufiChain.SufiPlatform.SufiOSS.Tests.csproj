@@ -19,6 +19,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\SufiChain.SufiPlatform.SufiOSS.Domain.Shared\SufiChain.SufiPlatform.SufiOSS.Domain.Shared.csproj" />
     <ProjectReference Include="..\..\src\SufiChain.SufiPlatform.SufiOSS.EntityFrameworkCore\SufiChain.SufiPlatform.SufiOSS.EntityFrameworkCore.csproj" />
+    <ProjectReference Include="..\..\src\SufiChain.SufiPlatform.SufiOSS.Gateway\SufiChain.SufiPlatform.SufiOSS.Gateway.csproj" />
     <ProjectReference Include="..\..\setup\SufiChain.SufiPlatform.SufiOSS.Setup.Engine\SufiChain.SufiPlatform.SufiOSS.Setup.Engine.csproj" />
   </ItemGroup>
 </Project>

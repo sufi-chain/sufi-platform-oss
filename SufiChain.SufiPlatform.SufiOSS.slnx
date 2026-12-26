@@ -22,6 +22,7 @@
     <Project Path="src/SufiChain.SufiPlatform.SufiOSS.DbMigrator/SufiChain.SufiPlatform.SufiOSS.DbMigrator.csproj" />
     <Project Path="src/SufiChain.SufiPlatform.SufiOSS.Blazor.WebApp/SufiChain.SufiPlatform.SufiOSS.Blazor.WebApp.csproj" />
     <Project Path="src/SufiChain.SufiPlatform.SufiOSS.Blazor.WebApp.Client/SufiChain.SufiPlatform.SufiOSS.Blazor.WebApp.Client.csproj" />
+    <Project Path="src/SufiChain.SufiPlatform.SufiOSS.Gateway/SufiChain.SufiPlatform.SufiOSS.Gateway.csproj" />
   </Folder>
   <Folder Name="/test/">
     <Project Path="test/SufiChain.SufiPlatform.SufiOSS.Tests/SufiChain.SufiPlatform.SufiOSS.Tests.csproj" />

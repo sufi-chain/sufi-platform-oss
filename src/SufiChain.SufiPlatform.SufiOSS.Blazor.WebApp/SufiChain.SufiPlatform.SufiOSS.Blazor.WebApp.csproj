@@ -5,11 +5,16 @@
     <UserSecretsId>SufiChain.SufiPlatform.SufiOSS</UserSecretsId>
     <RequiresAspNetWebAssets>true</RequiresAspNetWebAssets>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' != ''">
+    <SelfContained>true</SelfContained>
+    <PublishTrimmed>false</PublishTrimmed>
+  </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Serilog.AspNetCore" Version="$(SerilogAspNetCoreVersion)" />
     <PackageReference Include="Serilog.Sinks.Async" Version="$(SerilogSinksAsyncVersion)" />
     <PackageReference Include="Volo.Abp.Autofac" Version="$(AbpVersion)" />
     <PackageReference Include="Volo.Abp.AspNetCore.Serilog" Version="$(AbpVersion)" />
+    <PackageReference Include="Volo.Abp.Swashbuckle" Version="$(AbpVersion)" />
     <PackageReference Include="Volo.Abp.MultiTenancy" Version="$(AbpVersion)" />
     <PackageReference Include="Volo.Abp.Caching.StackExchangeRedis" Version="$(AbpVersion)" />
     <PackageReference Include="SufiChain.SufiTheme.Blazor.Server" Version="$(SufiVersion)" />
@@ -124,5 +129,6 @@
     <ProjectReference Include="..\SufiChain.SufiPlatform.SufiOSS.EntityFrameworkCore\SufiChain.SufiPlatform.SufiOSS.EntityFrameworkCore.csproj" />
     <ProjectReference Include="..\SufiChain.SufiPlatform.SufiOSS.MongoDB\SufiChain.SufiPlatform.SufiOSS.MongoDB.csproj" />
     <ProjectReference Include="..\SufiChain.SufiPlatform.SufiOSS.Blazor.WebApp.Client\SufiChain.SufiPlatform.SufiOSS.Blazor.WebApp.Client.csproj" />
+    <ProjectReference Include="..\SufiChain.SufiPlatform.SufiOSS.Gateway\SufiChain.SufiPlatform.SufiOSS.Gateway.csproj" />
   </ItemGroup>
 </Project>

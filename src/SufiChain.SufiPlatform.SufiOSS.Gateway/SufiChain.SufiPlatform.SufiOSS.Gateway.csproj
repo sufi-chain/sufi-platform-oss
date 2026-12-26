@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>SufiChain.SufiPlatform.SufiOSS.Gateway</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.0" />
+    <PackageReference Include="Volo.Abp.AspNetCore.Mvc" Version="$(AbpVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.HelpDesk.Application" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.HelpDesk.Domain" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.HelpDesk.KnowledgeBase.Application" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.HelpDesk.Ticketing.Application" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.HelpDesk.Ticketing.Domain" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.FileManager.Application" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.Identity.Domain" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiCom.Chat.Application" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiCom.Chat.Domain" Version="$(SufiVersion)" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SufiChain.SufiPlatform.SufiOSS.Domain.Shared\SufiChain.SufiPlatform.SufiOSS.Domain.Shared.csproj" />
+  </ItemGroup>
+</Project>

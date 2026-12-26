@@ -2,8 +2,8 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.OpenApi;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 using SufiChain.SufiPlatform.Account;
@@ -77,10 +77,13 @@ using SufiChain.SufiPlatform.Users.Blazor.Public;
 using SufiChain.SufiTheme;
 using SufiChain.SufiTheme.Blazor.Server;
 using Volo.Abp;
+using Volo.Abp.AspNetCore.Mvc;
+using Volo.Abp.Localization;
 using Volo.Abp.AspNetCore.Serilog;
 using Volo.Abp.Autofac;
 using Volo.Abp.Caching.StackExchangeRedis;
 using Volo.Abp.Modularity;
+using Volo.Abp.Swashbuckle;
 
 namespace SufiChain.SufiPlatform.SufiOSS;
 
@@ -194,15 +197,28 @@ namespace SufiChain.SufiPlatform.SufiOSS;
     typeof(SufiShortLinksHttpApiModule),
     typeof(SufiShortLinksBlazorModule),
     typeof(SufiShortLinksBlazorServerModule),
-    typeof(SufiThemeBlazorServerModule))]
+    typeof(SufiThemeBlazorServerModule),
+    typeof(AbpSwashbuckleModule),
+    typeof(SufiChain.SufiPlatform.SufiOSS.Gateway.SufiOSSGatewayModule))]
 public class SufiOSSModule : AbpModule
 {
+    public override void PreConfigureServices(ServiceConfigurationContext context)
+    {
+        PreConfigure<AbpAspNetCoreMvcOptions>(options =>
+        {
+            options.ConventionalControllers.Create(typeof(SufiUsersApplicationModule).Assembly);
+            options.ConventionalControllers.Create(typeof(SufiDashboardApplicationModule).Assembly);
+            options.ConventionalControllers.Create(typeof(HelpDeskTicketingApplicationModule).Assembly);
+            options.ConventionalControllers.Create(typeof(SufiBrandingApplicationModule).Assembly);
+        });
+    }
+
     public override void ConfigureServices(ServiceConfigurationContext context)
     {
         context.Services.AddHttpContextAccessor();
         context.Services.AddRazorComponents()
             .AddInteractiveServerComponents();
-        context.Services.Replace(ServiceDescriptor.Scoped<IPreferredLanguageService, SufiOSSPreferredLanguageService>());
+        ConfigureLocalization();
         Configure<SufiThemeBlazorOptions>(options =>
         {
             options.Layout = SufiLayouts.DualSidebar;
@@ -227,6 +243,50 @@ public class SufiOSSModule : AbpModule
             options.AdditionalAssemblies.Remove(typeof(SufiAccountBlazorModule).Assembly);
         });
         SufiOSSHostOnlyEnforcement.Apply(context);
+        context.Services.AddAbpSwaggerGen(options =>
+        {
+            options.SwaggerDoc("v1", new OpenApiInfo
+            {
+                Title = "SufiOSS API",
+                Version = "v1",
+                Description = "RESTful API for SufiOSS modules"
+            });
+            options.DocInclusionPredicate((_, description) =>
+            {
+                if (description.ActionDescriptor is not Microsoft.AspNetCore.Mvc.Controllers.ControllerActionDescriptor actionDescriptor)
+                {
+                    return false;
+                }
+
+                var controllerNamespace = actionDescriptor.ControllerTypeInfo.Namespace ?? "";
+                if (controllerNamespace.StartsWith("Volo.Abp"))
+                {
+                    return false;
+                }
+
+                return controllerNamespace.StartsWith("SufiChain.SufiPlatform");
+            });
+            options.CustomSchemaIds(type => type.FullName);
+        });
+    }
+
+    private void ConfigureLocalization()
+    {
+        Configure<AbpLocalizationOptions>(options =>
+        {
+            options.Languages.Add(new Volo.Abp.Localization.LanguageInfo("fa", "fa", "فارسی"));
+            options.Languages.Add(new Volo.Abp.Localization.LanguageInfo("en", "en", "English"));
+            options.Languages.Add(new Volo.Abp.Localization.LanguageInfo("ar", "ar", "العربية"));
+            options.Languages.Add(new Volo.Abp.Localization.LanguageInfo("es", "es", "Español"));
+        });
+        Configure<Microsoft.AspNetCore.RequestLocalization.AbpRequestLocalizationOptions>(options =>
+        {
+            options.RequestLocalizationOptionConfigurators.Add((_, localizationOptions) =>
+            {
+                SufiOSSRequestCulture.Apply(localizationOptions);
+                return Task.CompletedTask;
+            });
+        });
     }
 
     public override void PostConfigureServices(ServiceConfigurationContext context)
@@ -263,9 +323,15 @@ public class SufiOSSModule : AbpModule
         app.UseSufiCMSRedirects();
         app.UseRouting();
         app.UseAuthentication();
+        app.Use(SufiChain.SufiPlatform.SufiOSS.Gateway.SufiBotApiMachineAuth.InvokeAsync);
         app.UseUnitOfWork();
         app.UseAuthorization();
         app.UseAntiforgery();
+        app.UseSwagger();
+        app.UseAbpSwaggerUI(options =>
+        {
+            options.SwaggerEndpoint("/swagger/v1/swagger.json", "SufiOSS API");
+        });
         app.UseConfiguredEndpoints(endpoints =>
         {
             var routerOptions = endpoints.ServiceProvider
@@ -292,11 +358,6 @@ public class SufiOSSEfHostModule : AbpModule
     {
         SufiOSSHostOnlyEnforcement.Apply(context);
     }
-}
-
-public sealed class SufiOSSPreferredLanguageService : IPreferredLanguageService
-{
-    public Task SetAsync(string cultureName) => Task.CompletedTask;
 }
 
 [DependsOn(typeof(SufiOSSModule), typeof(SufiOSSMongoDbModule))]
