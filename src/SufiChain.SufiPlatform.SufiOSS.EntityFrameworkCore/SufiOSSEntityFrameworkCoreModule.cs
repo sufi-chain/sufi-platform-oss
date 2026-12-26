@@ -100,7 +100,7 @@ public class SufiOSSEntityFrameworkCoreModule : AbpModule
         Configure<Volo.Abp.Data.AbpDbConnectionOptions>(options =>
         {
             var connection = WithSqliteBusyTimeout(setup?.ConnectionString
-                ?? "Server=localhost;Database=SufiOSS;Trusted_Connection=True;TrustServerCertificate=True");
+                ?? "Server=localhost;Database=SufiPlatform;Trusted_Connection=True;TrustServerCertificate=True");
             ApplySharedConnection(options, connection);
         });
     }
@@ -150,7 +150,7 @@ public class SufiOSSEntityFrameworkCoreModule : AbpModule
     public static void ApplyProvider(DbContextOptionsBuilder builder, SufiOSSSetupDocument? setup)
     {
         var connection = WithSqliteBusyTimeout(setup?.ConnectionString
-            ?? "Server=localhost;Database=SufiOSS;Trusted_Connection=True;TrustServerCertificate=True");
+            ?? "Server=localhost;Database=SufiPlatform;Trusted_Connection=True;TrustServerCertificate=True");
         var provider = setup?.EfProvider ?? SufiOSSEfProviders.SqlServer;
         switch (provider)
         {

@@ -92,6 +92,10 @@ public class Program
             configuration["App:RedirectAllowedUrls"] = setup.AppUrl;
         }
 
+        var culture = SufiOSSCulture.Normalize(setup.Culture);
+        configuration["Localization:DefaultCulture"] = culture;
+        configuration["Settings:Abp.Localization.DefaultLanguage"] = culture;
+
         if (!string.IsNullOrWhiteSpace(setup.Redis))
         {
             configuration["Redis:IsEnabled"] = "true";

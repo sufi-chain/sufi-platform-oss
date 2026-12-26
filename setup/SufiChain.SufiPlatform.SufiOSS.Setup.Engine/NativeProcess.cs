@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Runtime.InteropServices;
 
 namespace SufiChain.SufiPlatform.SufiOSS.Setup.Engine;
 
@@ -88,10 +89,34 @@ public static class NativeProcess
 
     private static IEnumerable<string> CandidateFolders(string ossRoot)
     {
+        var rid = CurrentRid();
+        if (rid is not null)
+        {
+            yield return Path.Combine(ossRoot, "artifacts", "native", rid, "host");
+            yield return Path.Combine(ossRoot, "artifacts", "native", rid, "migrator");
+        }
+
         yield return Path.Combine(ossRoot, "artifacts", "native-host");
         yield return Path.Combine(ossRoot, "artifacts", "native-migrator");
         yield return Path.Combine(AppContext.BaseDirectory, "host");
         yield return Path.Combine(AppContext.BaseDirectory, "migrator");
         yield return AppContext.BaseDirectory;
+    }
+
+    private static string? CurrentRid()
+    {
+        if (OperatingSystem.IsWindows())
+        {
+            return "win-x64";
+        }
+
+        if (OperatingSystem.IsLinux())
+        {
+            return RuntimeInformation.ProcessArchitecture == Architecture.Arm64
+                ? "linux-arm64"
+                : "linux-x64";
+        }
+
+        return null;
     }
 }

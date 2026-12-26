@@ -70,7 +70,7 @@ public class SufiOSSMongoDbModule : AbpModule
     public override void ConfigureServices(ServiceConfigurationContext context)
     {
         var setup = SufiOSSSetupStore.Load();
-        var connection = setup?.ConnectionString ?? "mongodb://localhost:27017/SufiOSS";
+        var connection = setup?.ConnectionString ?? "mongodb://localhost:27017/SufiPlatform";
         Configure<AbpMongoDbOptions>(options =>
         {
             // Connection strings stay in configuration; this documents the OSS Mongo composition.

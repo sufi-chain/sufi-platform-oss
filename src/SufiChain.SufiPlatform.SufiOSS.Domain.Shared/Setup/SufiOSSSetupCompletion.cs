@@ -1,3 +1,5 @@
+using System.IO;
+
 namespace SufiChain.SufiPlatform.SufiOSS.Setup;
 
 public static class SufiOSSSetupCompletion
@@ -18,6 +20,12 @@ public static class SufiOSSSetupCompletion
         if (string.IsNullOrWhiteSpace(model.ConnectionString))
         {
             return "Connection string is required after you choose the engine.";
+        }
+
+        model.Culture = SufiOSSCulture.Normalize(model.Culture);
+        if (!string.IsNullOrWhiteSpace(model.FilesPath) && !Path.IsPathRooted(model.FilesPath.Trim()))
+        {
+            return "File storage folder must be a full local path.";
         }
 
         SufiOSSSetupStore.Save(model, configuredPath);

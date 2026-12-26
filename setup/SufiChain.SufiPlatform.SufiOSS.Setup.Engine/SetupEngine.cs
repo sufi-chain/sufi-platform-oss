@@ -109,7 +109,8 @@ public sealed class SetupEngine
             && (string.IsNullOrWhiteSpace(request.ConnectionString)
                 || request.ConnectionString.Contains("/app/data/", StringComparison.OrdinalIgnoreCase)))
         {
-            request.ConnectionString = "Data Source=" + Path.Combine(dataDir, "sufioss.db") + ";Default Timeout=30";
+            SufiChain.SufiPlatform.SufiOSS.Setup.SufiOSSSqliteDatabase.AdoptLegacyFile(dataDir);
+            request.ConnectionString = "Data Source=" + Path.Combine(dataDir, SufiChain.SufiPlatform.SufiOSS.Setup.SufiOSSSqliteDatabase.FileName) + ";Default Timeout=30";
         }
 
         if (SetupDefaults.NormalizeDatabase(request.Database) != SetupDatabases.Sqlite

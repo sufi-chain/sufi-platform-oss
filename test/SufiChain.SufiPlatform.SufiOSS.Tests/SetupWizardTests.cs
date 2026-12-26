@@ -51,7 +51,7 @@ public class SetupWizardTests
                 AppUrl = "http://localhost:8080",
                 Persistence = SufiOSSPersistenceKinds.Ef,
                 EfProvider = SufiOSSEfProviders.Sqlite,
-                ConnectionString = "Data Source=/app/data/sufioss.db",
+                ConnectionString = "Data Source=/app/data/sufiplatform.db",
                 Redis = "redis:6379",
                 Qdrant = "http://qdrant:6334"
             };
@@ -68,7 +68,7 @@ public class SetupWizardTests
             Assert.Contains("http://localhost:8080", json, StringComparison.Ordinal);
             Assert.Contains("redis:6379", json, StringComparison.Ordinal);
             Assert.Contains("qdrant:6334", json, StringComparison.Ordinal);
-            Assert.Contains("sufioss.db", json, StringComparison.Ordinal);
+            Assert.Contains("sufiplatform.db", json, StringComparison.Ordinal);
             Assert.Empty(Directory.GetFiles(directory.FullName, "*license*"));
             Assert.Empty(Directory.GetFiles(directory.FullName, "*licence*"));
             Assert.False(File.Exists(Path.Combine(directory.FullName, "ce-license.json")));
@@ -131,7 +131,7 @@ public class SetupWizardTests
         {
             var path = Path.Combine(directory.FullName, "oss-setup.json");
             Environment.SetEnvironmentVariable("SufiOSS__AppUrl", "http://localhost:18080");
-            Environment.SetEnvironmentVariable("SufiOSS__ConnectionString", "Data Source=/app/data/sufioss.db");
+            Environment.SetEnvironmentVariable("SufiOSS__ConnectionString", "Data Source=/app/data/sufiplatform.db");
             Environment.SetEnvironmentVariable("SufiOSS__EfProvider", SufiOSSEfProviders.Sqlite);
             Environment.SetEnvironmentVariable("SufiOSS__Persistence", SufiOSSPersistenceKinds.Ef);
 
@@ -173,7 +173,7 @@ public class SetupWizardTests
         {
             var path = Path.Combine(directory.FullName, "oss-setup.json");
             Environment.SetEnvironmentVariable("SufiOSS__AppUrl", "http://localhost:18080");
-            Environment.SetEnvironmentVariable("SufiOSS__ConnectionString", "Data Source=/app/data/sufioss.db");
+            Environment.SetEnvironmentVariable("SufiOSS__ConnectionString", "Data Source=/app/data/sufiplatform.db");
             Environment.SetEnvironmentVariable("SufiOSS__EfProvider", SufiOSSEfProviders.Sqlite);
             Environment.SetEnvironmentVariable("SufiIdentity__PersonaSeed__SeedCoreStaffRoles", "false");
             Environment.SetEnvironmentVariable("SufiIdentity__PersonaSeed__BusinessPack", " Clinic ");

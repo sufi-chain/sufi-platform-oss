@@ -70,13 +70,13 @@ services:
     environment:
       POSTGRES_USER: sufi
       POSTGRES_PASSWORD: Your3Strong2Password
-      POSTGRES_DB: SufiOSS
+      POSTGRES_DB: SufiPlatform
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U sufi -d SufiOSS"]
+      test: ["CMD-SHELL", "pg_isready -U sufi -d SufiPlatform"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -90,7 +90,7 @@ services:
     container_name: sufichain-oss-mysql
     environment:
       MYSQL_ROOT_PASSWORD: Your3Strong2Password
-      MYSQL_DATABASE: SufiOSS
+      MYSQL_DATABASE: SufiPlatform
       MYSQL_USER: sufi
       MYSQL_PASSWORD: Your3Strong2Password
     ports:
@@ -113,7 +113,7 @@ services:
     container_name: sufichain-oss-mariadb
     environment:
       MARIADB_ROOT_PASSWORD: Your3Strong2Password
-      MARIADB_DATABASE: SufiOSS
+      MARIADB_DATABASE: SufiPlatform
       MARIADB_USER: sufi
       MARIADB_PASSWORD: Your3Strong2Password
     ports:

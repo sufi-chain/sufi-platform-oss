@@ -20,6 +20,10 @@ public class SufiOSSSetupDocument
 
     public string? DisplayName { get; set; }
 
+    public string? Culture { get; set; }
+
+    public string? FilesPath { get; set; }
+
     public SufiOSSPersonaSeedSettings PersonaSeed { get; set; } = new();
 }
 

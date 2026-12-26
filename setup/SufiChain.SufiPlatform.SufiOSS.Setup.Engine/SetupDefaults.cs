@@ -9,7 +9,7 @@ public static class SetupDefaults
     public const string QdrantCompose = "http://qdrant:6334";
     public const string RedisHost = "host.docker.internal:6379";
     public const string QdrantHost = "http://host.docker.internal:6334";
-    public const string SqliteContainer = "Data Source=/app/data/sufioss.db;Default Timeout=30";
+    public const string SqliteContainer = "Data Source=/app/data/sufiplatform.db;Default Timeout=30";
 
     public static readonly string[] BusinessPacks =
     [
@@ -69,11 +69,11 @@ public static class SetupDefaults
 
     public static string SuggestedConnection(string database) => NormalizeDatabase(database) switch
     {
-        SetupDatabases.SqlServer => "Server=sqlserver,1433;Database=SufiOSS;User Id=sa;Password=Your3Strong2Password;TrustServerCertificate=True",
-        SetupDatabases.PostgreSql => "Host=postgres;Port=5432;Database=SufiOSS;Username=sufi;Password=Your3Strong2Password",
-        SetupDatabases.MySql => "Server=mysql;Port=3306;Database=SufiOSS;User=sufi;Password=Your3Strong2Password",
-        SetupDatabases.MariaDb => "Server=mariadb;Port=3306;Database=SufiOSS;User=sufi;Password=Your3Strong2Password",
-        SetupDatabases.Mongo => "mongodb://mongo:27017/SufiOSS",
+        SetupDatabases.SqlServer => "Server=sqlserver,1433;Database=SufiPlatform;User Id=sa;Password=Your3Strong2Password;TrustServerCertificate=True",
+        SetupDatabases.PostgreSql => "Host=postgres;Port=5432;Database=SufiPlatform;Username=sufi;Password=Your3Strong2Password",
+        SetupDatabases.MySql => "Server=mysql;Port=3306;Database=SufiPlatform;User=sufi;Password=Your3Strong2Password",
+        SetupDatabases.MariaDb => "Server=mariadb;Port=3306;Database=SufiPlatform;User=sufi;Password=Your3Strong2Password",
+        SetupDatabases.Mongo => "mongodb://mongo:27017/SufiPlatform",
         _ => SqliteContainer
     };
 

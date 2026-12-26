@@ -30,6 +30,8 @@ public static class SufiOSSHeadlessSetup
             ConnectionString = connection,
             Redis = First("SufiOSS__Redis", "SUFIOSS_REDIS"),
             Qdrant = First("SufiOSS__Qdrant", "SUFIOSS_QDRANT"),
+            Culture = SufiOSSCulture.Normalize(First("SufiOSS__Culture", "SUFIOSS_CULTURE")),
+            FilesPath = First("SufiOSS__FilesPath", "SUFIOSS_FILES_PATH"),
             PersonaSeed = ReadPersonaSeed()
         };
 

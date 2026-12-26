@@ -32,9 +32,28 @@ public static class SufiOSSSetupStore
             return null;
         }
 
-        return JsonSerializer.Deserialize<SufiOSSSetupDocument>(
+        var document = JsonSerializer.Deserialize<SufiOSSSetupDocument>(
             File.ReadAllText(path),
             new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+        if (document is null)
+        {
+            return null;
+        }
+
+        var dataDirectory = Path.GetDirectoryName(path);
+        if (!string.IsNullOrWhiteSpace(dataDirectory))
+        {
+            SufiOSSSqliteDatabase.AdoptLegacyFile(dataDirectory);
+        }
+
+        var rewritten = SufiOSSSqliteDatabase.RewriteConnectionString(document.ConnectionString);
+        if (!string.Equals(rewritten, document.ConnectionString, StringComparison.Ordinal))
+        {
+            document.ConnectionString = rewritten;
+            Save(document, configuredPath);
+        }
+
+        return document;
     }
 
     public static void Save(SufiOSSSetupDocument document, string? configuredPath = null)

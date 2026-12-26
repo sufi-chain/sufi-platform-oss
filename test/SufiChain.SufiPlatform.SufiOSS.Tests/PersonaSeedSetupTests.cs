@@ -29,7 +29,7 @@ public class PersonaSeedSetupTests
                 {
                   "Persistence": "ef",
                   "EfProvider": "Sqlite",
-                  "ConnectionString": "Data Source=/app/data/sufioss.db",
+                  "ConnectionString": "Data Source=/app/data/sufiplatform.db",
                   "AppUrl": "http://localhost:8080"
                 }
                 """);
@@ -59,7 +59,7 @@ public class PersonaSeedSetupTests
                 AppUrl = "http://localhost:8080",
                 Persistence = SufiOSSPersistenceKinds.Ef,
                 EfProvider = SufiOSSEfProviders.Sqlite,
-                ConnectionString = "Data Source=/app/data/sufioss.db",
+                ConnectionString = "Data Source=/app/data/sufiplatform.db",
                 PersonaSeed = new SufiOSSPersonaSeedSettings
                 {
                     SeedCoreStaffRoles = false,
@@ -168,7 +168,7 @@ public class PersonaSeedSetupTests
             DisplayName = "Shop",
             AppUrl = "http://localhost:8080",
             Database = SetupDatabases.Sqlite,
-            ConnectionString = "Data Source=/app/data/sufioss.db",
+            ConnectionString = "Data Source=/app/data/sufiplatform.db",
             SeedCoreStaffRoles = true,
             BusinessPack = " RepairShop ",
             AdditionalPacks = ["Retail", "repairshop", "clinic"]
