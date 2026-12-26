@@ -358,13 +358,10 @@ html.sufi-theme-dark .sufi-platform-account-shell {
     border-radius: 0.7rem;
     border-color: transparent;
     font-weight: 600;
-    color: #fff;
-    background: var(--account-primary);
 }
 
-.sufi-platform-account-card ::deep .sb-button.sb-button--primary:hover:not(:disabled) {
-    color: #fff;
-    background: var(--sb-color-primary-hover, var(--account-primary));
+.sufi-platform-account-card ::deep a.sb-button.sb-button--solid.sb-button--primary {
+    color: var(--sb-color-on-primary-fill, #fff);
 }
 
 .sufi-platform-account-shell--rtl .sufi-platform-account-card ::deep .account-signin__forward {

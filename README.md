@@ -61,6 +61,39 @@ dotnet publish src/SufiChain.SufiPlatform.SufiOSS.Blazor.WebApp/SufiChain.SufiPl
 dotnet publish src/SufiChain.SufiPlatform.SufiOSS.DbMigrator/SufiChain.SufiPlatform.SufiOSS.DbMigrator.csproj -c Release -r linux-x64 --self-contained -o setup/publish/linux-x64/migrator
 ```
 
+## Native payloads for SufiBot
+
+SufiBot ships a self-contained host and migrator. Publish one runtime identifier at a time:
+
+```bash
+setup/publish-native.sh win-x64
+setup/publish-native.sh linux-x64
+setup/publish-native.sh linux-arm64
+```
+
+On Windows:
+
+```powershell
+setup/publish-native.ps1 -Rid win-x64
+```
+
+Each publish writes `artifacts/native/<rid>/host`, `artifacts/native/<rid>/migrator`, and `artifacts/native/<rid>/version.json`. The version comes from `SufiVersion` in `versions.props`. The host and migrator include the .NET runtime; the target machine does not need a separate .NET install.
+
+Pack a GitHub Release after all three runtime identifiers are published:
+
+```bash
+setup/pack-native-release.sh
+```
+
+The pack writes:
+
+- `artifacts/release/sufioss-<version>-win-x64.zip`
+- `artifacts/release/sufioss-<version>-linux-x64.zip`
+- `artifacts/release/sufioss-<version>-linux-arm64.zip`
+- `artifacts/release/sufioss-manifest.json`
+
+Each zip contains `host/`, `migrator/`, and `version.json`. The manifest names the version, runtime identifier, file name, size, and SHA-256 of each zip. `.github/workflows/native-release.yml` publishes those assets on a tag or a manual dispatch. SufiBot reads `https://api.github.com/repos/sufi-chain/sufi-platform-oss/releases/latest` and downloads the zip for the current computer.
+
 ## Quick start
 
 Windows desktop: run `setup/publish/win-x64/SufiOSS.Setup.exe`.
@@ -92,9 +125,66 @@ docker compose --profile mariadb --profile migrate --profile host up -d
 docker compose --profile mongo --profile migrate --profile host up -d
 ```
 
-SQLite needs no extra database service. Use connection string `Data Source=/app/data/sufioss.db` (file lives in the setup data folder). The `host` profile waits for the migrator.
+SQLite needs no extra database service. Use connection string `Data Source=/app/data/sufiplatform.db` (file lives in the setup data folder). The `host` profile waits for the migrator.
 
 Default passwords in Compose match the setup suggestions (`Your3Strong2Password`). Change them before any real deployment.
+
+## Database file and providers
+
+The default SQLite file is `sufiplatform.db` in the setup data folder. An older `sufioss.db` is renamed to `sufiplatform.db` the next time the host or migrator loads `data/oss-setup.json`.
+
+Suggested names for the other engines:
+
+| Engine | Setup `--db` | Persistence | EfProvider | Suggested connection |
+| --- | --- | --- | --- | --- |
+| SQLite | `sqlite` | `ef` | `Sqlite` | `Data Source=<data>/sufiplatform.db;Default Timeout=30` |
+| SQL Server | `sqlserver` | `ef` | `SqlServer` | `Server=sqlserver,1433;Database=SufiPlatform;User Id=sa;Password=...;TrustServerCertificate=True` |
+| PostgreSQL | `postgres` | `ef` | `PostgreSql` | `Host=postgres;Port=5432;Database=SufiPlatform;Username=sufi;Password=...` |
+| MySQL | `mysql` | `ef` | `MySql` | `Server=mysql;Port=3306;Database=SufiPlatform;User=sufi;Password=...` |
+| MariaDB | `mariadb` | `ef` | `MariaDB` | `Server=mariadb;Port=3306;Database=SufiPlatform;User=sufi;Password=...` |
+| MongoDB | `mongo` | `mongo` | omitted | `mongodb://mongo:27017/SufiPlatform` |
+
+Setup writes those values into `data/oss-setup.json`. The host and migrator read that file. They do not read `appsettings.json` for the shop connection.
+
+### Change the EF provider
+
+Do this on a stopped host. Changing the provider does not copy shop records from the old database.
+
+1. Stop the SufiOSS host and migrator.
+2. Start the new database, or enable the matching Compose profile (`sqlserver`, `postgres`, `mysql`, or `mariadb`). SQLite needs no extra service.
+3. Edit `data/oss-setup.json`:
+   - keep `"Persistence": "ef"`
+   - set `"EfProvider"` to `Sqlite`, `SqlServer`, `PostgreSql`, `MySql`, or `MariaDB`
+   - set `"ConnectionString"` to the new engine
+4. Run the published migrator against that same data folder. The migrator creates the schema for the new provider and seeds the admin user.
+5. Start the host again.
+
+You can also rerun setup:
+
+```bash
+sufioss-setup --headless --name Shop --url http://localhost:8080 --db postgres --connection "Host=127.0.0.1;Port=5432;Database=SufiPlatform;Username=sufi;Password=Your3Strong2Password"
+```
+
+Native setup without Docker needs `--connection` for every engine except SQLite. Docker setup can start the matching database container.
+
+A SufiBot create-server currently writes SQLite and `sufiplatform.db`. To use another EF provider for that local server, stop the server, edit that server's `data/oss-setup.json`, run the migrator, then open the server again.
+
+### Switch to MongoDB
+
+MongoDB is a different persistence kind, not an EF provider.
+
+1. Stop the host and migrator.
+2. Start MongoDB, or enable the Compose `mongo` profile.
+3. Edit `data/oss-setup.json`:
+   - set `"Persistence": "mongo"`
+   - remove `EfProvider`, or leave it unused
+   - set `"ConnectionString"` to a Mongo URL such as `mongodb://127.0.0.1:27017/SufiPlatform`
+4. Run the migrator. It loads `SufiOSSMongoHostModule` and seeds the admin user. It does not run EF migrations.
+5. Start the host. The host also loads `SufiOSSMongoHostModule` when `Persistence` is `mongo`.
+
+Headless environment values for the same change are `SufiOSS__Persistence=mongo`, `SUFIOSS_PERSISTENCE=mongo`, or setup `--db mongo`.
+
+Switching from SQLite or another EF database to MongoDB, or from MongoDB back to EF, starts a new store. Export anything you need first. There is no automatic record copy between EF and MongoDB.
 
 ## Images
 
