@@ -24,6 +24,7 @@ public class SufiOSSGatewayModule : AbpModule
     {
         context.Services.AddSingleton<GatewaySecretStore>();
         context.Services.AddSingleton<IdentityLinkStore>();
+        context.Services.AddSingleton<BrowserSignInTicketStore>();
         context.Services.AddSingleton<GatewayLedger>();
         context.Services.AddTransient<IGatewayBusinessActions, LiveGatewayBusinessActions>();
     }

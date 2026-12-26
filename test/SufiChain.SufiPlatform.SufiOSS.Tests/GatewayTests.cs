@@ -69,4 +69,19 @@ public class GatewayTests
         var request = new ContactSessionRequest();
         Assert.Equal(Guid.Empty, request.ContactId);
     }
+
+    [Fact]
+    public void Browser_sign_in_ticket_is_single_use_and_keeps_a_local_return_path()
+    {
+        var store = new BrowserSignInTicketStore();
+        var userId = Guid.NewGuid();
+        var ticket = store.Issue(userId, "https://evil.example/panel");
+
+        var consumed = store.Consume(ticket);
+        Assert.NotNull(consumed);
+        Assert.Equal(userId, consumed.UserId);
+        Assert.Equal("/panel/dashboard", consumed.ReturnUrl);
+        Assert.Null(store.Consume(ticket));
+        Assert.Equal("/panel/orders", BrowserSignInTicketStore.SafeReturnUrl("/panel/orders"));
+    }
 }

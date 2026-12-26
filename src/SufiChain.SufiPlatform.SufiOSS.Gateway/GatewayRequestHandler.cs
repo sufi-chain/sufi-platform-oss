@@ -19,6 +19,7 @@ public sealed class GatewayRequestHandler : ITransientDependency
     private readonly GatewayUserImpersonator _impersonator;
     private readonly GatewayIdentityDirectory _directory;
     private readonly GatewayStaffAccess _staffAccess;
+    private readonly BrowserSignInTicketStore _browserTickets;
 
     public GatewayRequestHandler(
         GatewaySecretStore secrets,
@@ -27,7 +28,8 @@ public sealed class GatewayRequestHandler : ITransientDependency
         IGatewayBusinessActions business,
         GatewayUserImpersonator impersonator,
         GatewayIdentityDirectory directory,
-        GatewayStaffAccess staffAccess)
+        GatewayStaffAccess staffAccess,
+        BrowserSignInTicketStore browserTickets)
     {
         _secrets = secrets;
         _links = links;
@@ -36,6 +38,7 @@ public sealed class GatewayRequestHandler : ITransientDependency
         _impersonator = impersonator;
         _directory = directory;
         _staffAccess = staffAccess;
+        _browserTickets = browserTickets;
     }
 
     public async Task HandleAsync(HttpContext context)
@@ -429,6 +432,32 @@ public sealed class GatewayRequestHandler : ITransientDependency
             return true;
         }
 
+        if (HttpMethods.IsPost(context.Request.Method) && path.Equals($"{GatewayPaths.RoutePrefix}/identity/browser-sign-in", StringComparison.OrdinalIgnoreCase))
+        {
+            var email = context.Request.Headers["X-SufiBot-Email"].ToString();
+            var phone = context.Request.Headers["X-SufiBot-Phone"].ToString();
+            var identity = context.Request.Headers["X-SufiBot-Identity"].ToString();
+            if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(phone) || string.IsNullOrWhiteSpace(identity))
+            {
+                await WriteAsync(context, StatusCodes.Status400BadRequest, new { error = "The signed-in identity, email, and mobile phone are required." });
+                return true;
+            }
+
+            var localUser = await _directory.FindByEmailAndPhoneAsync(email, phone);
+            var linkedUserId = _links.FindLocalUserId(identity);
+            if (localUser is null || linkedUserId is null || linkedUserId.Value != localUser.Id)
+            {
+                await WriteAsync(context, StatusCodes.Status403Forbidden, new { error = "That sufichain.com identity is not linked to a local OSS user." });
+                return true;
+            }
+
+            var requested = await ReadAsync<BrowserSignInRequest>(context);
+            var returnUrl = BrowserSignInTicketStore.SafeReturnUrl(requested?.ReturnUrl);
+            var ticket = _browserTickets.Issue(localUser.Id, returnUrl);
+            await WriteAsync(context, StatusCodes.Status200OK, new { ticket, returnUrl });
+            return true;
+        }
+
         if (HttpMethods.IsPost(context.Request.Method) && path.Equals($"{GatewayPaths.RoutePrefix}/identity/staff-projects", StringComparison.OrdinalIgnoreCase))
         {
             try
@@ -464,6 +493,11 @@ public sealed class GatewayRequestHandler : ITransientDependency
         public Guid LocalUserId { get; set; }
         public string? LocalUserName { get; set; }
         public bool AsAdmin { get; set; }
+    }
+
+    private sealed class BrowserSignInRequest
+    {
+        public string? ReturnUrl { get; set; }
     }
 
     private sealed class IdentityCreateRequest
