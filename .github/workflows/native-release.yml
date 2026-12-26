@@ -1,0 +1,61 @@
+name: OSS native release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing or new GitHub Release tag that receives the native zips
+        required: true
+        type: string
+  push:
+    tags:
+      - "**"
+
+permissions:
+  contents: write
+
+jobs:
+  native:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+
+      - name: Refuse a plain branch push
+        if: github.event_name == 'push' && github.ref_type != 'tag'
+        run: |
+          echo "Native publish is limited to workflow_dispatch and tag pushes."
+          exit 1
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Publish self-contained native payloads
+        run: |
+          set -euo pipefail
+          chmod +x setup/publish-native.sh setup/pack-native-release.sh
+          setup/publish-native.sh linux-x64
+          setup/publish-native.sh linux-arm64
+          setup/publish-native.sh win-x64
+          setup/pack-native-release.sh
+
+      - name: Upload native release assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          if ! [[ "$RELEASE_TAG" =~ ^[A-Za-z0-9_.-]+$ ]]; then
+            echo "The release tag is not valid."
+            exit 1
+          fi
+          if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release create "$RELEASE_TAG" --title "$RELEASE_TAG" --notes "Self-contained SufiOSS native payloads for SufiBot."
+          fi
+          gh release upload "$RELEASE_TAG" artifacts/release/* --clobber
