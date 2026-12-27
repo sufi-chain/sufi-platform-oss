@@ -9,11 +9,11 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.0" />
     <PackageReference Include="Volo.Abp.AspNetCore.Mvc" Version="$(AbpVersion)" />
-    <PackageReference Include="SufiChain.SufiPlatform.HelpDesk.Application" Version="$(SufiVersion)" />
-    <PackageReference Include="SufiChain.SufiPlatform.HelpDesk.Domain" Version="$(SufiVersion)" />
-    <PackageReference Include="SufiChain.SufiPlatform.HelpDesk.KnowledgeBase.Application" Version="$(SufiVersion)" />
-    <PackageReference Include="SufiChain.SufiPlatform.HelpDesk.Ticketing.Application" Version="$(SufiVersion)" />
-    <PackageReference Include="SufiChain.SufiPlatform.HelpDesk.Ticketing.Domain" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiWorks.Application" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiWorks.Domain" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiWorks.KnowledgeBase.Application" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiWorks.Ticketing.Application" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiWorks.Ticketing.Domain" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.FileManager.Application" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.Identity.Domain" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.SufiCom.Chat.Application" Version="$(SufiVersion)" />

@@ -18,10 +18,10 @@
     <PackageReference Include="SufiChain.SufiPlatform.Menus.MongoDB" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.Tags.MongoDB" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.BlobDatabase.MongoDB" Version="$(SufiVersion)" />
-    <PackageReference Include="SufiChain.SufiPlatform.HelpDesk.MongoDB" Version="$(SufiVersion)" />
-    <PackageReference Include="SufiChain.SufiPlatform.HelpDesk.KnowledgeBase.MongoDB" Version="$(SufiVersion)" />
-    <PackageReference Include="SufiChain.SufiPlatform.HelpDesk.Ticketing.MongoDB" Version="$(SufiVersion)" />
-    <PackageReference Include="SufiChain.SufiPlatform.HelpDesk.LiveChat.MongoDB" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiWorks.MongoDB" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiWorks.KnowledgeBase.MongoDB" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiWorks.Ticketing.MongoDB" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiWorks.LiveChat.MongoDB" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.SufiForms.MongoDB" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.SufiCMS.MongoDB" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.FileManager.MongoDB" Version="$(SufiVersion)" />

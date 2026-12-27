@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using SufiChain.SufiPlatform.FileManager;
-using SufiChain.SufiPlatform.HelpDesk;
-using SufiChain.SufiPlatform.HelpDesk.KnowledgeBase;
-using SufiChain.SufiPlatform.HelpDesk.Ticketing;
+using SufiChain.SufiPlatform.SufiWorks;
+using SufiChain.SufiPlatform.SufiWorks.KnowledgeBase;
+using SufiChain.SufiPlatform.SufiWorks.Ticketing;
 using SufiChain.SufiPlatform.SufiCom.Chat;
 using Volo.Abp;
 using Volo.Abp.AspNetCore.Mvc;

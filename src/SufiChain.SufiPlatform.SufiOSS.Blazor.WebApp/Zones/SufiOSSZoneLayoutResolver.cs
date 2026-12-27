@@ -1,4 +1,4 @@
-using SufiChain.SufiPlatform.HelpDesk.KnowledgeBase;
+using SufiChain.SufiPlatform.SufiWorks.KnowledgeBase;
 using SufiChain.SufiPlatform.SufiCMS;
 using SufiChain.SufiPlatform.SufiCMS.Public.Blazor;
 using SufiChain.SufiTheme;

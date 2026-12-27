@@ -1,9 +1,9 @@
 using Microsoft.EntityFrameworkCore;
-using SufiChain.SufiPlatform.HelpDesk;
-using SufiChain.SufiPlatform.HelpDesk.KnowledgeBase;
-using SufiChain.SufiPlatform.HelpDesk.KnowledgeBase.Articles;
-using SufiChain.SufiPlatform.HelpDesk.KnowledgeBase.EntityFrameworkCore;
-using SufiChain.SufiPlatform.HelpDesk.Projects;
+using SufiChain.SufiPlatform.SufiWorks;
+using SufiChain.SufiPlatform.SufiWorks.KnowledgeBase;
+using SufiChain.SufiPlatform.SufiWorks.KnowledgeBase.Articles;
+using SufiChain.SufiPlatform.SufiWorks.KnowledgeBase.EntityFrameworkCore;
+using SufiChain.SufiPlatform.SufiWorks.Projects;
 using Volo.Abp.Data;
 using Volo.Abp.DependencyInjection;
 using Volo.Abp.EntityFrameworkCore;
@@ -14,7 +14,7 @@ namespace SufiChain.SufiPlatform.SufiOSS;
 /// <summary>
 /// KnowledgeBase tables reference HelpDesk projects. The packaged KnowledgeBase
 /// context leaves HelpDeskProject on the default table name, while HelpDesk stores
-/// projects in SufiHelpDesk.Projects. OSS maps both to the HelpDesk table.
+/// projects in SufiWorks.Projects. OSS maps both to the HelpDesk table.
 /// </summary>
 [ReplaceDbContext(typeof(IKnowledgeBaseDbContext))]
 [ConnectionStringName(HelpDeskKnowledgeBaseDbProperties.ConnectionStringName)]
@@ -40,8 +40,8 @@ public class SufiOSSKnowledgeBaseDbContext : AbpDbContext<SufiOSSKnowledgeBaseDb
         builder.Entity<HelpDeskProject>(b =>
         {
             b.ToTable(
-                SufiHelpDeskDbProperties.DbTablePrefix + "Projects",
-                SufiHelpDeskDbProperties.DbSchema,
+                SufiWorksDbProperties.DbTablePrefix + "Projects",
+                SufiWorksDbProperties.DbSchema,
                 table => table.ExcludeFromMigrations());
             b.ConfigureByConvention();
         });

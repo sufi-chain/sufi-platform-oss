@@ -78,11 +78,11 @@ public class Program
             var connectionString = WithSqliteBusyTimeout(setup.ConnectionString);
             configuration["ConnectionStrings:Default"] = connectionString;
             configuration["ConnectionStrings:SufiLocalization"] = connectionString;
-            configuration["ConnectionStrings:SufiHelpDesk"] = connectionString;
-            configuration["ConnectionStrings:SufiHelpDeskKnowledgeBase"] = connectionString;
+            configuration["ConnectionStrings:SufiWorks"] = connectionString;
+            configuration["ConnectionStrings:SufiWorksKnowledgeBase"] = connectionString;
             configuration["ConnectionStrings:SufiComChat"] = connectionString;
-            configuration["ConnectionStrings:SufiHelpDeskTicketing"] = connectionString;
-            configuration["ConnectionStrings:SufiHelpDeskLiveChat"] = connectionString;
+            configuration["ConnectionStrings:SufiWorksTicketing"] = connectionString;
+            configuration["ConnectionStrings:SufiWorksLiveChat"] = connectionString;
         }
 
         if (!string.IsNullOrWhiteSpace(setup.AppUrl))

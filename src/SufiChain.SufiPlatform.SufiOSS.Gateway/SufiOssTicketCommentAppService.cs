@@ -1,8 +1,8 @@
 using SufiChain.SufiPlatform.FileManager;
-using SufiChain.SufiPlatform.HelpDesk.Ticketing.Automation;
-using SufiChain.SufiPlatform.HelpDesk.Ticketing.Repositories;
-using SufiChain.SufiPlatform.HelpDesk.Ticketing.Services;
-using SufiChain.SufiPlatform.HelpDesk.Ticketing.Tickets;
+using SufiChain.SufiPlatform.SufiWorks.Ticketing.Automation;
+using SufiChain.SufiPlatform.SufiWorks.Ticketing.Repositories;
+using SufiChain.SufiPlatform.SufiWorks.Ticketing.Services;
+using SufiChain.SufiPlatform.SufiWorks.Ticketing.Tickets;
 using Volo.Abp.DependencyInjection;
 using Volo.Abp.Uow;
 

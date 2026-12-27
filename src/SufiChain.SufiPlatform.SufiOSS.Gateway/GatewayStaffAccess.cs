@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Http;
-using SufiChain.SufiPlatform.HelpDesk;
-using SufiChain.SufiPlatform.HelpDesk.Projects;
+using SufiChain.SufiPlatform.SufiWorks;
+using SufiChain.SufiPlatform.SufiWorks.Projects;
 using SufiChain.SufiPlatform.Identity;
 using Volo.Abp.DependencyInjection;
 

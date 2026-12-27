@@ -4,10 +4,10 @@ using SufiChain.SufiPlatform.Calendar.MongoDB;
 using SufiChain.SufiPlatform.Editions.MongoDB;
 using SufiChain.SufiPlatform.Features.MongoDB;
 using SufiChain.SufiPlatform.FileManager;
-using SufiChain.SufiPlatform.HelpDesk;
-using SufiChain.SufiPlatform.HelpDesk.KnowledgeBase;
-using SufiChain.SufiPlatform.HelpDesk.LiveChat;
-using SufiChain.SufiPlatform.HelpDesk.Ticketing;
+using SufiChain.SufiPlatform.SufiWorks;
+using SufiChain.SufiPlatform.SufiWorks.KnowledgeBase;
+using SufiChain.SufiPlatform.SufiWorks.LiveChat;
+using SufiChain.SufiPlatform.SufiWorks.Ticketing;
 using SufiChain.SufiPlatform.Identity.MongoDB;
 using SufiChain.SufiPlatform.Localization;
 using SufiChain.SufiPlatform.Menus.MongoDB;
@@ -79,11 +79,11 @@ public class SufiOSSMongoDbModule : AbpModule
         {
             options.ConnectionStrings.Default = connection;
             options.ConnectionStrings["SufiLocalization"] = connection;
-            options.ConnectionStrings["SufiHelpDesk"] = connection;
-            options.ConnectionStrings["SufiHelpDeskKnowledgeBase"] = connection;
+            options.ConnectionStrings["SufiWorks"] = connection;
+            options.ConnectionStrings["SufiWorksKnowledgeBase"] = connection;
             options.ConnectionStrings["SufiComChat"] = connection;
-            options.ConnectionStrings["SufiHelpDeskTicketing"] = connection;
-            options.ConnectionStrings["SufiHelpDeskLiveChat"] = connection;
+            options.ConnectionStrings["SufiWorksTicketing"] = connection;
+            options.ConnectionStrings["SufiWorksLiveChat"] = connection;
         });
     }
 }
