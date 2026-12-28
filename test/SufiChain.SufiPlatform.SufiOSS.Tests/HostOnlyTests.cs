@@ -103,6 +103,8 @@ public class HostOnlyTests
         var module = ReadRepoFile("src/SufiChain.SufiPlatform.SufiOSS.Blazor.WebApp/SufiOSSModule.cs");
         var enforcement = ReadRepoFile("src/SufiChain.SufiPlatform.SufiOSS.Blazor.WebApp/Hosting/SufiOSSHostOnlyEnforcement.cs");
         var project = ReadRepoFile("src/SufiChain.SufiPlatform.SufiOSS.Blazor.WebApp/SufiChain.SufiPlatform.SufiOSS.Blazor.WebApp.csproj");
+        var efModule = ReadRepoFile("src/SufiChain.SufiPlatform.SufiOSS.EntityFrameworkCore/SufiOSSEntityFrameworkCoreModule.cs");
+        var mongoModule = ReadRepoFile("src/SufiChain.SufiPlatform.SufiOSS.MongoDB/SufiOSSMongoDbModule.cs");
 
         Assert.Contains("SufiOSSHostOnly.Apply", enforcement, StringComparison.Ordinal);
         Assert.Contains("SufiOSSHostOnlyTenantSelectorVisibility", enforcement, StringComparison.Ordinal);
@@ -127,6 +129,10 @@ public class HostOnlyTests
         Assert.DoesNotContain("SufiChain.SufiPlatform.Editions.HttpApi\"", project, StringComparison.Ordinal);
         Assert.DoesNotContain("SufiChain.SufiPlatform.Editions.Blazor\"", project, StringComparison.Ordinal);
         Assert.DoesNotContain("Volo.Abp.AspNetCore.MultiTenancy", project, StringComparison.Ordinal);
+        Assert.DoesNotContain("SufiTenantsEntityFrameworkCoreModule", efModule, StringComparison.Ordinal);
+        Assert.DoesNotContain("SufiEditionsEntityFrameworkCoreModule", efModule, StringComparison.Ordinal);
+        Assert.DoesNotContain("SufiTenantsMongoDbModule", mongoModule, StringComparison.Ordinal);
+        Assert.DoesNotContain("SufiEditionsMongoDbModule", mongoModule, StringComparison.Ordinal);
     }
 
     [Fact]
