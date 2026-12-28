@@ -62,8 +62,11 @@ public class HostRouteFixTests
     [InlineData("/forms/support-desk")]
     public void Public_form_routes_use_the_empty_layout(string uri)
     {
-        Assert.Equal(SufiLayouts.Empty, new SufiOSSZoneLayoutResolver().Resolve(uri));
+        SufiLayouts.Empty = typeof(EmptyLayoutMarker);
+        Assert.Equal(typeof(EmptyLayoutMarker), new SufiOSSZoneLayoutResolver().Resolve(uri));
     }
+
+    private sealed class EmptyLayoutMarker;
 
     [Fact]
     public void Culture_prefixed_knowledge_base_and_form_routes_stay_interactive()

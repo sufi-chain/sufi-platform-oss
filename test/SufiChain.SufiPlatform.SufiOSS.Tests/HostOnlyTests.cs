@@ -43,7 +43,6 @@ public class HostOnlyTests
         Assert.False(SufiOSSHostOnly.IsBlockedPath(path));
     }
 
-    [Fact]
     [Theory]
     [InlineData("/panel/admin/editions")]
     [InlineData("/api/editions/editions")]
