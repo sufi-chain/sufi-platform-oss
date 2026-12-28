@@ -4,7 +4,7 @@ using Avalonia.Themes.Fluent;
 
 namespace SufiChain.SufiPlatform.SufiOSS.Setup.Gui;
 
-public sealed class App : Application
+public sealed class App : Avalonia.Application
 {
     public override void Initialize()
     {
