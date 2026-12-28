@@ -72,9 +72,22 @@ public sealed class GatewayLedger
     {
         using var connection = Open();
         using var command = connection.CreateCommand();
-        command.CommandText = "SELECT ResultJson FROM Idempotency WHERE Key = $key";
+        command.CommandText = "SELECT ResultJson, CreatedAt FROM Idempotency WHERE Key = $key";
         command.Parameters.AddWithValue("$key", key);
-        return command.ExecuteScalar() as string;
+        using var reader = command.ExecuteReader();
+        if (!reader.Read()) return null;
+        var created = reader.GetString(1);
+        if (DateTime.TryParse(created, out var at) && DateTime.UtcNow - at.ToUniversalTime() > TimeSpan.FromHours(24))
+        {
+            reader.Close();
+            using var expire = connection.CreateCommand();
+            expire.CommandText = "DELETE FROM Idempotency WHERE Key = $key";
+            expire.Parameters.AddWithValue("$key", key);
+            expire.ExecuteNonQuery();
+            return null;
+        }
+
+        return reader.GetString(0);
     }
 
     public void SavePending(string key, string tool, string payloadJson)
@@ -121,6 +134,7 @@ public sealed class GatewayLedger
                         """
                         INSERT INTO Idempotency (Key, Tool, ResultJson, CreatedAt)
                         VALUES ($key, $tool, $result, $created)
+                        ON CONFLICT(Key) DO UPDATE SET Tool = excluded.Tool, ResultJson = excluded.ResultJson, CreatedAt = excluded.CreatedAt
                         """;
                     idempotency.Parameters.AddWithValue("$key", key);
                     idempotency.Parameters.AddWithValue("$tool", tool);

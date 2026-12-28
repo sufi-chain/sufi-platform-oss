@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.OpenApi;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
@@ -80,6 +81,7 @@ using Volo.Abp;
 using Volo.Abp.AspNetCore.Mvc;
 using Volo.Abp.Localization;
 using Volo.Abp.AspNetCore.Serilog;
+using Volo.Abp.Timing;
 using Volo.Abp.Autofac;
 using Volo.Abp.Caching.StackExchangeRedis;
 using Volo.Abp.Modularity;
@@ -202,23 +204,34 @@ namespace SufiChain.SufiPlatform.SufiOSS;
     typeof(SufiChain.SufiPlatform.SufiOSS.Gateway.SufiOSSGatewayModule))]
 public class SufiOSSModule : AbpModule
 {
-    public override void PreConfigureServices(ServiceConfigurationContext context)
+    public override void ConfigureServices(ServiceConfigurationContext context)
     {
-        PreConfigure<AbpAspNetCoreMvcOptions>(options =>
+        // Configure, not PreConfigure: preconfigured controllers lose their in-process
+        // unit-of-work and authorization interceptors.
+        Configure<AbpAspNetCoreMvcOptions>(options =>
         {
             options.ConventionalControllers.Create(typeof(SufiUsersApplicationModule).Assembly);
             options.ConventionalControllers.Create(typeof(SufiDashboardApplicationModule).Assembly);
             options.ConventionalControllers.Create(typeof(HelpDeskTicketingApplicationModule).Assembly);
             options.ConventionalControllers.Create(typeof(SufiBrandingApplicationModule).Assembly);
         });
-    }
-
-    public override void ConfigureServices(ServiceConfigurationContext context)
-    {
+        Configure<AbpClockOptions>(options =>
+        {
+            options.Kind = DateTimeKind.Utc;
+        });
         context.Services.AddHttpContextAccessor();
-        context.Services.AddSufiOSSOperationalHealth(context.Services.GetConfiguration());
+        var configuration = context.Services.GetConfiguration();
+        context.Services.AddSufiOSSOperationalHealth(configuration);
         context.Services.AddRazorComponents()
-            .AddInteractiveServerComponents();
+            .AddInteractiveServerComponents()
+            .AddHubOptions(options =>
+            {
+                // Panel prerender state exceeds SignalR's 32 KB default, so StartCircuit
+                // fails and the browser reports that the circuit host is not initialized.
+                options.MaximumReceiveMessageSize = configuration.GetValue(
+                    "Blazor:Circuit:MaximumReceiveMessageSizeBytes",
+                    1024 * 1024);
+            });
         ConfigureLocalization();
         Configure<SufiThemeBlazorOptions>(options =>
         {
@@ -324,8 +337,9 @@ public class SufiOSSModule : AbpModule
         app.UseSufiCMSRedirects();
         app.UseRouting();
         app.UseAuthentication();
-        app.Use(SufiChain.SufiPlatform.SufiOSS.Gateway.SufiBotApiMachineAuth.InvokeAsync);
         app.UseUnitOfWork();
+        app.UseAbpTimeZone();
+        app.Use(SufiChain.SufiPlatform.SufiOSS.Gateway.SufiBotApiMachineAuth.InvokeAsync);
         app.UseAuthorization();
         app.UseAntiforgery();
         app.UseSwagger();

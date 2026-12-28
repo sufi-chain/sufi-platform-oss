@@ -59,7 +59,27 @@ public static class NativeProcess
         start.Environment["ASPNETCORE_URLS"] = $"http://127.0.0.1:{port}";
         start.Environment["ASPNETCORE_ENVIRONMENT"] = "Production";
         start.Environment["SUFIOSS_DATA_DIR"] = Path.GetFullPath(dataDirectory);
+        start.Environment["FileManager__FileAccessTokenSecret"] = LoadOrCreateFileAccessSecret(dataDirectory);
         return Process.Start(start) ?? throw new InvalidOperationException("Could not start " + executable);
+    }
+
+    private static string LoadOrCreateFileAccessSecret(string dataDirectory)
+    {
+        var folder = Path.Combine(Path.GetFullPath(dataDirectory), "data");
+        Directory.CreateDirectory(folder);
+        var path = Path.Combine(folder, "file-access.secret");
+        if (File.Exists(path))
+        {
+            var existing = File.ReadAllText(path).Trim();
+            if (!string.IsNullOrWhiteSpace(existing))
+            {
+                return existing;
+            }
+        }
+
+        var secret = Convert.ToBase64String(System.Security.Cryptography.RandomNumberGenerator.GetBytes(32));
+        File.WriteAllText(path, secret + Environment.NewLine);
+        return secret;
     }
 
     public static async Task<bool> WaitAsync(string url, CancellationToken cancellationToken)

@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
 using Serilog;
+using SufiChain.SufiPlatform.SufiOSS.Hosting;
 using SufiChain.SufiPlatform.SufiOSS.Setup;
 using Volo.Abp;
 
@@ -29,6 +30,7 @@ public class Program
             builder.Host.UseAutofac();
             var setup = SufiOSSSetupStore.Load();
             ApplySetup(builder.Configuration, setup);
+            SufiOSSFileAccessSecret.Apply(builder.Configuration);
             var module = string.Equals(setup?.Persistence, SufiOSSPersistenceKinds.Mongo, StringComparison.OrdinalIgnoreCase)
                 ? typeof(SufiOSSMongoHostModule)
                 : typeof(SufiOSSEfHostModule);

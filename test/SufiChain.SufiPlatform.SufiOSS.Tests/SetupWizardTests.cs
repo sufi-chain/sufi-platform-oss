@@ -223,6 +223,25 @@ public class SetupWizardTests
         var native = ReadRepoFile("setup/SufiChain.SufiPlatform.SufiOSS.Setup.Engine/NativeProcess.cs");
         Assert.Contains("Path.GetDirectoryName(executablePath)", native, StringComparison.Ordinal);
         Assert.Contains("SUFIOSS_DATA_DIR", native, StringComparison.Ordinal);
+        Assert.Contains("FileManager__FileAccessTokenSecret", native, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void File_access_secret_is_created_once_under_the_shop_data_folder()
+    {
+        var directory = Directory.CreateTempSubdirectory("sufi-oss-file-secret-");
+        try
+        {
+            var first = SufiChain.SufiPlatform.SufiOSS.Hosting.SufiOSSFileAccessSecret.LoadOrCreate(directory.FullName);
+            var second = SufiChain.SufiPlatform.SufiOSS.Hosting.SufiOSSFileAccessSecret.LoadOrCreate(directory.FullName);
+            Assert.False(string.IsNullOrWhiteSpace(first));
+            Assert.Equal(first, second);
+            Assert.True(File.Exists(Path.Combine(directory.FullName, "data", "file-access.secret")));
+        }
+        finally
+        {
+            directory.Delete(recursive: true);
+        }
     }
 
     [Fact]

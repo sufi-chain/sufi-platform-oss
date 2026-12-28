@@ -43,9 +43,6 @@
     <HeadOutlet @rendermode="PageRenderMode" />
 </head>
 <body>
-    <div id="sufi-oss-connection-status" class="sufi-oss-connection-status" role="status" aria-live="polite">
-        @(documentLang == "fa" ? "در حال بررسی اتصال سرور…" : documentLang == "ar" ? "جارٍ التحقق من اتصال الخادم…" : documentLang == "es" ? "Comprobando la conexión del servidor…" : "Checking server connection…")
-    </div>
     <Routes @rendermode="PageRenderMode" ResolvedThemeIsDark="@resolvedThemeIsDark" />
     <div id="components-reconnect-modal" class="sufi-oss-reconnect" role="alert" aria-live="assertive">
         @(documentLang == "fa" ? "اتصال صفحه قطع شد. در حال اتصال دوباره…" : documentLang == "ar" ? "انقطع اتصال الصفحة. تجري إعادة الاتصال…" : documentLang == "es" ? "Se perdió la conexión de la página. Reconectando…" : "The page connection dropped. Reconnecting…")
@@ -53,20 +50,6 @@
     <SufiScripts BundleName="@BlazorSufiThemeBundles.Scripts.Global" />
     <script src="@Assets["_framework/blazor.web.js"]"></script>
     <style>
-        .sufi-oss-connection-status {
-            background: #0f3d4c;
-            color: #f4fbfb;
-            font: 0.8125rem/1.4 var(--sb-font-family, system-ui, sans-serif);
-            inset-inline: 0;
-            padding: 0.35rem 0.75rem;
-            position: sticky;
-            text-align: center;
-            top: 0;
-            z-index: 80;
-        }
-        .sufi-oss-connection-status[data-state="connected"] { background: #1f6b4a; }
-        .sufi-oss-connection-status[data-state="notReady"] { background: #8a5a12; }
-        .sufi-oss-connection-status[data-state="down"] { background: #8a2430; }
         .sufi-oss-reconnect { display: none; }
         .sufi-oss-reconnect.components-reconnect-show,
         .sufi-oss-reconnect.components-reconnect-failed,
@@ -79,43 +62,5 @@
             text-align: center;
         }
     </style>
-    <script>
-        (function () {
-            var bar = document.getElementById("sufi-oss-connection-status");
-            if (!bar) return;
-            var lang = document.documentElement.lang || "en";
-            var labels = {
-                fa: { connected: "سرور وصل است", notReady: "سرور آماده نیست", down: "سرور پاسخ نمی‌دهد", checking: "در حال بررسی اتصال سرور…" },
-                ar: { connected: "الخادم متصل", notReady: "الخادم غير جاهز", down: "الخادم لا يستجيب", checking: "جارٍ التحقق من اتصال الخادم…" },
-                es: { connected: "Servidor conectado", notReady: "El servidor no está listo", down: "El servidor no responde", checking: "Comprobando la conexión del servidor…" },
-                en: { connected: "Server connected", notReady: "Server is not ready", down: "Server is not responding", checking: "Checking server connection…" }
-            };
-            var text = labels[lang] || labels.en;
-            function setState(state, label) {
-                bar.dataset.state = state;
-                bar.textContent = label;
-            }
-            async function probe() {
-                try {
-                    var live = await fetch("/health/live", { cache: "no-store" });
-                    if (!live.ok) {
-                        setState("down", text.down);
-                        return;
-                    }
-                    var ready = await fetch("/health/ready", { cache: "no-store" });
-                    if (!ready.ok) {
-                        setState("notReady", text.notReady);
-                        return;
-                    }
-                    setState("connected", text.connected);
-                } catch (error) {
-                    setState("down", text.down);
-                }
-            }
-            setState("checking", text.checking);
-            probe();
-            window.setInterval(probe, 5000);
-        })();
-    </script>
 </body>
 </html>

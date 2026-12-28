@@ -2,6 +2,7 @@
   <Import Project="versions.props" />
 
   <PropertyGroup>
+    <Version>$(SufiVersion)</Version>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <NuGetAudit>false</NuGetAudit>

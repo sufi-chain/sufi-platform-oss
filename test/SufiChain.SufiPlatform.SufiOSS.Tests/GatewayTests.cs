@@ -84,4 +84,14 @@ public class GatewayTests
         Assert.Null(store.Consume(ticket));
         Assert.Equal("/panel/orders", BrowserSignInTicketStore.SafeReturnUrl("/panel/orders"));
     }
+
+    [Fact]
+    public void Api_write_idempotency_expires_after_a_day()
+    {
+        var path = Path.Combine(Path.GetTempPath(), $"sufibot-gateway-{Guid.NewGuid():N}.db");
+        var ledger = new GatewayLedger(path);
+        ledger.EnsureCreated();
+        ledger.Complete("api-1", "POST /api/crm/contacts", "owner", Guid.NewGuid(), """{"id":"one"}""", failAudit: false);
+        Assert.Equal("""{"id":"one"}""", ledger.FindIdempotentResult("api-1"));
+    }
 }

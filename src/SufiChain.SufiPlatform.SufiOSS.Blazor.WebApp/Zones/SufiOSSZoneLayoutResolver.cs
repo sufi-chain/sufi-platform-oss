@@ -36,7 +36,8 @@ public sealed class SufiOSSZoneLayoutResolver : ISufiOSSZoneLayoutResolver, ISin
         if (IsZone(path, "/support")
             || IsZone(path, "/f")
             || IsZone(path, "/forms")
-            || IsZone(path, "/public/forms"))
+            || IsZone(path, "/public/forms")
+            || IsCulturePrefixedForm(path))
         {
             return SufiLayouts.Empty;
         }
@@ -60,6 +61,14 @@ public sealed class SufiOSSZoneLayoutResolver : ISufiOSSZoneLayoutResolver, ISin
             ? absolute
             : new Uri(new Uri("https://sufi.local"), uri);
         return absoluteUri.AbsolutePath;
+    }
+
+    private static bool IsCulturePrefixedForm(string path)
+    {
+        var segments = path.Split('/', StringSplitOptions.RemoveEmptyEntries);
+        return segments.Length >= 2
+            && CMSRouteMatcher.IsCultureSegment(segments[0])
+            && segments[1].Equals("forms", StringComparison.OrdinalIgnoreCase);
     }
 
     private static bool IsZone(string path, string zonePrefix)

@@ -10,7 +10,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using MongoDB.Bson;
 using MongoDB.Driver;
-using MySqlConnector;
+using MySql.Data.MySqlClient;
 using Npgsql;
 using StackExchange.Redis;
 
