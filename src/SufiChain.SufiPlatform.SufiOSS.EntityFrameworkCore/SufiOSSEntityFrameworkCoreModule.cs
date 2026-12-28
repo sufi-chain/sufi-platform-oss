@@ -4,7 +4,6 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using SufiChain.SufiPlatform.BlobDatabase.EntityFrameworkCore;
 using SufiChain.SufiPlatform.Calendar.EntityFrameworkCore;
-using SufiChain.SufiPlatform.Editions.EntityFrameworkCore;
 using SufiChain.SufiPlatform.Features.EntityFrameworkCore;
 using SufiChain.SufiPlatform.FileManager.EntityFrameworkCore;
 using SufiChain.SufiPlatform.SufiWorks;
@@ -33,7 +32,6 @@ using SufiChain.SufiPlatform.SufiFinance.Payments;
 using SufiChain.SufiPlatform.SufiFinance.Wallets;
 using SufiChain.SufiPlatform.SufiForms.EntityFrameworkCore;
 using SufiChain.SufiPlatform.Tags.EntityFrameworkCore;
-using SufiChain.SufiPlatform.Tenants.EntityFrameworkCore;
 using Volo.Abp.EntityFrameworkCore;
 using Volo.Abp.Modularity;
 using Volo.Abp.Uow;
@@ -43,14 +41,12 @@ namespace SufiChain.SufiPlatform.SufiOSS;
 [DependsOn(
     typeof(SufiIdentityEntityFrameworkCoreModule),
     typeof(SufiLocalizationEntityFrameworkCoreModule),
-    typeof(SufiTenantsEntityFrameworkCoreModule),
     typeof(SufiSettingsEntityFrameworkCoreModule),
     typeof(SufiFeaturesEntityFrameworkCoreModule),
     typeof(SufiPermissionsEntityFrameworkCoreModule),
     typeof(SufiComEntityFrameworkCoreModule),
     typeof(SufiComChatEntityFrameworkCoreModule),
     typeof(SufiOpenIddictEntityFrameworkCoreModule),
-    typeof(SufiEditionsEntityFrameworkCoreModule),
     typeof(SufiMenusEntityFrameworkCoreModule),
     typeof(SufiTagsEntityFrameworkCoreModule),
     typeof(SufiBlobDatabaseEntityFrameworkCoreModule),
@@ -118,14 +114,12 @@ public class SufiOSSEntityFrameworkCoreModule : AbpModule
     [
         "SufiIdentity",
         "SufiLocalization",
-        "SufiTenants",
         "SufiSettings",
         "SufiFeatures",
         "SufiPermissions",
         "SufiCom",
         "SufiComChat",
         "SufiOpenIddict",
-        "SufiEditions",
         "SufiMenus",
         "SufiTags",
         "SufiBlobDatabase",

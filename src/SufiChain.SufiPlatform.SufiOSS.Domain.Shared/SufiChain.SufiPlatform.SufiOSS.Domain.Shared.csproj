@@ -6,5 +6,31 @@
   <ItemGroup>
     <PackageReference Include="Volo.Abp.Core" Version="$(AbpVersion)" />
     <PackageReference Include="Volo.Abp.MultiTenancy" Version="$(AbpVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.Features.Domain.Shared" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.Identity.Domain.Shared" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.OpenIddict.Domain.Shared" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.Permissions.Domain.Shared" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.Settings.Domain.Shared" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.Localization.Domain.Shared" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.Menus.Domain.Shared" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.Tags.Domain.Shared" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiWorks.Domain.Shared" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiWorks.KnowledgeBase.Domain.Shared" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiWorks.Ticketing.Domain.Shared" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiWorks.LiveChat.Domain.Shared" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiForms.Domain.Shared" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiCom.Domain.Shared" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiCom.Chat.Domain.Shared" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiCMS.Domain.Shared" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.FileManager.Domain.Shared" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiFinance.Domain.Shared" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiFinance.Payments.Domain.Shared" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiFinance.Wallets.Domain.Shared" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiFinance.Invoicing.Domain.Shared" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiFinance.ExchangeRates.Domain.Shared" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiCRM.Domain.Shared" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiCRM.Contacts.Domain.Shared" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.Calendar.Domain.Shared" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.ShortLinks.Domain.Shared" Version="$(SufiVersion)" />
   </ItemGroup>
 </Project>

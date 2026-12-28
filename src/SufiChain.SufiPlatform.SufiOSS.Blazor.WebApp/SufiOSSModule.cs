@@ -17,8 +17,6 @@ using SufiChain.SufiPlatform.Calendar.Blazor.Public;
 using SufiChain.SufiPlatform.Captcha;
 using SufiChain.SufiPlatform.Dashboard;
 using SufiChain.SufiPlatform.Dashboard.Blazor;
-using SufiChain.SufiPlatform.Editions;
-using SufiChain.SufiPlatform.Editions.Blazor;
 using SufiChain.SufiPlatform.Features;
 using SufiChain.SufiPlatform.Features.Blazor;
 using SufiChain.SufiPlatform.FileManager;
@@ -107,9 +105,6 @@ namespace SufiChain.SufiPlatform.SufiOSS;
     typeof(SufiLocalizationApplicationModule),
     typeof(SufiLocalizationHttpApiModule),
     typeof(SufiLocalizationBlazorModule),
-    typeof(SufiEditionsApplicationModule),
-    typeof(SufiEditionsHttpApiModule),
-    typeof(SufiEditionsBlazorModule),
     typeof(SufiBrandingApplicationModule),
     typeof(SufiBrandingBlazorModule),
     typeof(SufiDashboardApplicationModule),

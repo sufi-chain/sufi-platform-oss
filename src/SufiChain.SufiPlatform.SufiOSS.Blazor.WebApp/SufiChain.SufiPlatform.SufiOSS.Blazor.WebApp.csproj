@@ -31,9 +31,6 @@
     <PackageReference Include="SufiChain.SufiPlatform.Localization.Blazor" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.Users.Application" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.Users.Blazor.Public" Version="$(SufiVersion)" />
-    <PackageReference Include="SufiChain.SufiPlatform.Editions.Application" Version="$(SufiVersion)" />
-    <PackageReference Include="SufiChain.SufiPlatform.Editions.HttpApi" Version="$(SufiVersion)" />
-    <PackageReference Include="SufiChain.SufiPlatform.Editions.Blazor" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.Settings.Application" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.Settings.HttpApi" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.Settings.Blazor" Version="$(SufiVersion)" />
@@ -71,7 +68,10 @@
     <PackageReference Include="SufiChain.SufiPlatform.SufiForms.HttpApi" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.SufiForms.Blazor.Server" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.SufiForms.Blazor.Public" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiCom.Domain.Shared" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiCom.Chat.Domain.Shared" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.SufiCom.Application" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.SufiCom.Blazor" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.SufiCom.HttpApi" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.SufiCom.AspNetCore" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.SufiCom.HttpApi.Client" Version="$(SufiVersion)" />

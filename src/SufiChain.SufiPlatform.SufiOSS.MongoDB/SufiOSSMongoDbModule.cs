@@ -1,7 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using SufiChain.SufiPlatform.BlobDatabase.MongoDB;
 using SufiChain.SufiPlatform.Calendar.MongoDB;
-using SufiChain.SufiPlatform.Editions.MongoDB;
 using SufiChain.SufiPlatform.Features.MongoDB;
 using SufiChain.SufiPlatform.FileManager;
 using SufiChain.SufiPlatform.SufiWorks;
@@ -28,7 +27,6 @@ using SufiChain.SufiPlatform.SufiFinance.Payments;
 using SufiChain.SufiPlatform.SufiFinance.Wallets;
 using SufiChain.SufiPlatform.SufiForms.MongoDB;
 using SufiChain.SufiPlatform.Tags.MongoDB;
-using SufiChain.SufiPlatform.Tenants.MongoDB;
 using Volo.Abp.Data;
 using Volo.Abp.Modularity;
 using Volo.Abp.MongoDB;
@@ -38,12 +36,10 @@ namespace SufiChain.SufiPlatform.SufiOSS;
 [DependsOn(
     typeof(SufiIdentityMongoDbModule),
     typeof(SufiLocalizationMongoDbModule),
-    typeof(SufiTenantsMongoDbModule),
     typeof(SufiSettingsMongoDbModule),
     typeof(SufiFeaturesMongoDbModule),
     typeof(SufiPermissionsMongoDbModule),
     typeof(SufiOpenIddictMongoDbModule),
-    typeof(SufiEditionsMongoDbModule),
     typeof(SufiComMongoDbModule),
     typeof(SufiComChatMongoDbModule),
     typeof(SufiMenusMongoDbModule),

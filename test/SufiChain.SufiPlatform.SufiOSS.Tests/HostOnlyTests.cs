@@ -34,7 +34,6 @@ public class HostOnlyTests
     [InlineData("/api/ce/license-write-check")]
     [InlineData("/account/login")]
     [InlineData("/account/register")]
-    [InlineData("/panel/admin/editions")]
     [InlineData("/panel/dashboard")]
     [InlineData("/_SetupHost")]
     [InlineData("/health/live")]
@@ -45,7 +44,16 @@ public class HostOnlyTests
     }
 
     [Fact]
-    public void Tenant_menus_are_removed_and_edition_menu_stays()
+    [Theory]
+    [InlineData("/panel/admin/editions")]
+    [InlineData("/api/editions/editions")]
+    public void Edition_and_tenant_saas_paths_are_blocked(string path)
+    {
+        Assert.True(SufiOSSHostOnly.IsBlockedPath(path));
+    }
+
+    [Fact]
+    public void Saas_menus_are_removed_when_only_tenants_and_editions_were_present()
     {
         var saas = Node("SufiSaas", null);
         saas.Children.Add(Node("SufiTenants", "/panel/admin/tenant-management/tenants"));
@@ -59,11 +67,7 @@ public class HostOnlyTests
         SufiOSSHostOnly.PruneMenus(root, item => item.Name, item => item.Url, item => item.Children);
 
         var administration = Assert.Single(root);
-        var saasGroup = Assert.Single(administration.Children);
-        Assert.Equal("SufiSaas", saasGroup.Name);
-        var remaining = Assert.Single(saasGroup.Children);
-        Assert.Equal("SufiEditions.Editions", remaining.Name);
-        Assert.Equal("/panel/admin/editions", remaining.Url);
+        Assert.Empty(administration.Children);
     }
 
     [Fact]
@@ -85,7 +89,9 @@ public class HostOnlyTests
     [InlineData("SufiChain.SufiPlatform.Tenants.EntityFrameworkCore", false)]
     [InlineData("SufiChain.SufiPlatform.Tenants.MongoDB", false)]
     [InlineData("SufiChain.SufiPlatform.Tenants.Domain", false)]
-    [InlineData("SufiChain.SufiPlatform.Editions.Blazor", false)]
+    [InlineData("SufiChain.SufiPlatform.Editions.Blazor", true)]
+    [InlineData("SufiChain.SufiPlatform.Editions.HttpApi", true)]
+    [InlineData("SufiChain.SufiPlatform.Editions.Application", true)]
     public void Tenant_onboarding_assemblies_are_identified(string assemblyName, bool blocked)
     {
         Assert.Equal(blocked, SufiOSSHostOnly.IsTenantOnboardingAssembly(assemblyName));
@@ -109,12 +115,34 @@ public class HostOnlyTests
         Assert.DoesNotContain("SufiTenantsApplicationModule", module, StringComparison.Ordinal);
         Assert.DoesNotContain("SufiTenantsHttpApiModule", module, StringComparison.Ordinal);
         Assert.DoesNotContain("SufiTenantsBlazorModule", module, StringComparison.Ordinal);
+        Assert.DoesNotContain("SufiEditionsApplicationModule", module, StringComparison.Ordinal);
+        Assert.DoesNotContain("SufiEditionsHttpApiModule", module, StringComparison.Ordinal);
+        Assert.DoesNotContain("SufiEditionsBlazorModule", module, StringComparison.Ordinal);
         Assert.DoesNotContain("AbpAspNetCoreMultiTenancyModule", module, StringComparison.Ordinal);
 
         Assert.DoesNotContain("SufiChain.SufiPlatform.Tenants.Application\"", project, StringComparison.Ordinal);
         Assert.DoesNotContain("SufiChain.SufiPlatform.Tenants.HttpApi\"", project, StringComparison.Ordinal);
         Assert.DoesNotContain("SufiChain.SufiPlatform.Tenants.Blazor\"", project, StringComparison.Ordinal);
+        Assert.DoesNotContain("SufiChain.SufiPlatform.Editions.Application\"", project, StringComparison.Ordinal);
+        Assert.DoesNotContain("SufiChain.SufiPlatform.Editions.HttpApi\"", project, StringComparison.Ordinal);
+        Assert.DoesNotContain("SufiChain.SufiPlatform.Editions.Blazor\"", project, StringComparison.Ordinal);
         Assert.DoesNotContain("Volo.Abp.AspNetCore.MultiTenancy", project, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Host_domain_shared_pulls_in_SufiCom_localization_module()
+    {
+        var module = ReadRepoFile("src/SufiChain.SufiPlatform.SufiOSS.Domain.Shared/SufiOSSDomainSharedModule.cs");
+        var application = ReadRepoFile("src/SufiChain.SufiPlatform.SufiOSS.Application/SufiOSSApplicationModule.cs");
+        var domainSharedProject = ReadRepoFile("src/SufiChain.SufiPlatform.SufiOSS.Domain.Shared/SufiChain.SufiPlatform.SufiOSS.Domain.Shared.csproj");
+        var webProject = ReadRepoFile("src/SufiChain.SufiPlatform.SufiOSS.Blazor.WebApp/SufiChain.SufiPlatform.SufiOSS.Blazor.WebApp.csproj");
+
+        Assert.Contains("typeof(SufiComDomainSharedModule)", module, StringComparison.Ordinal);
+        Assert.Contains("typeof(SufiComChatDomainSharedModule)", module, StringComparison.Ordinal);
+        Assert.Contains("typeof(SufiOSSDomainSharedModule)", application, StringComparison.Ordinal);
+        Assert.Contains("SufiChain.SufiPlatform.SufiCom.Domain.Shared\"", domainSharedProject, StringComparison.Ordinal);
+        Assert.Contains("SufiChain.SufiPlatform.SufiCom.Domain.Shared\"", webProject, StringComparison.Ordinal);
+        Assert.Contains("SufiChain.SufiPlatform.SufiCom.Blazor\"", webProject, StringComparison.Ordinal);
     }
 
     [Fact]

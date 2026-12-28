@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage;
 using SufiChain.SufiPlatform.BlobDatabase.EntityFrameworkCore;
 using SufiChain.SufiPlatform.Calendar.EntityFrameworkCore;
-using SufiChain.SufiPlatform.Editions.EntityFrameworkCore;
 using SufiChain.SufiPlatform.Features.EntityFrameworkCore;
 using SufiChain.SufiPlatform.FileManager.EntityFrameworkCore;
 using SufiChain.SufiPlatform.SufiWorks.EntityFrameworkCore;
@@ -31,8 +30,6 @@ using SufiChain.SufiPlatform.SufiFinance.Payments.EntityFrameworkCore;
 using SufiChain.SufiPlatform.SufiFinance.Wallets.EntityFrameworkCore;
 using SufiChain.SufiPlatform.SufiForms.EntityFrameworkCore;
 using SufiChain.SufiPlatform.Tags.EntityFrameworkCore;
-using SufiChain.SufiPlatform.Tenants.EntityFrameworkCore;
-
 namespace SufiChain.SufiPlatform.SufiOSS;
 
 /// <summary>
@@ -53,14 +50,12 @@ public static class SufiOSSEfSchemaMigrator
 
         await MigrateContextAsync(new SufiIdentityDbContext(Options<SufiIdentityDbContext>(setup)), setup, cancellationToken);
         await MigrateContextAsync(new LocalizationDbContext(Options<LocalizationDbContext>(setup)), setup, cancellationToken);
-        await MigrateContextAsync(new TenantsDbContext(Options<TenantsDbContext>(setup)), setup, cancellationToken);
         await MigrateContextAsync(new SettingsDbContext(Options<SettingsDbContext>(setup)), setup, cancellationToken);
         await MigrateContextAsync(new FeaturesDbContext(Options<FeaturesDbContext>(setup)), setup, cancellationToken);
         await MigrateContextAsync(new PermissionsDbContext(Options<PermissionsDbContext>(setup)), setup, cancellationToken);
         await MigrateContextAsync(new SufiComDbContext(Options<SufiComDbContext>(setup)), setup, cancellationToken);
         await MigrateContextAsync(new SufiComChatDbContext(Options<SufiComChatDbContext>(setup)), setup, cancellationToken);
         await MigrateContextAsync(new OpenIddictDbContext(Options<OpenIddictDbContext>(setup)), setup, cancellationToken);
-        await MigrateContextAsync(new EditionsDbContext(Options<EditionsDbContext>(setup)), setup, cancellationToken);
         await MigrateContextAsync(new MenusDbContext(Options<MenusDbContext>(setup)), setup, cancellationToken);
         await MigrateContextAsync(new TagsDbContext(Options<TagsDbContext>(setup)), setup, cancellationToken);
         await MigrateContextAsync(new SufiBlobDatabaseDbContext(Options<SufiBlobDatabaseDbContext>(setup)), setup, cancellationToken);

@@ -5,6 +5,7 @@ using Volo.Abp.Modularity;
 namespace SufiChain.SufiPlatform.SufiOSS;
 
 [DependsOn(
+    typeof(SufiOSSDomainSharedModule),
     typeof(SufiDddApplicationModule),
     typeof(SufiBrandingApplicationModule))]
 public class SufiOSSApplicationModule : AbpModule

@@ -40,7 +40,7 @@ The Sufi Platform and SufiTheme packages are AGPL-3.0-only. SufiBlazor is MIT.
 
 Sufi Open Source runs as a single organization on one host. Multi-tenancy is disabled (`AbpMultiTenancyOptions.IsEnabled` is false). Tenant management pages, tenant creation APIs, the tenant switcher, and multi-tenant self-registration are not part of this host.
 
-Persistence packages may still create the framework tenant tables the database model expects. Nothing in this host exposes a way to create a tenant, switch into one, or onboard another organization. That onboarding is reserved for Sufi Cloud SaaS and custom Enterprise licenses at https://sufichain.com.
+This host does not compose tenant management, editions, or SaaS control-plane modules. Nothing here creates a tenant, switches into one, manages editions, or onboards another organization. That onboarding is reserved for Sufi Cloud SaaS and custom Enterprise licenses at https://sufichain.com.
 
 ## Requirements
 

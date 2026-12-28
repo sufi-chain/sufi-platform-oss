@@ -7,12 +7,10 @@
     <PackageReference Include="Volo.Abp.MongoDB" Version="$(AbpVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.Identity.MongoDB" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.Localization.MongoDB" Version="$(SufiVersion)" />
-    <PackageReference Include="SufiChain.SufiPlatform.Tenants.MongoDB" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.Settings.MongoDB" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.Features.MongoDB" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.Permissions.MongoDB" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.OpenIddict.MongoDB" Version="$(SufiVersion)" />
-    <PackageReference Include="SufiChain.SufiPlatform.Editions.MongoDB" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.SufiCom.MongoDB" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.SufiCom.Chat.MongoDB" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.Menus.MongoDB" Version="$(SufiVersion)" />

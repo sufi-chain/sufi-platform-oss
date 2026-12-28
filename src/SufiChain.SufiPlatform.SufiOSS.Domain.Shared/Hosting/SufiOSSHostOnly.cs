@@ -19,14 +19,18 @@ public static class SufiOSSHostOnly
     [
         "/api/tenants",
         "/api/multi-tenancy",
+        "/api/editions",
         "/account/switchtenant",
-        "/panel/admin/tenant-management"
+        "/panel/admin/tenant-management",
+        "/panel/admin/editions"
     ];
 
     public static readonly string[] BlockedMenuNames =
     [
         "SufiTenants",
-        "SufiTenants.Tenants"
+        "SufiTenants.Tenants",
+        "SufiEditions",
+        "SufiEditions.Editions"
     ];
 
     public static void Apply(AbpMultiTenancyOptions options)
@@ -132,6 +136,9 @@ public static class SufiOSSHostOnly
         return assemblyName.EndsWith(".Tenants.Blazor", StringComparison.Ordinal)
             || assemblyName.EndsWith(".Tenants.HttpApi", StringComparison.Ordinal)
             || assemblyName.EndsWith(".Tenants.Application", StringComparison.Ordinal)
+            || assemblyName.EndsWith(".Editions.Blazor", StringComparison.Ordinal)
+            || assemblyName.EndsWith(".Editions.HttpApi", StringComparison.Ordinal)
+            || assemblyName.EndsWith(".Editions.Application", StringComparison.Ordinal)
             || assemblyName.EndsWith(".SufiSaas", StringComparison.Ordinal)
             || assemblyName.Contains(".SufiSaas.", StringComparison.Ordinal);
     }
