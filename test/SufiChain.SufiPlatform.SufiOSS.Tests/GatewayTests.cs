@@ -18,7 +18,7 @@ public class GatewayTests
     [Fact]
     public void Same_idempotency_key_returns_the_first_result()
     {
-        var path = Path.Combine(Path.GetTempPath(), $"sufibot-gateway-{Guid.NewGuid():N}.db");
+        var path = Path.Combine(Path.GetTempPath(), $"sufirun-gateway-{Guid.NewGuid():N}.db");
         var ledger = new GatewayLedger(path);
         ledger.EnsureCreated();
         ledger.Complete("save-1", "save-file", "owner", Guid.NewGuid(), """{"fileId":"one"}""", failAudit: false);
@@ -30,7 +30,7 @@ public class GatewayTests
     [Fact]
     public void Forced_audit_failure_pauses_the_gateway_and_keeps_no_idempotent_row()
     {
-        var path = Path.Combine(Path.GetTempPath(), $"sufibot-gateway-{Guid.NewGuid():N}.db");
+        var path = Path.Combine(Path.GetTempPath(), $"sufirun-gateway-{Guid.NewGuid():N}.db");
         var ledger = new GatewayLedger(path);
         ledger.EnsureCreated();
 
@@ -53,7 +53,7 @@ public class GatewayTests
     [Fact]
     public void Ordinary_calls_do_not_open_a_customer_session()
     {
-        var path = Path.Combine(Path.GetTempPath(), $"sufibot-gateway-{Guid.NewGuid():N}.db");
+        var path = Path.Combine(Path.GetTempPath(), $"sufirun-gateway-{Guid.NewGuid():N}.db");
         var ledger = new GatewayLedger(path);
         ledger.EnsureCreated();
         ledger.Complete("save-3", "save-file", "owner", Guid.NewGuid(), """{"fileId":"three"}""", failAudit: false);
@@ -88,7 +88,7 @@ public class GatewayTests
     [Fact]
     public void Api_write_idempotency_expires_after_a_day()
     {
-        var path = Path.Combine(Path.GetTempPath(), $"sufibot-gateway-{Guid.NewGuid():N}.db");
+        var path = Path.Combine(Path.GetTempPath(), $"sufirun-gateway-{Guid.NewGuid():N}.db");
         var ledger = new GatewayLedger(path);
         ledger.EnsureCreated();
         ledger.Complete("api-1", "POST /api/crm/contacts", "owner", Guid.NewGuid(), """{"id":"one"}""", failAudit: false);

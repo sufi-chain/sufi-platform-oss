@@ -21,7 +21,7 @@ public class Program
         {
             if (!SufiOSSSetupStore.Exists() && !SufiOSSHeadlessSetup.TryWriteFromEnvironment())
             {
-                Log.Fatal("SufiOSS setup is missing. Run SufiOSS.Setup, the Linux shell setup, or start this host from SufiBot.");
+                Log.Fatal("SufiOSS setup is missing. Run SufiOSS.Setup, the Linux shell setup, or start this host from Sufi Run.");
                 return 2;
             }
 

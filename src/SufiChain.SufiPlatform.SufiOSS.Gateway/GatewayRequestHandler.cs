@@ -57,7 +57,7 @@ public sealed class GatewayRequestHandler : ITransientDependency
             return;
         }
 
-        if (!_secrets.Matches(context.Request.Headers["X-SufiBot-Secret"]))
+        if (!_secrets.Matches(context.Request.Headers["X-SufiRun-Secret"]))
         {
             await WriteAsync(context, StatusCodes.Status401Unauthorized, new { error = "The gateway secret is missing or wrong." });
             return;
@@ -89,8 +89,8 @@ public sealed class GatewayRequestHandler : ITransientDependency
             return;
         }
 
-        var email = context.Request.Headers["X-SufiBot-Email"].ToString();
-        var phone = context.Request.Headers["X-SufiBot-Phone"].ToString();
+        var email = context.Request.Headers["X-SufiRun-Email"].ToString();
+        var phone = context.Request.Headers["X-SufiRun-Phone"].ToString();
         if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(phone))
         {
             await WriteAsync(context, StatusCodes.Status401Unauthorized, new { error = "The signed-in email and mobile phone are required." });
@@ -104,12 +104,12 @@ public sealed class GatewayRequestHandler : ITransientDependency
             return;
         }
 
-        var identity = string.IsNullOrWhiteSpace(context.Request.Headers["X-SufiBot-Identity"].ToString())
+        var identity = string.IsNullOrWhiteSpace(context.Request.Headers["X-SufiRun-Identity"].ToString())
             ? GatewayContact.NormalizeEmail(email)
-            : context.Request.Headers["X-SufiBot-Identity"].ToString();
+            : context.Request.Headers["X-SufiRun-Identity"].ToString();
         var localUserId = localUser.Id;
 
-        var idempotencyKey = context.Request.Headers["X-SufiBot-Idempotency-Key"].ToString();
+        var idempotencyKey = context.Request.Headers["X-SufiRun-Idempotency-Key"].ToString();
         if (string.IsNullOrWhiteSpace(idempotencyKey) && !path.EndsWith("/list-articles", StringComparison.OrdinalIgnoreCase))
         {
             await WriteAsync(context, StatusCodes.Status400BadRequest, new { error = "An idempotency key is required." });
@@ -218,14 +218,14 @@ public sealed class GatewayRequestHandler : ITransientDependency
 
     private async Task HandleContactSessionAsync(HttpContext context)
     {
-        if (!_secrets.Matches(context.Request.Headers["X-SufiBot-Secret"]))
+        if (!_secrets.Matches(context.Request.Headers["X-SufiRun-Secret"]))
         {
             await WriteAsync(context, StatusCodes.Status401Unauthorized, new { error = "The gateway secret is missing or wrong." });
             return;
         }
 
-        var email = context.Request.Headers["X-SufiBot-Email"].ToString();
-        var phone = context.Request.Headers["X-SufiBot-Phone"].ToString();
+        var email = context.Request.Headers["X-SufiRun-Email"].ToString();
+        var phone = context.Request.Headers["X-SufiRun-Phone"].ToString();
         if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(phone))
         {
             await WriteAsync(context, StatusCodes.Status401Unauthorized, new { error = "The signed-in email and mobile phone are required." });
@@ -260,12 +260,12 @@ public sealed class GatewayRequestHandler : ITransientDependency
 
     private void MaybeCustomerSession(HttpContext context, SaveFileRequest request)
     {
-        if (!string.Equals(context.Request.Headers["X-SufiBot-Customer-Channel"], "1", StringComparison.Ordinal))
+        if (!string.Equals(context.Request.Headers["X-SufiRun-Customer-Channel"], "1", StringComparison.Ordinal))
         {
             return;
         }
 
-        var contact = context.Request.Headers["X-SufiBot-Contact"].ToString();
+        var contact = context.Request.Headers["X-SufiRun-Contact"].ToString();
         if (!string.IsNullOrWhiteSpace(contact))
         {
             _ledger.RememberCustomerSession(contact);
@@ -274,8 +274,8 @@ public sealed class GatewayRequestHandler : ITransientDependency
 
     private static bool FailAudit(HttpContext context)
     {
-        return string.Equals(Environment.GetEnvironmentVariable("SUFIBOT_GATEWAY_ALLOW_PROOF"), "1", StringComparison.Ordinal)
-            && string.Equals(context.Request.Headers["X-SufiBot-Fail-Audit"], "1", StringComparison.Ordinal);
+        return string.Equals(Environment.GetEnvironmentVariable("SUFIRUN_GATEWAY_ALLOW_PROOF"), "1", StringComparison.Ordinal)
+            && string.Equals(context.Request.Headers["X-SufiRun-Fail-Audit"], "1", StringComparison.Ordinal);
     }
 
     private static async Task<T?> ReadAsync<T>(HttpContext context)
@@ -434,9 +434,9 @@ public sealed class GatewayRequestHandler : ITransientDependency
 
         if (HttpMethods.IsPost(context.Request.Method) && path.Equals($"{GatewayPaths.RoutePrefix}/identity/browser-sign-in", StringComparison.OrdinalIgnoreCase))
         {
-            var email = context.Request.Headers["X-SufiBot-Email"].ToString();
-            var phone = context.Request.Headers["X-SufiBot-Phone"].ToString();
-            var identity = context.Request.Headers["X-SufiBot-Identity"].ToString();
+            var email = context.Request.Headers["X-SufiRun-Email"].ToString();
+            var phone = context.Request.Headers["X-SufiRun-Phone"].ToString();
+            var identity = context.Request.Headers["X-SufiRun-Identity"].ToString();
             if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(phone) || string.IsNullOrWhiteSpace(identity))
             {
                 await WriteAsync(context, StatusCodes.Status400BadRequest, new { error = "The signed-in identity, email, and mobile phone are required." });

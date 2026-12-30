@@ -6,7 +6,7 @@ using Volo.Abp.Uow;
 
 namespace SufiChain.SufiPlatform.SufiOSS.Gateway;
 
-public static class SufiBotApiMachineAuth
+public static class SufiRunApiMachineAuth
 {
     public static async Task InvokeAsync(HttpContext context, RequestDelegate next)
     {
@@ -16,7 +16,7 @@ public static class SufiBotApiMachineAuth
             return;
         }
 
-        var secret = context.Request.Headers["X-SufiBot-Secret"].ToString();
+        var secret = context.Request.Headers["X-SufiRun-Secret"].ToString();
         if (string.IsNullOrWhiteSpace(secret))
         {
             await next(context);
@@ -26,7 +26,7 @@ public static class SufiBotApiMachineAuth
         if (!LoopbackGuard.IsLoopback(context.Connection.RemoteIpAddress))
         {
             context.Response.StatusCode = StatusCodes.Status403Forbidden;
-            await context.Response.WriteAsJsonAsync(new { error = "SufiBot API calls accept loopback only." });
+            await context.Response.WriteAsJsonAsync(new { error = "Sufi Run API calls accept loopback only." });
             return;
         }
 
@@ -38,8 +38,8 @@ public static class SufiBotApiMachineAuth
             return;
         }
 
-        var email = context.Request.Headers["X-SufiBot-Email"].ToString();
-        var phone = context.Request.Headers["X-SufiBot-Phone"].ToString();
+        var email = context.Request.Headers["X-SufiRun-Email"].ToString();
+        var phone = context.Request.Headers["X-SufiRun-Phone"].ToString();
         var directory = context.RequestServices.GetRequiredService<GatewayIdentityDirectory>();
         var user = await directory.FindByEmailAndPhoneAsync(email, phone);
         if (user is null)
@@ -126,7 +126,7 @@ public static class SufiBotApiMachineAuth
 
     private static async Task<string> IdempotencyKeyAsync(HttpContext context)
     {
-        var header = context.Request.Headers["X-SufiBot-Idempotency-Key"].ToString();
+        var header = context.Request.Headers["X-SufiRun-Idempotency-Key"].ToString();
         if (!string.IsNullOrWhiteSpace(header)) return header.Trim();
         context.Request.EnableBuffering();
         using var reader = new StreamReader(context.Request.Body, Encoding.UTF8, detectEncodingFromByteOrderMarks: false, leaveOpen: true);

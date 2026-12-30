@@ -56,6 +56,6 @@ jobs:
             exit 1
           fi
           if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
-            gh release create "$RELEASE_TAG" --title "$RELEASE_TAG" --notes "Self-contained SufiOSS native payloads for SufiBot."
+            gh release create "$RELEASE_TAG" --title "$RELEASE_TAG" --notes "Self-contained SufiOSS native payloads for Sufi Run."
           fi
           gh release upload "$RELEASE_TAG" artifacts/release/* --clobber

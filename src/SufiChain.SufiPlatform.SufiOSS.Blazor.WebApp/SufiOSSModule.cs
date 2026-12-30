@@ -334,7 +334,7 @@ public class SufiOSSModule : AbpModule
         app.UseAuthentication();
         app.UseUnitOfWork();
         app.UseAbpTimeZone();
-        app.Use(SufiChain.SufiPlatform.SufiOSS.Gateway.SufiBotApiMachineAuth.InvokeAsync);
+        app.Use(SufiChain.SufiPlatform.SufiOSS.Gateway.SufiRunApiMachineAuth.InvokeAsync);
         app.UseAuthorization();
         app.UseAntiforgery();
         app.UseSwagger();

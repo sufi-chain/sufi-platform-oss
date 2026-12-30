@@ -6,7 +6,7 @@ public sealed class GatewaySecretStore
 {
     public string GetOrCreate()
     {
-        var configured = Environment.GetEnvironmentVariable("SUFIBOT_GATEWAY_SECRET");
+        var configured = Environment.GetEnvironmentVariable("SUFIRUN_GATEWAY_SECRET");
         if (!string.IsNullOrWhiteSpace(configured))
         {
             return configured.Trim();

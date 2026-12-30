@@ -61,9 +61,9 @@ dotnet publish src/SufiChain.SufiPlatform.SufiOSS.Blazor.WebApp/SufiChain.SufiPl
 dotnet publish src/SufiChain.SufiPlatform.SufiOSS.DbMigrator/SufiChain.SufiPlatform.SufiOSS.DbMigrator.csproj -c Release -r linux-x64 --self-contained -o setup/publish/linux-x64/migrator
 ```
 
-## Native payloads for SufiBot
+## Native payloads for Sufi Run
 
-SufiBot ships a self-contained host and migrator. Publish one runtime identifier at a time:
+Sufi Run ships a self-contained host and migrator. Publish one runtime identifier at a time:
 
 ```bash
 setup/publish-native.sh win-x64
@@ -92,7 +92,7 @@ The pack writes:
 - `artifacts/release/sufioss-<version>-linux-arm64.zip`
 - `artifacts/release/sufioss-manifest.json`
 
-Each zip contains `host/`, `migrator/`, and `version.json`. The manifest names the version, runtime identifier, file name, size, and SHA-256 of each zip. `.github/workflows/native-release.yml` publishes those assets on a tag or a manual dispatch. SufiBot reads `https://api.github.com/repos/sufi-chain/sufi-platform-oss/releases/latest` and downloads the zip for the current computer.
+Each zip contains `host/`, `migrator/`, and `version.json`. The manifest names the version, runtime identifier, file name, size, and SHA-256 of each zip. `.github/workflows/native-release.yml` publishes those assets on a tag or a manual dispatch. Sufi Run reads `https://api.github.com/repos/sufi-chain/sufi-platform-oss/releases/latest` and downloads the zip for the current computer.
 
 ## Quick start
 
@@ -106,7 +106,7 @@ Setup asks for a language (`en`, `fa`, `ar`, `es`), then display name, public UR
 
 Default public URL on a PC is `http://localhost:8080`. On a VPS, set the public URL to the domain. Setup then binds ports 80 and 443 through a reverse proxy and requests TLS.
 
-SufiBot create-server runs the same setup engine headlessly:
+Sufi Run create-server runs the same setup engine headlessly:
 
 ```bash
 sufioss-setup --headless --name Shop --url http://localhost:8080 --db sqlite
@@ -167,7 +167,7 @@ sufioss-setup --headless --name Shop --url http://localhost:8080 --db postgres -
 
 Native setup without Docker needs `--connection` for every engine except SQLite. Docker setup can start the matching database container.
 
-A SufiBot create-server currently writes SQLite and `sufiplatform.db`. To use another EF provider for that local server, stop the server, edit that server's `data/oss-setup.json`, run the migrator, then open the server again.
+A Sufi Run create-server currently writes SQLite and `sufiplatform.db`. To use another EF provider for that local server, stop the server, edit that server's `data/oss-setup.json`, run the migrator, then open the server again.
 
 ### Switch to MongoDB
 

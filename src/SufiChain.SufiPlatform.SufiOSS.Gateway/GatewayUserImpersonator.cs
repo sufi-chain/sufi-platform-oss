@@ -51,7 +51,7 @@ public sealed class GatewayUserImpersonator : ITransientDependency
         }
 
         var principal = new ClaimsPrincipal(
-            new ClaimsIdentity(claims, authenticationType: "SufiBotGateway", AbpClaimTypes.UserName, AbpClaimTypes.Role));
+            new ClaimsIdentity(claims, authenticationType: "SufiRunGateway", AbpClaimTypes.UserName, AbpClaimTypes.Role));
         var previousUser = httpContext?.User;
         if (httpContext is not null)
         {

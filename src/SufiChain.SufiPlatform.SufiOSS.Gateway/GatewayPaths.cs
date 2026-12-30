@@ -4,10 +4,10 @@ namespace SufiChain.SufiPlatform.SufiOSS.Gateway;
 
 public static class GatewayPaths
 {
-    public const string RoutePrefix = "/sufi-bot-gateway";
-    public const string SecretFileName = "sufibot-gateway.secret";
-    public const string LedgerFileName = "sufibot-gateway.db";
-    public const string IdentityFileName = "sufibot-identity-links.json";
+    public const string RoutePrefix = "/sufi-run-gateway";
+    public const string SecretFileName = "sufirun-gateway.secret";
+    public const string LedgerFileName = "sufirun-gateway.db";
+    public const string IdentityFileName = "sufirun-identity-links.json";
 
     public static string DataDirectory()
     {

@@ -8,15 +8,15 @@ using IdentityUser = SufiChain.SufiPlatform.Identity.IdentityUser;
 namespace SufiChain.SufiPlatform.SufiOSS;
 
 [AllowAnonymous]
-[Route("account/sufibot-sign-in")]
+[Route("account/sufirun-sign-in")]
 [ApiExplorerSettings(IgnoreApi = true)]
-public sealed class SufiBotSignInController : Controller
+public sealed class SufiRunSignInController : Controller
 {
     private readonly BrowserSignInTicketStore _tickets;
     private readonly IdentityUserManager _users;
     private readonly SignInManager<IdentityUser> _signIn;
 
-    public SufiBotSignInController(
+    public SufiRunSignInController(
         BrowserSignInTicketStore tickets,
         IdentityUserManager users,
         SignInManager<IdentityUser> signIn)
