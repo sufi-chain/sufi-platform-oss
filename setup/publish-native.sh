@@ -22,6 +22,8 @@ MIGRATOR_PROJECT="$ROOT/src/SufiChain.SufiPlatform.SufiOSS.DbMigrator/SufiChain.
 OUT="$ROOT/artifacts/native/$RID"
 HOST_OUT="$OUT/host"
 MIGRATOR_OUT="$OUT/migrator"
+EDGE_OUT="$OUT/edge"
+EDGE_PROJECT="$ROOT/src/SufiChain.SufiPlatform.SufiOSS.Edge/SufiChain.SufiPlatform.SufiOSS.Edge.csproj"
 
 assert_self_contained() {
   local config=$1
@@ -42,20 +44,23 @@ if [ -z "$VERSION" ]; then
   exit 1
 fi
 
-echo "Publishing self-contained SufiOSS host and migrator for $RID..."
-rm -rf "$HOST_OUT" "$MIGRATOR_OUT"
-mkdir -p "$HOST_OUT" "$MIGRATOR_OUT"
+echo "Publishing self-contained SufiOSS host, migrator and edge for $RID..."
+rm -rf "$HOST_OUT" "$MIGRATOR_OUT" "$EDGE_OUT"
+mkdir -p "$HOST_OUT" "$MIGRATOR_OUT" "$EDGE_OUT"
 dotnet publish "$HOST_PROJECT" -c Release -r "$RID" --self-contained true -p:PublishTrimmed=false -o "$HOST_OUT"
 dotnet publish "$MIGRATOR_PROJECT" -c Release -r "$RID" --self-contained true -p:PublishTrimmed=false -o "$MIGRATOR_OUT"
+dotnet publish "$EDGE_PROJECT" -c Release -r "$RID" --self-contained true -p:PublishTrimmed=false -o "$EDGE_OUT"
 
 assert_self_contained "$HOST_OUT/SufiChain.SufiPlatform.SufiOSS.Blazor.WebApp.runtimeconfig.json" host
 assert_self_contained "$MIGRATOR_OUT/SufiChain.SufiPlatform.SufiOSS.DbMigrator.runtimeconfig.json" migrator
+assert_self_contained "$EDGE_OUT/SufiChain.SufiPlatform.SufiOSS.Edge.runtimeconfig.json" edge
 
 printf '{\n  "version": "%s",\n  "rid": "%s"\n}\n' "$VERSION" "$RID" > "$OUT/version.json"
 
 if [[ "$RID" == linux-* ]]; then
   chmod +x "$HOST_OUT/SufiChain.SufiPlatform.SufiOSS.Blazor.WebApp" \
-    "$MIGRATOR_OUT/SufiChain.SufiPlatform.SufiOSS.DbMigrator"
+    "$MIGRATOR_OUT/SufiChain.SufiPlatform.SufiOSS.DbMigrator" \
+    "$EDGE_OUT/SufiChain.SufiPlatform.SufiOSS.Edge"
 fi
 
 HOST_RID=""

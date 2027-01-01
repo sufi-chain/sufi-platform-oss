@@ -23,7 +23,7 @@ public static class SufiRunApiMachineAuth
             return;
         }
 
-        if (!LoopbackGuard.IsLoopback(context.Connection.RemoteIpAddress))
+        if (!DirectLoopback.IsDirect(context))
         {
             context.Response.StatusCode = StatusCodes.Status403Forbidden;
             await context.Response.WriteAsJsonAsync(new { error = "Sufi Run API calls accept loopback only." });

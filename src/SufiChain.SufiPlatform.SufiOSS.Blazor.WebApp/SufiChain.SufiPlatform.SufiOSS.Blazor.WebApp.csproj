@@ -85,6 +85,7 @@
     <PackageReference Include="SufiChain.SufiPlatform.Dashboard.Blazor" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.Branding.Blazor" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.AspNetCore.Authentication.Server" Version="$(SufiVersion)" />
+    <PackageReference Include="SufiChain.SufiPlatform.Tenants.Domain" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.SufiCMS.Application" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.SufiCMS.HttpApi" Version="$(SufiVersion)" />
     <PackageReference Include="SufiChain.SufiPlatform.SufiCMS.Blazor.Server" Version="$(SufiVersion)" />

@@ -8,6 +8,7 @@
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.TestHost" Version="$(MicrosoftAspNetCoreTestHostVersion)" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
     <PackageReference Include="xunit" Version="2.9.2" />
     <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2">
@@ -20,6 +21,7 @@
     <ProjectReference Include="..\..\src\SufiChain.SufiPlatform.SufiOSS.Domain.Shared\SufiChain.SufiPlatform.SufiOSS.Domain.Shared.csproj" />
     <ProjectReference Include="..\..\src\SufiChain.SufiPlatform.SufiOSS.EntityFrameworkCore\SufiChain.SufiPlatform.SufiOSS.EntityFrameworkCore.csproj" />
     <ProjectReference Include="..\..\src\SufiChain.SufiPlatform.SufiOSS.Gateway\SufiChain.SufiPlatform.SufiOSS.Gateway.csproj" />
+    <ProjectReference Include="..\..\src\SufiChain.SufiPlatform.SufiOSS.Edge\SufiChain.SufiPlatform.SufiOSS.Edge.csproj" />
     <ProjectReference Include="..\..\src\SufiChain.SufiPlatform.SufiOSS.Blazor.WebApp\SufiChain.SufiPlatform.SufiOSS.Blazor.WebApp.csproj" />
     <ProjectReference Include="..\..\setup\SufiChain.SufiPlatform.SufiOSS.Setup.Engine\SufiChain.SufiPlatform.SufiOSS.Setup.Engine.csproj" />
   </ItemGroup>

@@ -38,6 +38,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@BrandingProvider.AppName</title>
     <base href="/" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1f4d3a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
     <SufiStyles BundleName="@BlazorSufiThemeBundles.Styles.Global" />
     <link rel="stylesheet" href="@Assets["SufiChain.SufiPlatform.SufiOSS.Blazor.WebApp.styles.css"]" />
     <HeadOutlet @rendermode="PageRenderMode" />
@@ -49,6 +53,29 @@
     </div>
     <SufiScripts BundleName="@BlazorSufiThemeBundles.Scripts.Global" />
     <script src="@Assets["_framework/blazor.web.js"]"></script>
+    <script>
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("/sufi-oss-sw.js");
+        }
+        window.addEventListener("beforeinstallprompt", function (event) {
+            event.preventDefault();
+            window.sufiOssInstallPrompt = event;
+            var button = document.getElementById("sufi-oss-install");
+            if (button) button.hidden = false;
+        });
+        function sufiOssInstallApp() {
+            var prompt = window.sufiOssInstallPrompt;
+            if (!prompt) return;
+            prompt.prompt();
+            window.sufiOssInstallPrompt = null;
+            var button = document.getElementById("sufi-oss-install");
+            if (button) button.hidden = true;
+        }
+    </script>
+    <button id="sufi-oss-install" type="button" hidden onclick="sufiOssInstallApp()"
+            style="position:fixed;right:1rem;bottom:1rem;z-index:40;border:0;border-radius:8px;background:#1f4d3a;color:#fff;padding:.55rem .9rem">
+        @(documentLang == "fa" ? "نصب برنامه" : documentLang == "ar" ? "تثبيت التطبيق" : documentLang == "es" ? "Instalar la aplicación" : "Install app")
+    </button>
     <style>
         .sufi-oss-reconnect { display: none; }
         .sufi-oss-reconnect.components-reconnect-show,

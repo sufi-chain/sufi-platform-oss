@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Identity;
+using SufiChain.SufiPlatform.Identity;
 using Volo.Abp.DependencyInjection;
 using Volo.Abp.Guids;
 using Volo.Abp.Uow;
@@ -35,6 +36,42 @@ public sealed class GatewayIdentityDirectory : ITransientDependency
     }
 
     public Task<GatewayLocalUser?> FindAdminAsync() => FindByUserNameAsync("admin");
+
+    public async Task<bool> AdminHasDefaultPasswordAsync()
+    {
+        var admin = await _userManager.FindByNameAsync(IdentityDataSeedConsts.AdminUserNameDefaultValue);
+        if (admin is null)
+        {
+            return false;
+        }
+
+        return await _userManager.CheckPasswordAsync(admin, IdentityDataSeedConsts.AdminPasswordDefaultValue);
+    }
+
+    public async Task SetAdminPasswordAsync(string password)
+    {
+        if (string.IsNullOrWhiteSpace(password))
+        {
+            throw new InvalidOperationException("A new admin password is required.");
+        }
+
+        if (string.Equals(password, IdentityDataSeedConsts.AdminPasswordDefaultValue, StringComparison.Ordinal))
+        {
+            throw new InvalidOperationException("Choose a password other than the default admin password.");
+        }
+
+        using var uow = _unitOfWorkManager.Begin();
+        var admin = await _userManager.FindByNameAsync(IdentityDataSeedConsts.AdminUserNameDefaultValue)
+            ?? throw new InvalidOperationException("The local OSS admin user was not created.");
+        var token = await _userManager.GeneratePasswordResetTokenAsync(admin);
+        var result = await _userManager.ResetPasswordAsync(admin, token, password);
+        if (!result.Succeeded)
+        {
+            throw new InvalidOperationException(string.Join(" ", result.Errors.Select(error => error.Description)));
+        }
+
+        await uow.CompleteAsync();
+    }
 
     public async Task<GatewayLocalUser?> FindByUserNameAsync(string userName)
     {

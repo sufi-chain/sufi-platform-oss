@@ -24,6 +24,8 @@ public class SufiOSSSetupDocument
 
     public string? FilesPath { get; set; }
 
+    public List<string> TrustedProxies { get; set; } = [];
+
     public SufiOSSPersonaSeedSettings PersonaSeed { get; set; } = new();
 }
 

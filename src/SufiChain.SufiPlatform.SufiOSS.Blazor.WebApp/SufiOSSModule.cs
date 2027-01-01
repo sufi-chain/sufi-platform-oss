@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.OpenApi;
 using Microsoft.Extensions.Configuration;
@@ -216,6 +217,19 @@ public class SufiOSSModule : AbpModule
         });
         context.Services.AddHttpContextAccessor();
         var configuration = context.Services.GetConfiguration();
+        var trustedProxies = (configuration["SufiOSS:TrustedProxies"] ?? string.Empty)
+            .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        context.Services.Configure<ForwardedHeadersOptions>(options =>
+        {
+            var created = SufiChain.SufiPlatform.SufiOSS.Gateway.SufiOSSForwardedHeaders.Create(trustedProxies);
+            options.ForwardedHeaders = created.ForwardedHeaders;
+            options.KnownIPNetworks.Clear();
+            options.KnownProxies.Clear();
+            foreach (var proxy in created.KnownProxies)
+            {
+                options.KnownProxies.Add(proxy);
+            }
+        });
         context.Services.AddSufiOSSOperationalHealth(configuration);
         context.Services.AddRazorComponents()
             .AddInteractiveServerComponents()
@@ -315,6 +329,7 @@ public class SufiOSSModule : AbpModule
 
         app.Use(async (httpContext, next) =>
         {
+            SufiChain.SufiPlatform.SufiOSS.Gateway.DirectLoopback.Mark(httpContext);
             if (SufiOSSHostOnly.IsBlockedPath(httpContext.Request.Path.Value))
             {
                 httpContext.Response.StatusCode = StatusCodes.Status404NotFound;
@@ -323,9 +338,20 @@ public class SufiOSSModule : AbpModule
 
             await next(httpContext);
         });
+        app.UseForwardedHeaders();
         app.UseAbpRequestLocalization();
         app.UseCorrelationId();
         app.UseStaticFiles();
+        app.Use(async (httpContext, next) =>
+        {
+            var branding = httpContext.RequestServices.GetRequiredService<SufiChain.SufiPlatform.UI.Branding.IBrandingProvider>();
+            if (await SufiChain.SufiPlatform.SufiOSS.Hosting.SufiOssPwa.TryWriteAsync(httpContext, branding))
+            {
+                return;
+            }
+
+            await next(httpContext);
+        });
         app.UseSufiCMSDelivery();
         app.UseSufiCMSPublicCutover();
         app.UseSufiCMSSeoEndpoints();

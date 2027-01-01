@@ -28,6 +28,7 @@ The solution projects are:
 - `SufiChain.SufiPlatform.SufiOSS.DbMigrator`
 - `SufiChain.SufiPlatform.SufiOSS.Blazor.WebApp`
 - `SufiChain.SufiPlatform.SufiOSS.Blazor.WebApp.Client`
+- `SufiChain.SufiPlatform.SufiOSS.Edge`
 - `SufiChain.SufiPlatform.SufiOSS.Setup.Engine`
 - `SufiChain.SufiPlatform.SufiOSS.Setup.Cli`
 - `SufiChain.SufiPlatform.SufiOSS.Setup.Gui`
@@ -77,7 +78,11 @@ On Windows:
 setup/publish-native.ps1 -Rid win-x64
 ```
 
-Each publish writes `artifacts/native/<rid>/host`, `artifacts/native/<rid>/migrator`, and `artifacts/native/<rid>/version.json`. The version comes from `SufiVersion` in `versions.props`. The host and migrator include the .NET runtime; the target machine does not need a separate .NET install.
+Each publish writes `artifacts/native/<rid>/host`, `artifacts/native/<rid>/migrator`, `artifacts/native/<rid>/edge`, and `artifacts/native/<rid>/version.json`. The version comes from `SufiVersion` in `versions.props`. The host, migrator, and edge include the .NET runtime; the target machine does not need a separate .NET install.
+
+## Local network HTTPS
+
+Sufi Run can publish a local server as `https://{name}.local`. The edge process listens on 443 and 80, or 8443 and 8080 when those ports are taken. It routes by host name to the loopback SufiOSS process, answers mDNS for `.local` names, and issues leaf certificates from a local root CA that is constrained to `.local`. The public root certificate is available at `/sufi-run-ca.cer` on the HTTP port. Device setup is at `http://{lan-ip}/setup`, with a `.mobileconfig` profile for iPhone and a `.crt` file for Android and Windows. Trust that certificate on each device that should open the HTTPS name. The host stays bound to `127.0.0.1`; `App:SelfUrl` becomes the `.local` HTTPS address, and forwarded headers are accepted from loopback. Domain mode publishes `https://shop.example.com` behind the owner's Traefik or IIS proxy; the proxy must run on the same computer or use host networking, preserve the host, set the HTTPS scheme, support WebSockets, and block `/sufi-run-gateway` and `/swagger`. The host also serves a PWA manifest, icons, and a service worker that shows a retry page when the server is unreachable.
 
 Pack a GitHub Release after all three runtime identifiers are published:
 
@@ -92,7 +97,7 @@ The pack writes:
 - `artifacts/release/sufioss-<version>-linux-arm64.zip`
 - `artifacts/release/sufioss-manifest.json`
 
-Each zip contains `host/`, `migrator/`, and `version.json`. The manifest names the version, runtime identifier, file name, size, and SHA-256 of each zip. `.github/workflows/native-release.yml` publishes those assets on a tag or a manual dispatch. Sufi Run reads `https://api.github.com/repos/sufi-chain/sufi-platform-oss/releases/latest` and downloads the zip for the current computer.
+Each zip contains `host/`, `migrator/`, `edge/`, and `version.json`. The manifest names the version, runtime identifier, file name, size, and SHA-256 of each zip. `.github/workflows/native-release.yml` publishes those assets on a tag or a manual dispatch. Sufi Run reads `https://api.github.com/repos/sufi-chain/sufi-platform-oss/releases/latest` and downloads the zip for the current computer.
 
 ## Quick start
 

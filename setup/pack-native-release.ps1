@@ -24,8 +24,9 @@ foreach ($rid in @('win-x64', 'linux-x64', 'linux-arm64')) {
   $payload = Join-Path $root "artifacts\native\$rid"
   $hostDir = Join-Path $payload 'host'
   $migratorDir = Join-Path $payload 'migrator'
+  $edgeDir = Join-Path $payload 'edge'
   $versionFile = Join-Path $payload 'version.json'
-  if (-not ((Test-Path -LiteralPath $hostDir) -and (Test-Path -LiteralPath $migratorDir) -and (Test-Path -LiteralPath $versionFile))) {
+  if (-not ((Test-Path -LiteralPath $hostDir) -and (Test-Path -LiteralPath $migratorDir) -and (Test-Path -LiteralPath $edgeDir) -and (Test-Path -LiteralPath $versionFile))) {
     throw "Publish $rid before packing the native release."
   }
   $fileName = "sufioss-$version-$rid.zip"
@@ -34,6 +35,7 @@ foreach ($rid in @('win-x64', 'linux-x64', 'linux-arm64')) {
   try {
     Add-ZipTree $archive $hostDir 'host'
     Add-ZipTree $archive $migratorDir 'migrator'
+    Add-ZipTree $archive $edgeDir 'edge'
     [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $versionFile, 'version.json') | Out-Null
   }
   finally {

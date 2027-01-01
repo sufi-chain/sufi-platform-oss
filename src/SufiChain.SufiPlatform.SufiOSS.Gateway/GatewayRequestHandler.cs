@@ -44,7 +44,7 @@ public sealed class GatewayRequestHandler : ITransientDependency
     public async Task HandleAsync(HttpContext context)
     {
         _ledger.EnsureCreated();
-        if (!LoopbackGuard.IsLoopback(context.Connection.RemoteIpAddress))
+        if (!DirectLoopback.IsDirect(context))
         {
             await WriteAsync(context, StatusCodes.Status403Forbidden, new { error = "The gateway accepts loopback only." });
             return;
@@ -297,6 +297,35 @@ public sealed class GatewayRequestHandler : ITransientDependency
 
     private async Task<bool> TryHandleMachineIdentityAsync(HttpContext context, string path)
     {
+        if (HttpMethods.IsGet(context.Request.Method) && path.Equals($"{GatewayPaths.RoutePrefix}/identity/admin-password", StringComparison.OrdinalIgnoreCase))
+        {
+            var usesDefault = await _directory.AdminHasDefaultPasswordAsync();
+            await WriteAsync(context, StatusCodes.Status200OK, new { defaultPassword = usesDefault });
+            return true;
+        }
+
+        if (HttpMethods.IsPost(context.Request.Method) && path.Equals($"{GatewayPaths.RoutePrefix}/identity/admin-password", StringComparison.OrdinalIgnoreCase))
+        {
+            var change = await ReadAsync<AdminPasswordRequest>(context);
+            if (change is null || string.IsNullOrWhiteSpace(change.Password))
+            {
+                await WriteAsync(context, StatusCodes.Status400BadRequest, new { error = "A new admin password is required." });
+                return true;
+            }
+
+            try
+            {
+                await _directory.SetAdminPasswordAsync(change.Password);
+                await WriteAsync(context, StatusCodes.Status200OK, new { defaultPassword = false });
+            }
+            catch (InvalidOperationException ex)
+            {
+                await WriteAsync(context, StatusCodes.Status400BadRequest, new { error = ex.Message });
+            }
+
+            return true;
+        }
+
         if (HttpMethods.IsGet(context.Request.Method) && path.Equals($"{GatewayPaths.RoutePrefix}/identity/admin", StringComparison.OrdinalIgnoreCase))
         {
             var admin = await _directory.FindAdminAsync();
@@ -498,6 +527,11 @@ public sealed class GatewayRequestHandler : ITransientDependency
     private sealed class BrowserSignInRequest
     {
         public string? ReturnUrl { get; set; }
+    }
+
+    private sealed class AdminPasswordRequest
+    {
+        public string Password { get; set; } = string.Empty;
     }
 
     private sealed class IdentityCreateRequest

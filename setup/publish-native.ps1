@@ -10,6 +10,8 @@ $migratorProject = Join-Path $root 'src\SufiChain.SufiPlatform.SufiOSS.DbMigrato
 $out = Join-Path $root "artifacts\native\$Rid"
 $hostOut = Join-Path $out 'host'
 $migratorOut = Join-Path $out 'migrator'
+$edgeOut = Join-Path $out 'edge'
+$edgeProject = Join-Path $root 'src\SufiChain.SufiPlatform.SufiOSS.Edge\SufiChain.SufiPlatform.SufiOSS.Edge.csproj'
 
 function Assert-SelfContained([string]$runtimeConfig, [string]$label) {
   if (-not (Test-Path -LiteralPath $runtimeConfig)) {
@@ -27,18 +29,22 @@ if ($props -notmatch '<SufiVersion>([^<]+)</SufiVersion>') {
 }
 $version = $Matches[1]
 
-Write-Host "Publishing self-contained SufiOSS host and migrator for $Rid..."
+Write-Host "Publishing self-contained SufiOSS host, migrator and edge for $Rid..."
 if (Test-Path -LiteralPath $hostOut) { Remove-Item -LiteralPath $hostOut -Recurse -Force }
 if (Test-Path -LiteralPath $migratorOut) { Remove-Item -LiteralPath $migratorOut -Recurse -Force }
-New-Item -ItemType Directory -Force -Path $hostOut, $migratorOut | Out-Null
+if (Test-Path -LiteralPath $edgeOut) { Remove-Item -LiteralPath $edgeOut -Recurse -Force }
+New-Item -ItemType Directory -Force -Path $hostOut, $migratorOut, $edgeOut | Out-Null
 
 dotnet publish $hostProject -c Release -r $Rid --self-contained true -p:PublishTrimmed=false -o $hostOut
 if ($LASTEXITCODE -ne 0) { throw "SufiOSS host publish failed with exit code $LASTEXITCODE" }
 dotnet publish $migratorProject -c Release -r $Rid --self-contained true -p:PublishTrimmed=false -o $migratorOut
 if ($LASTEXITCODE -ne 0) { throw "SufiOSS migrator publish failed with exit code $LASTEXITCODE" }
+dotnet publish $edgeProject -c Release -r $Rid --self-contained true -p:PublishTrimmed=false -o $edgeOut
+if ($LASTEXITCODE -ne 0) { throw "SufiOSS edge publish failed with exit code $LASTEXITCODE" }
 
 Assert-SelfContained (Join-Path $hostOut 'SufiChain.SufiPlatform.SufiOSS.Blazor.WebApp.runtimeconfig.json') 'host'
 Assert-SelfContained (Join-Path $migratorOut 'SufiChain.SufiPlatform.SufiOSS.DbMigrator.runtimeconfig.json') 'migrator'
+Assert-SelfContained (Join-Path $edgeOut 'SufiChain.SufiPlatform.SufiOSS.Edge.runtimeconfig.json') 'edge'
 
 $versionJson = "{`n  `"version`": `"$version`",`n  `"rid`": `"$Rid`"`n}`n"
 [IO.File]::WriteAllText((Join-Path $out 'version.json'), $versionJson)

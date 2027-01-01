@@ -1,4 +1,6 @@
+using SufiChain.SufiPlatform.SufiOSS.Blazor.WebApp.Hosting;
 using SufiChain.SufiPlatform.SufiOSS.Hosting;
+using Volo.Abp.Domain.Entities;
 using Volo.Abp.MultiTenancy;
 using Xunit;
 
@@ -97,6 +99,20 @@ public class HostOnlyTests
     }
 
     [Fact]
+    public async Task Host_only_tenant_store_stays_empty_and_rejects_writes()
+    {
+        var tenants = new SufiOSSHostOnlyTenantRepository();
+        var domains = new SufiOSSHostOnlyTenantDomainStore();
+
+        Assert.Empty(await tenants.GetListAsync(sorting: string.Empty, maxResultCount: 10, skipCount: 0, filter: string.Empty, includeDetails: false));
+        Assert.Equal(0, await tenants.GetCountAsync(filter: string.Empty));
+        Assert.Null(await tenants.FindAsync(Guid.NewGuid()));
+        await Assert.ThrowsAsync<EntityNotFoundException>(() => tenants.GetAsync(Guid.NewGuid()));
+        Assert.Empty(await domains.ListPublicHostsAsync());
+        Assert.Null(await domains.FindTenantNameByHostAsync("shop.example"));
+    }
+
+    [Fact]
     public void Host_module_does_not_load_tenant_management_and_forces_host_only()
     {
         var module = ReadRepoFile("src/SufiChain.SufiPlatform.SufiOSS.Blazor.WebApp/SufiOSSModule.cs");
@@ -107,6 +123,8 @@ public class HostOnlyTests
 
         Assert.Contains("SufiOSSHostOnly.Apply", enforcement, StringComparison.Ordinal);
         Assert.Contains("SufiOSSHostOnlyTenantSelectorVisibility", enforcement, StringComparison.Ordinal);
+        Assert.Contains("SufiOSSHostOnlyTenantRepository", enforcement, StringComparison.Ordinal);
+        Assert.Contains("SufiOSSHostOnlyTenantDomainStore", enforcement, StringComparison.Ordinal);
         Assert.Contains("SufiOSSHostOnlyMenuContributor", enforcement, StringComparison.Ordinal);
         Assert.Contains("SufiOSSHostOnlyStartupFilter", enforcement, StringComparison.Ordinal);
         Assert.Contains("SufiOSSHostOnlyEnforcement.Apply", module, StringComparison.Ordinal);

@@ -30,20 +30,23 @@ for rid in rids:
     payload = os.path.join(root, "artifacts", "native", rid)
     host = os.path.join(payload, "host")
     migrator = os.path.join(payload, "migrator")
+    edge = os.path.join(payload, "edge")
     version_file = os.path.join(payload, "version.json")
-    if not (os.path.isdir(host) and os.path.isdir(migrator) and os.path.isfile(version_file)):
+    if not (os.path.isdir(host) and os.path.isdir(migrator) and os.path.isdir(edge) and os.path.isfile(version_file)):
         raise SystemExit(f"Publish {rid} before packing the native release.")
     file_name = f"sufioss-{version}-{rid}.zip"
     zip_path = os.path.join(release, file_name)
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
         add_tree(archive, host, "host")
         add_tree(archive, migrator, "migrator")
+        add_tree(archive, edge, "edge")
         archive.write(version_file, "version.json")
         if rid.startswith("linux-"):
             for info in archive.infolist():
                 if info.filename in (
                     "host/SufiChain.SufiPlatform.SufiOSS.Blazor.WebApp",
                     "migrator/SufiChain.SufiPlatform.SufiOSS.DbMigrator",
+                    "edge/SufiChain.SufiPlatform.SufiOSS.Edge",
                 ):
                     info.external_attr = 0o755 << 16
     digest = hashlib.sha256()
