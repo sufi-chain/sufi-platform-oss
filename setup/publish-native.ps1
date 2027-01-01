@@ -1,13 +1,18 @@
 param(
   [ValidateSet('win-x64', 'linux-x64', 'linux-arm64')]
-  [string]$Rid = 'win-x64'
+  [string]$Rid = 'win-x64',
+  [string]$OutputRoot
 )
 
 $ErrorActionPreference = 'Stop'
 $root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $hostProject = Join-Path $root 'src\SufiChain.SufiPlatform.SufiOSS.Blazor.WebApp\SufiChain.SufiPlatform.SufiOSS.Blazor.WebApp.csproj'
 $migratorProject = Join-Path $root 'src\SufiChain.SufiPlatform.SufiOSS.DbMigrator\SufiChain.SufiPlatform.SufiOSS.DbMigrator.csproj'
-$out = Join-Path $root "artifacts\native\$Rid"
+$out = if ([string]::IsNullOrWhiteSpace($OutputRoot)) {
+  Join-Path $root "artifacts\native\$Rid"
+} else {
+  [IO.Path]::GetFullPath($OutputRoot)
+}
 $hostOut = Join-Path $out 'host'
 $migratorOut = Join-Path $out 'migrator'
 $edgeOut = Join-Path $out 'edge'
@@ -49,7 +54,7 @@ Assert-SelfContained (Join-Path $edgeOut 'SufiChain.SufiPlatform.SufiOSS.Edge.ru
 $versionJson = "{`n  `"version`": `"$version`",`n  `"rid`": `"$Rid`"`n}`n"
 [IO.File]::WriteAllText((Join-Path $out 'version.json'), $versionJson)
 
-if ($Rid -eq 'win-x64') {
+if ($Rid -eq 'win-x64' -and [string]::IsNullOrWhiteSpace($OutputRoot)) {
   $legacyHost = Join-Path $root 'artifacts\native-host'
   $legacyMigrator = Join-Path $root 'artifacts\native-migrator'
   if (Test-Path -LiteralPath $legacyHost) { Remove-Item -LiteralPath $legacyHost -Recurse -Force }
